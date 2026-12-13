@@ -33,6 +33,38 @@ const AI_TOOLS = [
         trending: true
     },
     {
+        id: "gemini",
+        name: "Google Gemini",
+        category: "AI Chatbots",
+        hasFreePlan: true,
+        pricingLabel: "Free / AI Pro ~$19.99/mo",
+        freeLimit: "Free web and mobile access with standard daily usage limits; paid Google One AI tier unlocks higher limits and Workspace integration.",
+        description: "Google's multimodal AI assistant built for real-time search, coding, document summaries, and Google Workspace workflows.",
+        features: [
+            "Deep integration with Gmail, Docs, and Drive",
+            "Multimodal understanding for images, code, and long text",
+            "Available on Web, Android, and iOS"
+        ],
+        officialUrl: "https://gemini.google.com",
+        trending: true
+    },
+    {
+        id: "grok",
+        name: "Grok",
+        category: "AI Chatbots",
+        hasFreePlan: true,
+        pricingLabel: "Free / X Premium+ & SuperGrok",
+        freeLimit: "Free tier available on grok.com and X with rolling message limits every few hours; higher caps require a paid subscription.",
+        description: "xAI's conversational assistant with real-time web and X post awareness, coding support, and image generation.",
+        features: [
+            "Real-time web and X platform information retrieval",
+            "DeepSearch reasoning mode and Aurora image generation",
+            "Available via standalone web/app and inside X"
+        ],
+        officialUrl: "https://grok.com",
+        trending: true
+    },
+    {
         id: "midjourney",
         name: "Midjourney",
         category: "AI Image Generation",
@@ -65,6 +97,22 @@ const AI_TOOLS = [
         trending: true
     },
     {
+        id: "canva-magic",
+        name: "Canva Magic Studio",
+        category: "AI Image Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$15/mo",
+        freeLimit: "Free Canva users get limited lifetime AI image and text generation credits; Canva Pro unlocks higher monthly usage.",
+        description: "All-in-one visual design suite with built-in AI image generation, background remover, and social media templates.",
+        features: [
+            "Text-to-image and Magic Edit inside design templates",
+            "One-click background removal and resizing (Pro)",
+            "Ideal for thumbnails, presentations, and posters"
+        ],
+        officialUrl: "https://www.canva.com/magic/",
+        trending: false
+    },
+    {
         id: "runway",
         name: "Runway",
         category: "AI Video Generation",
@@ -94,6 +142,22 @@ const AI_TOOLS = [
             "Sound effects generation synced to video"
         ],
         officialUrl: "https://pika.art",
+        trending: false
+    },
+    {
+        id: "elevenlabs",
+        name: "ElevenLabs",
+        category: "AI Video Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Starter ~$5/mo",
+        freeLimit: "Free tier includes 10,000 characters/month (~10 minutes of audio) with attribution required for non-commercial use.",
+        description: "Realistic AI voice generator and dubbing studio used by video creators for voiceovers in 29+ languages including Hindi.",
+        features: [
+            "Natural multilingual text-to-speech including Hindi and Indian English",
+            "Voice cloning and AI audio dubbing for videos",
+            "Sound effects generator from text prompts"
+        ],
+        officialUrl: "https://elevenlabs.io",
         trending: false
     },
     {
@@ -129,6 +193,22 @@ const AI_TOOLS = [
         trending: false
     },
     {
+        id: "quillbot",
+        name: "QuillBot",
+        category: "AI Writing",
+        hasFreePlan: true,
+        pricingLabel: "Free / Premium ~$8.33/mo",
+        freeLimit: "Free plan lets you paraphrase up to 125 words at a time with Standard and Fluency modes.",
+        description: "Popular paraphrasing, grammar checking, and summarizing tool for students, researchers, and bloggers.",
+        features: [
+            "Sentence rewriter with multiple tone modes",
+            "Built-in grammar checker and citation generator",
+            "Chrome and MS Word integrations"
+        ],
+        officialUrl: "https://quillbot.com",
+        trending: false
+    },
+    {
         id: "github-copilot",
         name: "GitHub Copilot",
         category: "AI Coding",
@@ -159,6 +239,22 @@ const AI_TOOLS = [
         ],
         officialUrl: "https://www.cursor.com",
         trending: true
+    },
+    {
+        id: "replit",
+        name: "Replit",
+        category: "AI Coding",
+        hasFreePlan: true,
+        pricingLabel: "Free / Core ~$20/mo",
+        freeLimit: "Free Starter plan allows building public apps in the browser with limited AI Agent trial usage.",
+        description: "Browser-based coding environment with Replit Agent that builds and deploys full apps from natural language prompts.",
+        features: [
+            "Zero-setup cloud IDE directly in your browser",
+            "AI Agent for generating project scaffolding and debugging",
+            "Built-in hosting and database tools"
+        ],
+        officialUrl: "https://replit.com",
+        trending: false
     },
     {
         id: "notion-ai",
