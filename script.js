@@ -519,7 +519,48 @@ document.addEventListener("keydown", (e) => {
 mobileMenuBtn.addEventListener("click", () => {
     navLinks.classList.toggle("active");
 });
+// ===== URL Routing for Shareable Tool Pages =====
+function handleInitialUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const toolParam = params.get("tool");
+    if (toolParam) {
+        const matchedTool = AI_TOOLS.find(t => t.id === toolParam);
+        if (matchedTool) {
+            openToolModal(matchedTool.id);
+        }
+    }
+}
+
+// Update openToolModal & closeModal to sync browser URL
+const originalOpenToolModal = openToolModal;
+openToolModal = function(toolId) {
+    originalOpenToolModal(toolId);
+    const tool = AI_TOOLS.find(t => t.id === toolId);
+    if (tool) {
+        const newUrl = `${window.location.pathname}?tool=${tool.id}`;
+        window.history.pushState({ toolId: tool.id }, "", newUrl);
+        document.title = `${tool.name} — Pricing, Free Plan & Review | Nexora AI`;
+    }
+};
+
+const originalCloseModal = closeModal;
+closeModal = function() {
+    originalCloseModal();
+    window.history.pushState({}, "", window.location.pathname);
+    document.title = "Nexora AI — Discover. Compare. Create.";
+};
+
+window.addEventListener("popstate", () => {
+    const params = new URLSearchParams(window.location.search);
+    const toolParam = params.get("tool");
+    if (toolParam) {
+        originalOpenToolModal(toolParam);
+    } else {
+        originalCloseModal();
+    }
+});
 
 // ===== Initialize App =====
 renderDirectory();
 renderTrending();
+handleInitialUrl();
