@@ -4,25 +4,264 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexora AI — Discover. Compare. Create.</title>
-    <style>
-        body {
-            background-color: #060b19;
-            color: #ffffff;
-            font-family: system-ui, -apple-system, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            margin: 0;
-            text-align: center;
-        }
-        h1 { color: #3b82f6; font-size: 3rem; margin-bottom: 0.5rem; }
-        p { color: #94a3b8; font-size: 1.25rem; }
-    </style>
+    <meta name="description" content="Explore, compare, and discover the best AI tools across chatbots, image generation, video, writing, coding, and productivity. Transparent pricing and free-plan limits.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <h1>Nexora AI</h1>
-    <p>Discover. Compare. Create. — Launching Soon</p>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">N</span>
+                <span class="logo-text">Nexora<span class="accent">AI</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#directory">AI Directory</a>
+                <a href="#trending">Trending</a>
+                <a href="#compare">Compare</a>
+                <a href="#guides">Guides</a>
+                <a href="#deals">Deals</a>
+                <a href="#advertise" class="nav-cta">Advertise</a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="badge">✨ Curated AI Discovery Platform • India & Global</div>
+            <h1>Discover. <span class="gradient-text">Compare.</span> Create.</h1>
+            <p class="hero-subtitle">
+                Find verified AI tools with honest free-plan limits, clear pricing, and side-by-side comparisons—no hype, just real utility.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Search AI tools by name, task, or category (e.g., coding, free video, writing)..." autocomplete="off">
+                <button id="clearSearchBtn" class="clear-btn" title="Clear search">✕</button>
+            </div>
+
+            <!-- Quick Filter Pills -->
+            <div class="quick-stats">
+                <span>✓ Verified Official Links</span>
+                <span>✓ Clear Free-Tier Limits</span>
+                <span>✓ Updated for 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main AI Tools Directory Section -->
+    <section id="directory" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Explore AI Tools Directory</h2>
+                    <p class="section-desc">Filter by category or view strictly free-to-start tools.</p>
+                </div>
+                <label class="free-toggle">
+                    <input type="checkbox" id="freeOnlyToggle">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Free Plan Available Only</span>
+                </label>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="category-bar" id="categoryBar">
+                <button class="cat-btn active" data-category="All">All Tools</button>
+                <button class="cat-btn" data-category="AI Chatbots">AI Chatbots</button>
+                <button class="cat-btn" data-category="AI Image Generation">AI Image Generation</button>
+                <button class="cat-btn" data-category="AI Video Generation">AI Video Generation</button>
+                <button class="cat-btn" data-category="AI Writing">AI Writing</button>
+                <button class="cat-btn" data-category="AI Coding">AI Coding</button>
+                <button class="cat-btn" data-category="AI Productivity">AI Productivity</button>
+            </div>
+
+            <!-- Results Counter -->
+            <div class="results-meta">
+                <span id="resultsCount">Showing all tools</span>
+            </div>
+
+            <!-- Tools Grid (Populated by script.js) -->
+            <div class="tools-grid" id="toolsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Trending AI Tools Section -->
+    <section id="trending" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>🔥 Trending Right Now</h2>
+                    <p class="section-desc">Most searched and high-utility AI platforms this week.</p>
+                </div>
+            </div>
+            <div class="tools-grid" id="trendingGrid"></div>
+        </div>
+    </section>
+
+    <!-- Tool Comparison Section -->
+    <section id="compare" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>⚖️ Head-to-Head AI Comparison</h2>
+                    <p class="section-desc">Compare top AI assistants side-by-side before paying for a subscription.</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>ChatGPT (OpenAI)</th>
+                            <th>Claude (Anthropic)</th>
+                            <th>Gemini (Google)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Best For</strong></td>
+                            <td>All-round tasks, voice & coding</td>
+                            <td>Long documents, coding & natural writing</td>
+                            <td>Google Workspace integration & research</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Free Plan</strong></td>
+                            <td>Yes (Usage caps on flagship models)</td>
+                            <td>Yes (Daily message limits apply)</td>
+                            <td>Yes (Generous free access via web/app)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Paid Tier Starts</strong></td>
+                            <td>~$20/month (Plus)</td>
+                            <td>~$20/month (Pro)</td>
+                            <td>~$19.99/month (Google One AI)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>File Upload & Vision</strong></td>
+                            <td>Supported</td>
+                            <td>Supported</td>
+                            <td>Supported</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guides & Tutorials Section -->
+    <section id="guides" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>📘 Original Guides & Tutorials</h2>
+                    <p class="section-desc">Practical workflows to get better results without wasting credits.</p>
+                </div>
+            </div>
+
+            <div class="guides-grid">
+                <article class="guide-card">
+                    <span class="guide-tag">Beginner Guide</span>
+                    <h3>How to Choose Between Free and Paid AI Plans</h3>
+                    <p>Understand token limits, daily message caps, and when upgrading actually saves you money.</p>
+                    <button class="text-btn" onclick="openGuideModal('free-vs-paid')">Read Guide →</button>
+                </article>
+                <article class="guide-card">
+                    <span class="guide-tag">Coding Workflow</span>
+                    <h3>Building Websites with AI Without Complex Setup</h3>
+                    <p>A step-by-step framework for using AI coding assistants with clean HTML, CSS, and JS.</p>
+                    <button class="text-btn" onclick="openGuideModal('ai-web-dev')">Read Guide →</button>
+                </article>
+                <article class="guide-card">
+                    <span class="guide-tag">Prompting</span>
+                    <h3>Structured Prompting for Accurate Research & Writing</h3>
+                    <p>Stop getting generic AI fluff—use role, constraint, and verification blocks for reliable outputs.</p>
+                    <button class="text-btn" onclick="openGuideModal('structured-prompting')">Read Guide →</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals & Offers Section -->
+    <section id="deals" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>🎁 Verified AI Deals & Student Offers</h2>
+                    <p class="section-desc">Legitimate free credits, student discounts, and startup perks.</p>
+                </div>
+            </div>
+
+            <div class="deals-grid">
+                <div class="deal-card">
+                    <div class="deal-badge">Student Perk</div>
+                    <h3>GitHub Student Developer Pack</h3>
+                    <p>Verified students get free access to GitHub Copilot and cloud credits at zero cost.</p>
+                    <a href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Claim Official Offer ↗</a>
+                </div>
+                <div class="deal-card">
+                    <div class="deal-badge">Free Cloud Tier</div>
+                    <h3>Cloudflare Pages & Workers Free Tier</h3>
+                    <p>Deploy static sites and serverless apps globally with generous daily free request limits.</p>
+                    <a href="https://www.cloudflare.com/plans/free/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View Free Plan ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Advertise / Contact Section -->
+    <section id="advertise" class="section section-alt">
+        <div class="container info-grid">
+            <div class="info-box" id="about">
+                <h3>About Nexora AI</h3>
+                <p>
+                    Nexora AI is an independent AI discovery platform built for creators, developers, students, and businesses across India and worldwide. Every listing clearly states official links and free-tier boundaries so you can make informed decisions.
+                </p>
+            </div>
+            <div class="info-box" id="contact">
+                <h3>Advertise & Submit a Tool</h3>
+                <p>
+                    Want to feature your AI product, sponsor a category, or report a pricing update? Reach out directly to our editorial team.
+                </p>
+                <a href="mailto:contact@nexora-ai.example.com?subject=Nexora%20AI%20Partnership%20%2F%20Listing" class="btn btn-primary">Contact Editorial Team</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <span class="logo-text">Nexora<span class="accent">AI</span></span>
+                <p class="footer-tagline">Discover. Compare. Create.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#directory">Directory</a>
+                <a href="#compare">Compare</a>
+                <a href="#guides">Guides</a>
+                <a href="#about">About</a>
+                <a href="#advertise">Advertise</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p class="copyright">© 2026 Nexora AI. All product names and trademarks belong to their respective owners.</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Tool Details & Guides -->
+    <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true">
+            <button class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
