@@ -220,17 +220,54 @@
     <section id="advertise" class="section section-alt">
         <div class="container info-grid">
             <div class="info-box" id="about">
-                <h3>About Nexora AI</h3>
-                <p>
-                    Nexora AI is an independent AI discovery platform built for creators, developers, students, and businesses across India and worldwide. Every listing clearly states official links and free-tier boundaries so you can make informed decisions.
-                </p>
+                <div>
+                    <h3>About Nexora AI</h3>
+                    <p style="margin-top: 10px;">
+                        Nexora AI is an independent AI discovery platform built for creators, developers, students, and businesses across India and worldwide. Every listing clearly states official links and free-tier boundaries so you can make informed decisions.
+                    </p>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <strong>🎯 Transparent Directory</strong>
+                        <span>No hidden paywalls—free-tier limits are clearly highlighted on every card.</span>
+                    </div>
+                    <div class="highlight-item">
+                        <strong>🤝 Sponsorship & Listings</strong>
+                        <span>AI founders can submit new tools or request featured placements via the form.</span>
+                    </div>
+                </div>
             </div>
+
             <div class="info-box" id="contact">
-                <h3>Advertise & Submit a Tool</h3>
-                <p>
-                    Want to feature your AI product, sponsor a category, or report a pricing update? Reach out directly to our editorial team.
-                </p>
-                <a href="mailto:contact@nexora-ai.example.com?subject=Nexora%20AI%20Partnership%20%2F%20Listing" class="btn btn-primary">Contact Editorial Team</a>
+                <div>
+                    <h3>Advertise, Submit a Tool & Contact</h3>
+                    <p style="margin-top: 6px;">
+                        Want to sponsor a category, submit an AI tool, or report a pricing update? Send a direct message to our team.
+                    </p>
+                </div>
+
+                <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+                    <input type="hidden" name="access_key" value="d68642b9-2fba-432a-936f-c6c4e438b3db">
+                    <input type="hidden" name="subject" value="New Enquiry from Nexora AI">
+                    <input type="checkbox" name="botcheck" style="display: none;">
+
+                    <div class="form-row">
+                        <input type="text" name="name" placeholder="Your Name" required class="form-input">
+                        <input type="email" name="email" placeholder="Your Email Address" required class="form-input">
+                    </div>
+
+                    <select name="inquiry_type" class="form-input" required>
+                        <option value="" disabled selected>Select Inquiry Type...</option>
+                        <option value="Sponsorship / Advertising">Sponsorship / Advertising</option>
+                        <option value="Submit a New AI Tool">Submit a New AI Tool</option>
+                        <option value="Pricing / Info Correction">Pricing / Info Correction</option>
+                        <option value="General Feedback">General Feedback</option>
+                    </select>
+
+                    <textarea name="message" rows="3" placeholder="Tell us about your AI tool, sponsorship goals, or message..." required class="form-input"></textarea>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message to Nexora AI</button>
+                </form>
             </div>
         </div>
     </section>
