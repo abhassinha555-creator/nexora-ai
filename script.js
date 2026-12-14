@@ -1,16 +1,17 @@
-// ===== Verified AI Tools Dataset =====
+// ===== 56 Verified AI Tools Dataset =====
 const AI_TOOLS = [
+    // --- AI Chatbots & Search (10) ---
     {
         id: "chatgpt",
         name: "ChatGPT",
         category: "AI Chatbots",
         hasFreePlan: true,
         pricingLabel: "Free / Plus ~$20/mo",
-        freeLimit: "Free tier offers access to flagship models with dynamic usage caps; reverts to lighter models once reached.",
+        freeLimit: "Free tier offers flagship model access with dynamic usage caps; reverts to lighter models once reached.",
         description: "Versatile conversational AI assistant for brainstorming, writing, coding, image analysis, and voice conversations.",
         features: [
-            "Web search, data analysis, and file uploads",
-            "Custom GPTs and image generation support",
+            "Real-time web search, data analysis, and file uploads",
+            "Custom GPTs, canvas editing, and image generation",
             "Available on Web, iOS, Android, and Desktop"
         ],
         officialUrl: "https://chatgpt.com",
@@ -22,12 +23,12 @@ const AI_TOOLS = [
         category: "AI Chatbots",
         hasFreePlan: true,
         pricingLabel: "Free / Pro ~$20/mo",
-        freeLimit: "Free tier includes daily message limits that reset every few hours depending on message length and demand.",
-        description: "Anthropic's AI assistant known for natural writing tone, deep document reasoning, and strong coding workflows.",
+        freeLimit: "Free tier includes daily message limits that reset every few hours based on conversation length.",
+        description: "Anthropic's AI assistant prized for natural writing tone, deep document reasoning, and coding workflows.",
         features: [
             "Large context window for analyzing long PDFs and codebases",
             "Artifacts workspace for live code and document previews",
-            "Strong instruction-following with low fluff"
+            "Strong instruction-following with clean, structured output"
         ],
         officialUrl: "https://claude.ai",
         trending: true
@@ -38,14 +39,30 @@ const AI_TOOLS = [
         category: "AI Chatbots",
         hasFreePlan: true,
         pricingLabel: "Free / AI Pro ~$19.99/mo",
-        freeLimit: "Free web and mobile access with standard daily usage limits; paid Google One AI tier unlocks higher limits and Workspace integration.",
-        description: "Google's multimodal AI assistant built for real-time search, coding, document summaries, and Google Workspace workflows.",
+        freeLimit: "Free web and mobile access with standard daily usage limits; paid Google One AI tier unlocks higher limits.",
+        description: "Google's multimodal AI assistant built for real-time search, coding, document summaries, and Workspace workflows.",
         features: [
-            "Deep integration with Gmail, Docs, and Drive",
-            "Multimodal understanding for images, code, and long text",
+            "Deep integration with Gmail, Docs, Drive, and YouTube",
+            "Multimodal understanding for images, video, code, and long text",
             "Available on Web, Android, and iOS"
         ],
         officialUrl: "https://gemini.google.com",
+        trending: true
+    },
+    {
+        id: "deepseek",
+        name: "DeepSeek",
+        category: "AI Chatbots",
+        hasFreePlan: true,
+        pricingLabel: "Free (Open-Weights)",
+        freeLimit: "Generous free access on web and mobile apps with DeepThink reasoning and web search enabled.",
+        description: "High-efficiency reasoning and coding AI assistant offering strong math, logic, and programming performance at zero cost.",
+        features: [
+            "DeepThink step-by-step chain-of-thought reasoning mode",
+            "Strong performance on coding and mathematical problem solving",
+            "Live web search integration on web and mobile apps"
+        ],
+        officialUrl: "https://chat.deepseek.com",
         trending: true
     },
     {
@@ -53,24 +70,106 @@ const AI_TOOLS = [
         name: "Grok",
         category: "AI Chatbots",
         hasFreePlan: true,
-        pricingLabel: "Free / X Premium+ & SuperGrok",
-        freeLimit: "Free tier available on grok.com and X with rolling message limits every few hours; higher caps require a paid subscription.",
+        pricingLabel: "Free / SuperGrok & X",
+        freeLimit: "Free tier available on grok.com and X with rolling message limits every few hours.",
         description: "xAI's conversational assistant with real-time web and X post awareness, coding support, and image generation.",
         features: [
             "Real-time web and X platform information retrieval",
-            "DeepSearch reasoning mode and Aurora image generation",
+            "DeepSearch reasoning mode and built-in image generation",
             "Available via standalone web/app and inside X"
         ],
         officialUrl: "https://grok.com",
         trending: true
     },
     {
+        id: "perplexity",
+        name: "Perplexity AI",
+        category: "AI Chatbots",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$20/mo",
+        freeLimit: "Unlimited standard quick searches for free; limited daily Pro searches with advanced reasoning models.",
+        description: "AI-powered answer engine that searches the live web and cites verifiable sources for every response.",
+        features: [
+            "Real-time web search with inline clickable source citations",
+            "Academic, Web, and Social search focus filters",
+            "Spaces for organizing collaborative research threads"
+        ],
+        officialUrl: "https://www.perplexity.ai",
+        trending: true
+    },
+    {
+        id: "microsoft-copilot",
+        name: "Microsoft Copilot",
+        category: "AI Chatbots",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$20/mo",
+        freeLimit: "Free conversational access, web search, and image generation across Windows, Edge, and mobile.",
+        description: "Microsoft's everyday AI companion integrated across Windows, Edge browser, and Microsoft 365 apps.",
+        features: [
+            "Live Bing web grounding with cited links",
+            "Built-in image creation and voice conversation mode",
+            "Native integration in Windows and Edge sidebar"
+        ],
+        officialUrl: "https://copilot.microsoft.com",
+        trending: false
+    },
+    {
+        id: "meta-ai",
+        name: "Meta AI",
+        category: "AI Chatbots",
+        hasFreePlan: true,
+        pricingLabel: "100% Free",
+        freeLimit: "Completely free on meta.ai as well as inside WhatsApp, Instagram, and Messenger.",
+        description: "Fast, free AI assistant powered by Llama models for quick answers, brainstorming, and instant image generation.",
+        features: [
+            "Accessible directly inside WhatsApp, Instagram, and web",
+            "Real-time image generation as you type prompts",
+            "Zero subscription fees or paywalls"
+        ],
+        officialUrl: "https://www.meta.ai",
+        trending: false
+    },
+    {
+        id: "mistral-le-chat",
+        name: "Mistral Le Chat",
+        category: "AI Chatbots",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$14.99/mo",
+        freeLimit: "Free tier includes fast Flash Answers, web search, Canvas editing, and daily image generation.",
+        description: "European AI assistant by Mistral AI known for ultra-fast response speeds, coding, and document analysis.",
+        features: [
+            "Extremely fast token generation with Flash Answers",
+            "Interactive Canvas workspace for documents and code",
+            "Web search with source citations and image generation"
+        ],
+        officialUrl: "https://chat.mistral.ai",
+        trending: false
+    },
+    {
+        id: "poe",
+        name: "Poe",
+        category: "AI Chatbots",
+        hasFreePlan: true,
+        pricingLabel: "Free / Paid from ~$19.99/mo",
+        freeLimit: "Free daily compute points allow testing multiple AI models in one place.",
+        description: "Multi-model AI hub by Quora letting you chat with GPT, Claude, Gemini, Llama, and custom bots in one interface.",
+        features: [
+            "Access dozens of text, image, and video models under one login",
+            "Compare answers across different AI models easily",
+            "Create and share custom prompt bots"
+        ],
+        officialUrl: "https://poe.com",
+        trending: false
+    },
+
+    // --- AI Image Generation (9) ---
+    {
         id: "midjourney",
         name: "Midjourney",
         category: "AI Image Generation",
         hasFreePlan: false,
         pricingLabel: "Paid (From ~$10/mo)",
-        freeLimit: "No permanent free tier; requires a paid subscription to generate images on web or Discord.",
+        freeLimit: "No permanent free tier; requires a paid subscription starting at ~$10/month.",
         description: "Industry-leading text-to-image generator prized for artistic composition, photorealism, and lighting control.",
         features: [
             "High-resolution image upscaling and style references",
@@ -91,10 +190,106 @@ const AI_TOOLS = [
         features: [
             "Daily replenishing free token allowance",
             "Realtime Canvas and image-to-motion tools",
-            "Multiple preset art and photography models"
+            "Multiple preset art, 3D, and photography models"
         ],
         officialUrl: "https://leonardo.ai",
         trending: true
+    },
+    {
+        id: "ideogram",
+        name: "Ideogram",
+        category: "AI Image Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Basic ~$8/mo",
+        freeLimit: "Free tier grants weekly slow-queue generation credits with public gallery visibility.",
+        description: "AI image generator renowned for rendering accurate, legible typography inside logos, posters, and t-shirt designs.",
+        features: [
+            "Best-in-class text and typography accuracy inside images",
+            "Magic Prompt enhancer and style presets",
+            "Ideal for posters, logos, and social graphics"
+        ],
+        officialUrl: "https://ideogram.ai",
+        trending: true
+    },
+    {
+        id: "flux-black-forest",
+        name: "FLUX (Black Forest Labs)",
+        category: "AI Image Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free via Partners / API",
+        freeLimit: "Open-weights FLUX models can be used free on platforms like Hugging Face, Freepik, and NightCafe.",
+        description: "Next-generation image generation model family known for realistic hands, lighting, and prompt adherence.",
+        features: [
+            "Photorealistic detail and accurate human anatomy",
+            "Strong text rendering and complex scene composition",
+            "Available across multiple web playgrounds and APIs"
+        ],
+        officialUrl: "https://blackforestlabs.ai",
+        trending: false
+    },
+    {
+        id: "adobe-firefly",
+        name: "Adobe Firefly",
+        category: "AI Image Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Paid from ~$9.99/mo",
+        freeLimit: "Free Adobe account includes 25 monthly generative credits with watermark on free exports.",
+        description: "Commercially safe AI image generator trained on licensed Adobe Stock content with Photoshop Generative Fill.",
+        features: [
+            "Trained on licensed imagery for commercial safety",
+            "Generative Fill and object removal inside Photoshop",
+            "Structure and style reference matching"
+        ],
+        officialUrl: "https://firefly.adobe.com",
+        trending: false
+    },
+    {
+        id: "recraft",
+        name: "Recraft",
+        category: "AI Image Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Basic ~$12/mo",
+        freeLimit: "Free plan includes 50 daily credits (resets every 24 hours) with public image ownership.",
+        description: "AI design tool built specifically for graphic designers to generate editable SVG vectors, icons, and brand mockups.",
+        features: [
+            "Generates true scalable SVG vector illustrations and icons",
+            "Custom brand color palette enforcement",
+            "Infinite canvas with mockup generator"
+        ],
+        officialUrl: "https://www.recraft.ai",
+        trending: false
+    },
+    {
+        id: "playground-ai",
+        name: "Playground",
+        category: "AI Image Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$15/mo",
+        freeLimit: "Free tier lets users create limited daily designs and social graphics with templates.",
+        description: "AI graphic design and image creation platform tailored for logos, stickers, posters, and social media visuals.",
+        features: [
+            "Template-driven AI graphic and logo generation",
+            "Easy text and layout customization",
+            "Fast web-based visual editor"
+        ],
+        officialUrl: "https://playground.com",
+        trending: false
+    },
+    {
+        id: "freepik-ai",
+        name: "Freepik AI Suite",
+        category: "AI Image Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Essential ~$9/mo",
+        freeLimit: "Free users get limited daily AI image generations and background removals.",
+        description: "All-in-one creative platform combining Flux/Mystic image generation, AI upscaling, and stock design assets.",
+        features: [
+            "Access Mystic and Flux models in one studio",
+            "AI image upscaler, retouch, and mockup generator",
+            "Integrated with Freepik's huge icon and template library"
+        ],
+        officialUrl: "https://www.freepik.com/ai",
+        trending: false
     },
     {
         id: "canva-magic",
@@ -102,15 +297,33 @@ const AI_TOOLS = [
         category: "AI Image Generation",
         hasFreePlan: true,
         pricingLabel: "Free / Pro ~$15/mo",
-        freeLimit: "Free Canva users get limited lifetime AI image and text generation credits; Canva Pro unlocks higher monthly usage.",
-        description: "All-in-one visual design suite with built-in AI image generation, background remover, and social media templates.",
+        freeLimit: "Free Canva users get limited lifetime AI image credits; Canva Pro unlocks higher monthly usage.",
+        description: "Visual design suite with built-in AI image generation, background remover, and social media templates.",
         features: [
             "Text-to-image and Magic Edit inside design templates",
-            "One-click background removal and resizing (Pro)",
-            "Ideal for thumbnails, presentations, and posters"
+            "One-click background removal and Magic Resize (Pro)",
+            "Ideal for YouTube thumbnails, presentations, and posters"
         ],
         officialUrl: "https://www.canva.com/magic/",
         trending: false
+    },
+
+    // --- AI Video Generation (8) ---
+    {
+        id: "kling-ai",
+        name: "Kling AI",
+        category: "AI Video Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Standard ~$10/mo",
+        freeLimit: "Free plan provides daily login credits for generating short AI video clips with watermark.",
+        description: "High-realism AI video generator known for smooth human motion, physics accuracy, and 1080p output.",
+        features: [
+            "Realistic human movement and facial expressions",
+            "Image-to-video, text-to-video, and lip-sync features",
+            "Camera movement controls and motion brush"
+        ],
+        officialUrl: "https://klingai.com",
+        trending: true
     },
     {
         id: "runway",
@@ -121,7 +334,7 @@ const AI_TOOLS = [
         freeLimit: "Free plan includes a one-time grant of 125 credits (non-renewing) with watermarked exports.",
         description: "Generative AI video platform for text-to-video, image-to-video, and professional post-production editing.",
         features: [
-            "Gen-3 Alpha video synthesis and camera motion controls",
+            "Gen-3 Alpha / Gen-4 video synthesis and camera controls",
             "Background removal, inpainting, and lip-sync tools",
             "Browser-based multi-track video timeline"
         ],
@@ -129,37 +342,347 @@ const AI_TOOLS = [
         trending: true
     },
     {
+        id: "sora",
+        name: "OpenAI Sora",
+        category: "AI Video Generation",
+        hasFreePlan: false,
+        pricingLabel: "Included in ChatGPT Plus ($20/mo)",
+        freeLimit: "Requires an active ChatGPT Plus or Pro subscription; no standalone permanent free tier.",
+        description: "OpenAI's video generation model that creates cinematic clips from text or images with storyboard remixing.",
+        features: [
+            "Text-to-video and image-to-video up to 1080p (Pro)",
+            "Storyboard timeline for frame-by-frame direction",
+            "Remix, re-cut, and loop video tools"
+        ],
+        officialUrl: "https://sora.com",
+        trending: false
+    },
+    {
+        id: "hailuo-minimax",
+        name: "Hailuo AI (MiniMax)",
+        category: "AI Video Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Standard ~$9.99/mo",
+        freeLimit: "Free tier offers daily credits upon login for text-to-video and image-to-video generation.",
+        description: "Fast AI video creator praised for expressive character animation, dynamic camera angles, and subject consistency.",
+        features: [
+            "Subject Reference mode to keep character faces consistent",
+            "High-energy cinematic camera motion",
+            "Daily free credits for casual testing"
+        ],
+        officialUrl: "https://hailuoai.video",
+        trending: false
+    },
+    {
+        id: "luma-dream-machine",
+        name: "Luma Dream Machine",
+        category: "AI Video Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Lite ~$9.99/mo",
+        freeLimit: "Free plan allows limited monthly generations at standard speed with watermark.",
+        description: "AI video and image generator focused on smooth keyframe transitions and realistic physics.",
+        features: [
+            "Start and end keyframe interpolation",
+            "Extend and loop video clips seamlessly",
+            "Fast draft rendering mode"
+        ],
+        officialUrl: "https://lumalabs.ai/dream-machine",
+        trending: false
+    },
+    {
         id: "pika",
         name: "Pika",
         category: "AI Video Generation",
         hasFreePlan: true,
         pricingLabel: "Free / Standard ~$10/mo",
-        freeLimit: "Free tier grants limited monthly video generation credits with Pika watermark and standard queue speed.",
-        description: "Fast AI video creator tailored for social media clips, animations, and creative visual effects.",
+        freeLimit: "Free tier grants limited monthly video credits with Pika watermark and standard queue speed.",
+        description: "Fun, fast AI video creator tailored for social media clips, animations, and creative Pikaffects.",
         features: [
             "Text-to-video and image-to-video animation",
-            "Pikaffects and region-specific video modification",
+            "Pikaffects and scene element swapping",
             "Sound effects generation synced to video"
         ],
         officialUrl: "https://pika.art",
         trending: false
     },
     {
-        id: "elevenlabs",
-        name: "ElevenLabs",
+        id: "heygen",
+        name: "HeyGen",
         category: "AI Video Generation",
         hasFreePlan: true,
+        pricingLabel: "Free / Creator ~$29/mo",
+        freeLimit: "Free plan includes 3 videos per month (up to 3 minutes each) at 720p with HeyGen watermark.",
+        description: "Leading AI avatar and video translation platform for creating spokesperson videos without a camera.",
+        features: [
+            "Lifelike digital avatars with natural lip-sync",
+            "One-click video translation into 175+ languages with voice cloning",
+            "Ideal for explainers, training, and marketing videos"
+        ],
+        officialUrl: "https://www.heygen.com",
+        trending: false
+    },
+    {
+        id: "capcut-ai",
+        name: "CapCut AI",
+        category: "AI Video Generation",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$9.99/mo",
+        freeLimit: "Free web, desktop, and mobile editor with auto-captions, background removal, and AI effects.",
+        description: "Popular video editor packed with AI auto-captions, script-to-video, and social media templates.",
+        features: [
+            "Accurate multi-language auto captions and subtitles",
+            "One-click video background remover and relight",
+            "Built-in templates for Reels, Shorts, and TikTok"
+        ],
+        officialUrl: "https://www.capcut.com",
+        trending: false
+    },
+
+    // --- AI Audio & Music (6) ---
+    {
+        id: "elevenlabs",
+        name: "ElevenLabs",
+        category: "AI Audio & Music",
+        hasFreePlan: true,
         pricingLabel: "Free / Starter ~$5/mo",
-        freeLimit: "Free tier includes 10,000 characters/month (~10 minutes of audio) with attribution required for non-commercial use.",
-        description: "Realistic AI voice generator and dubbing studio used by video creators for voiceovers in 29+ languages including Hindi.",
+        freeLimit: "Free tier includes 10,000 characters/month (~10 minutes of audio) with attribution required.",
+        description: "Ultra-realistic AI voice generator and dubbing studio for voiceovers in 29+ languages including Hindi.",
         features: [
             "Natural multilingual text-to-speech including Hindi and Indian English",
             "Voice cloning and AI audio dubbing for videos",
             "Sound effects generator from text prompts"
         ],
         officialUrl: "https://elevenlabs.io",
+        trending: true
+    },
+    {
+        id: "suno",
+        name: "Suno",
+        category: "AI Audio & Music",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$10/mo",
+        freeLimit: "Free plan provides 50 credits/day (~10 songs/day) for non-commercial personal use.",
+        description: "AI music generator that creates complete radio-style songs with vocals, lyrics, and instruments from a prompt.",
+        features: [
+            "Generates full songs with vocals in Hindi, English, and dozens of languages",
+            "Custom lyrics mode and instrumental-only toggle",
+            "Extend and remix song sections easily"
+        ],
+        officialUrl: "https://suno.com",
+        trending: true
+    },
+    {
+        id: "udio",
+        name: "Udio",
+        category: "AI Audio & Music",
+        hasFreePlan: true,
+        pricingLabel: "Free / Standard ~$10/mo",
+        freeLimit: "Free tier grants daily and monthly credits for generating and remixing AI music tracks.",
+        description: "High-fidelity AI music studio known for rich vocal clarity, genre control, and stem downloads.",
+        features: [
+            "Detailed genre, mood, and vocal style controls",
+            "Track extension, inpainting, and audio upload remixing",
+            "High-quality stereo audio exports"
+        ],
+        officialUrl: "https://www.udio.com",
         trending: false
     },
+    {
+        id: "adobe-podcast",
+        name: "Adobe Podcast Enhance",
+        category: "AI Audio & Music",
+        hasFreePlan: true,
+        pricingLabel: "Free / Express ~$9.99/mo",
+        freeLimit: "Free tier lets you enhance up to 30 minutes of speech audio per day (max 500MB per file).",
+        description: "AI audio cleanup tool that removes background noise and echo to make phone recordings sound like a studio mic.",
+        features: [
+            "One-click background noise and room echo removal",
+            "Browser-based drag-and-drop workflow",
+            "Great for YouTubers, podcasters, and voiceovers"
+        ],
+        officialUrl: "https://podcast.adobe.com",
+        trending: false
+    },
+    {
+        id: "whisper-turboscribe",
+        name: "TurboScribe (Whisper)",
+        category: "AI Audio & Music",
+        hasFreePlan: true,
+        pricingLabel: "Free / Unlimited ~$10/mo",
+        freeLimit: "Free plan allows 3 free transcriptions every day (up to 30 minutes each) in 98+ languages.",
+        description: "Fast, accurate AI audio-to-text transcription powered by OpenAI Whisper for meetings, lectures, and videos.",
+        features: [
+            "Supports 98+ languages including Hindi and English",
+            "Exports transcripts as TXT, DOCX, PDF, and SRT subtitles",
+            "Speaker recognition and high accuracy"
+        ],
+        officialUrl: "https://turboscribe.ai",
+        trending: false
+    },
+    {
+        id: "mubert",
+        name: "Mubert",
+        category: "AI Audio & Music",
+        hasFreePlan: true,
+        pricingLabel: "Free / Creator ~$14/mo",
+        freeLimit: "Free Ambassador plan lets you generate royalty-free background tracks with Mubert attribution.",
+        description: "Generative royalty-free background music tool designed for YouTube videos, streams, and apps.",
+        features: [
+            "Generate custom-length tracks by mood, genre, or activity",
+            "Royalty-free background loops for content creators",
+            "Instant MP3/WAV rendering"
+        ],
+        officialUrl: "https://mubert.com",
+        trending: false
+    },
+
+    // --- AI Coding & App Builders (9) ---
+    {
+        id: "cursor",
+        name: "Cursor",
+        category: "AI Coding",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$20/mo",
+        freeLimit: "Hobby (Free) tier includes a two-week Pro trial plus limited monthly completions and agent requests.",
+        description: "AI-first code editor built on VS Code that understands your entire repository for multi-file edits.",
+        features: [
+            "Codebase-wide indexing and natural language editing",
+            "Agent / Composer mode for building and refactoring features",
+            "Compatible with existing VS Code extensions and themes"
+        ],
+        officialUrl: "https://www.cursor.com",
+        trending: true
+    },
+    {
+        id: "github-copilot",
+        name: "GitHub Copilot",
+        category: "AI Coding",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$10/mo",
+        freeLimit: "Free tier includes 2,000 code completions and 50 chat messages/month; free Pro for verified students.",
+        description: "AI pair programmer integrated directly into VS Code and major IDEs for real-time code suggestions and chat.",
+        features: [
+            "Inline autocomplete across dozens of programming languages",
+            "Workspace-aware chat and multi-file edits in VS Code",
+            "100% free Pro access for verified students and teachers"
+        ],
+        officialUrl: "https://github.com/features/copilot",
+        trending: true
+    },
+    {
+        id: "windsurf",
+        name: "Windsurf",
+        category: "AI Coding",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$15/mo",
+        freeLimit: "Free plan includes unlimited fast autocomplete plus monthly prompt credits for Cascade AI agent.",
+        description: "Agentic AI IDE with Cascade assistant that plans, writes, runs terminal commands, and debugs across files.",
+        features: [
+            "Cascade agent with deep codebase context and terminal execution",
+            "Unlimited fast inline code autocomplete on free tier",
+            "Supports VS Code extensions and settings import"
+        ],
+        officialUrl: "https://windsurf.com",
+        trending: false
+    },
+    {
+        id: "lovable",
+        name: "Lovable",
+        category: "AI Coding",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$25/mo",
+        freeLimit: "Free tier grants 5 daily credits (up to 30/month) to build and preview web apps from prompts.",
+        description: "Full-stack AI web app builder that turns plain English descriptions into React + Tailwind apps with GitHub sync.",
+        features: [
+            "Generates full-stack web apps with live instant preview",
+            "Two-way GitHub repository synchronization",
+            "Built-in Supabase database and authentication integration"
+        ],
+        officialUrl: "https://lovable.dev",
+        trending: true
+    },
+    {
+        id: "bolt-new",
+        name: "Bolt.new",
+        category: "AI Coding",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$20/mo",
+        freeLimit: "Free tier provides daily and monthly token limits to prompt, run, and deploy full-stack apps in browser.",
+        description: "Browser-based AI full-stack development environment powered by WebContainers with one-click deployment.",
+        features: [
+            "Runs Node.js servers and npm packages directly in the browser",
+            "Instant live preview and error auto-fixing",
+            "One-click Netlify deployment and code download"
+        ],
+        officialUrl: "https://bolt.new",
+        trending: false
+    },
+    {
+        id: "v0-vercel",
+        name: "v0 by Vercel",
+        category: "AI Coding",
+        hasFreePlan: true,
+        pricingLabel: "Free / Premium ~$20/mo",
+        freeLimit: "Free plan includes monthly message credits to generate UI components and full Next.js web pages.",
+        description: "Generative UI and web app builder by Vercel specializing in clean React, Tailwind CSS, and shadcn/ui designs.",
+        features: [
+            "Generates clean, responsive UI components and landing pages",
+            "Interactive visual preview and code inspection",
+            "One-click deployment to Vercel hosting"
+        ],
+        officialUrl: "https://v0.dev",
+        trending: false
+    },
+    {
+        id: "replit",
+        name: "Replit",
+        category: "AI Coding",
+        hasFreePlan: true,
+        pricingLabel: "Free / Core ~$20/mo",
+        freeLimit: "Free Starter plan allows building public apps in the browser with limited AI Agent trial usage.",
+        description: "Browser-based coding environment with Replit Agent that builds and deploys full apps from natural language.",
+        features: [
+            "Zero-setup cloud IDE directly in your browser or phone",
+            "AI Agent for generating project scaffolding and debugging",
+            "Built-in hosting, database, and domain deployment"
+        ],
+        officialUrl: "https://replit.com",
+        trending: false
+    },
+    {
+        id: "claude-code",
+        name: "Claude Code",
+        category: "AI Coding",
+        hasFreePlan: false,
+        pricingLabel: "Included in Claude Pro ($20/mo)",
+        freeLimit: "Requires a Claude Pro/Max subscription or Anthropic API credits; runs directly in your terminal.",
+        description: "Agentic command-line coding tool by Anthropic that edits files, runs tests, and manages Git commits.",
+        features: [
+            "Works directly inside your local terminal and VS Code",
+            "Understands entire repositories and runs shell commands",
+            "Ideal for complex refactoring and debugging"
+        ],
+        officialUrl: "https://docs.anthropic.com/en/docs/claude-code",
+        trending: false
+    },
+    {
+        id: "codeium-tabnine",
+        name: "Tabnine",
+        category: "AI Coding",
+        hasFreePlan: true,
+        pricingLabel: "Free / Dev ~$9/mo",
+        freeLimit: "Basic free tier provides short inline code completions across popular IDEs.",
+        description: "Privacy-focused AI coding assistant with zero data retention options for individual developers and teams.",
+        features: [
+            "Strict code privacy with zero training on user code",
+            "Supports VS Code, JetBrains, Vim, and Eclipse",
+            "Context-aware unit test and documentation generation"
+        ],
+        officialUrl: "https://www.tabnine.com",
+        trending: false
+    },
+
+    // --- AI Writing & SEO (7) ---
     {
         id: "grammarly",
         name: "Grammarly",
@@ -177,22 +700,6 @@ const AI_TOOLS = [
         trending: false
     },
     {
-        id: "jasper",
-        name: "Jasper",
-        category: "AI Writing",
-        hasFreePlan: false,
-        pricingLabel: "Paid (7-Day Free Trial)",
-        freeLimit: "No permanent free plan; offers a 7-day free trial (card required) starting around $49/month after trial.",
-        description: "Enterprise-focused AI marketing and content platform built to maintain consistent brand voice across teams.",
-        features: [
-            "Custom Brand Voice and style guide enforcement",
-            "Campaign workflow templates for blogs and ads",
-            "Team collaboration and SEO mode integrations"
-        ],
-        officialUrl: "https://www.jasper.ai",
-        trending: false
-    },
-    {
         id: "quillbot",
         name: "QuillBot",
         category: "AI Writing",
@@ -202,64 +709,130 @@ const AI_TOOLS = [
         description: "Popular paraphrasing, grammar checking, and summarizing tool for students, researchers, and bloggers.",
         features: [
             "Sentence rewriter with multiple tone modes",
-            "Built-in grammar checker and citation generator",
+            "Built-in grammar checker, summarizer, and citation generator",
             "Chrome and MS Word integrations"
         ],
         officialUrl: "https://quillbot.com",
         trending: false
     },
     {
-        id: "github-copilot",
-        name: "GitHub Copilot",
-        category: "AI Coding",
-        hasFreePlan: true,
-        pricingLabel: "Free / Pro ~$10/mo",
-        freeLimit: "Free tier includes 2,000 code completions and 50 chat messages per month; free Pro access for verified students.",
-        description: "AI pair programmer integrated directly into VS Code and major IDEs for real-time code suggestions and chat.",
+        id: "jasper",
+        name: "Jasper",
+        category: "AI Writing",
+        hasFreePlan: false,
+        pricingLabel: "Paid (7-Day Free Trial)",
+        freeLimit: "No permanent free plan; offers a 7-day free trial (card required) starting around $49/month.",
+        description: "Enterprise-focused AI marketing and content platform built to maintain consistent brand voice across teams.",
         features: [
-            "Inline autocomplete across dozens of languages",
-            "Workspace-aware chat and multi-file edits in VS Code",
-            "Free for verified students and open-source maintainers"
+            "Custom Brand Voice and style guide enforcement",
+            "Campaign workflow templates for blogs, emails, and ads",
+            "Team collaboration and SEO mode integrations"
         ],
-        officialUrl: "https://github.com/features/copilot",
-        trending: true
-    },
-    {
-        id: "cursor",
-        name: "Cursor",
-        category: "AI Coding",
-        hasFreePlan: true,
-        pricingLabel: "Free / Pro ~$20/mo",
-        freeLimit: "Hobby (Free) tier includes a two-week Pro trial plus limited monthly slow requests and completions.",
-        description: "AI-first code editor built on VS Code that understands your entire repository for multi-file edits.",
-        features: [
-            "Codebase-wide indexing and natural language editing",
-            "Composer mode for generating and refactoring features",
-            "Compatible with existing VS Code extensions and themes"
-        ],
-        officialUrl: "https://www.cursor.com",
-        trending: true
-    },
-    {
-        id: "replit",
-        name: "Replit",
-        category: "AI Coding",
-        hasFreePlan: true,
-        pricingLabel: "Free / Core ~$20/mo",
-        freeLimit: "Free Starter plan allows building public apps in the browser with limited AI Agent trial usage.",
-        description: "Browser-based coding environment with Replit Agent that builds and deploys full apps from natural language prompts.",
-        features: [
-            "Zero-setup cloud IDE directly in your browser",
-            "AI Agent for generating project scaffolding and debugging",
-            "Built-in hosting and database tools"
-        ],
-        officialUrl: "https://replit.com",
+        officialUrl: "https://www.jasper.ai",
         trending: false
+    },
+    {
+        id: "copy-ai",
+        name: "Copy.ai",
+        category: "AI Writing",
+        hasFreePlan: true,
+        pricingLabel: "Free / Starter ~$49/mo",
+        freeLimit: "Free plan includes up to 2,000 words in chat for testing marketing copy and workflows.",
+        description: "AI go-to-market and copywriting platform for generating ad copy, product descriptions, and sales emails.",
+        features: [
+            "Templates for social captions, cold emails, and ad headlines",
+            "Automated content workflows for marketing teams",
+            "Multi-language copy generation"
+        ],
+        officialUrl: "https://www.copy.ai",
+        trending: false
+    },
+    {
+        id: "writesonic",
+        name: "Writesonic",
+        category: "AI Writing",
+        hasFreePlan: true,
+        pricingLabel: "Free Trial / Lite ~$39/mo",
+        freeLimit: "Free trial grants limited credits to test SEO article writer and keyword research tools.",
+        description: "SEO-focused AI content platform for drafting fact-checked blog articles with real-time Google search data.",
+        features: [
+            "SEO Article Writer with live competitor analysis",
+            "Built-in keyword clustering and internal linking",
+            "WordPress one-click publishing"
+        ],
+        officialUrl: "https://writesonic.com",
+        trending: false
+    },
+    {
+        id: "deepl-write",
+        name: "DeepL Translator & Write",
+        category: "AI Writing",
+        hasFreePlan: true,
+        pricingLabel: "Free / Pro ~$8.74/mo",
+        freeLimit: "Free web and app access for text translation and writing style refinement with character limits.",
+        description: "High-accuracy AI translation and writing companion prized for natural phrasing across 30+ languages.",
+        features: [
+            "Nuanced, context-aware language translation",
+            "DeepL Write polishes clarity and tone in English/German",
+            "Document translation for PDF and DOCX files"
+        ],
+        officialUrl: "https://www.deepl.com",
+        trending: false
+    },
+    {
+        id: "rytr",
+        name: "Rytr",
+        category: "AI Writing",
+        hasFreePlan: true,
+        pricingLabel: "Free / Unlimited ~$7.50/mo",
+        freeLimit: "Free plan lets you generate up to 10,000 characters per month across 40+ writing use cases.",
+        description: "Budget-friendly AI writing assistant for quick emails, blog outlines, and social media posts.",
+        features: [
+            "40+ ready-to-use copywriting templates",
+            "20+ tone presets and built-in plagiarism checker",
+            "Simple, distraction-free editor"
+        ],
+        officialUrl: "https://rytr.me",
+        trending: false
+    },
+
+    // --- AI Productivity & Design (7) ---
+    {
+        id: "notebooklm",
+        name: "Google NotebookLM",
+        category: "AI Productivity & Design",
+        hasFreePlan: true,
+        pricingLabel: "Free / Plus via Google One",
+        freeLimit: "Free Google account allows creating up to 100 notebooks with 50 sources each and Audio Overviews.",
+        description: "Source-grounded AI research notebook that answers strictly from your uploaded PDFs, docs, and YouTube links.",
+        features: [
+            "Generates realistic two-host AI Audio Overviews (podcasts) from your notes",
+            "Inline citations pointing directly to exact passages in your PDFs",
+            "Creates study guides, timelines, and FAQs automatically"
+        ],
+        officialUrl: "https://notebooklm.google.com",
+        trending: true
+    },
+    {
+        id: "gamma",
+        name: "Gamma",
+        category: "AI Productivity & Design",
+        hasFreePlan: true,
+        pricingLabel: "Free / Plus ~$8/mo",
+        freeLimit: "Free plan includes 400 one-time AI credits to generate presentations, documents, and webpages.",
+        description: "AI presentation and deck builder that turns a topic or outline into polished slides in seconds.",
+        features: [
+            "Generates full slide decks with layouts and images from one prompt",
+            "Exports cleanly to PowerPoint (PPTX), PDF, and Google Slides",
+            "One-click theme restyling"
+        ],
+        officialUrl: "https://gamma.app",
+        trending: true
     },
     {
         id: "notion-ai",
         name: "Notion AI",
-        category: "AI Productivity",
+        category: "AI Productivity & Design",
         hasFreePlan: true,
         pricingLabel: "Free Trial / Add-on ~$10/mo",
         freeLimit: "Free Notion accounts get limited complimentary AI responses to test Q&A, summaries, and drafting.",
@@ -273,20 +846,68 @@ const AI_TOOLS = [
         trending: false
     },
     {
-        id: "perplexity",
-        name: "Perplexity AI",
-        category: "AI Productivity",
+        id: "otter-ai",
+        name: "Otter.ai",
+        category: "AI Productivity & Design",
         hasFreePlan: true,
-        pricingLabel: "Free / Pro ~$20/mo",
-        freeLimit: "Unlimited standard quick searches for free; limited daily Pro searches with advanced reasoning models.",
-        description: "AI-powered answer engine that searches the live web and cites verifiable sources for every response.",
+        pricingLabel: "Free / Pro ~$8.33/mo",
+        freeLimit: "Free Basic plan includes 300 monthly transcription minutes (up to 30 minutes per conversation).",
+        description: "AI meeting assistant that joins Zoom, Google Meet, and Teams calls to transcribe and summarize action items.",
         features: [
-            "Real-time web search with inline source citations",
-            "Follow-up contextual threads and Academic/Web filters",
-            "Spaces for organizing research topics"
+            "Automated meeting notes, summaries, and action items",
+            "Live speaker identification and searchable transcripts",
+            "Syncs with Google Calendar and Zoom"
         ],
-        officialUrl: "https://www.perplexity.ai",
-        trending: true
+        officialUrl: "https://otter.ai",
+        trending: false
+    },
+    {
+        id: "framer-ai",
+        name: "Framer AI",
+        category: "AI Productivity & Design",
+        hasFreePlan: true,
+        pricingLabel: "Free / Mini ~$5/mo",
+        freeLimit: "Free plan lets you design and publish a site on a framer.website subdomain with AI layout tools.",
+        description: "No-code web design and publishing platform with AI page generation, localization, and animations.",
+        features: [
+            "AI-assisted responsive landing page creation",
+            "Built-in CMS, SEO tools, and fast global hosting",
+            "Smooth interactive animations without coding"
+        ],
+        officialUrl: "https://www.framer.com",
+        trending: false
+    },
+    {
+        id: "napkin-ai",
+        name: "Napkin AI",
+        category: "AI Productivity & Design",
+        hasFreePlan: true,
+        pricingLabel: "Free / Starter ~$9/mo",
+        freeLimit: "Free Starter plan includes weekly AI visual generation credits with PNG, SVG, and PDF exports.",
+        description: "Turns plain text paragraphs into clean flowcharts, infographics, and business diagrams automatically.",
+        features: [
+            "One-click conversion of text into editable flowcharts and diagrams",
+            "Customizable icons, connectors, and color palettes",
+            "Exports as SVG, PNG, or PPT slides"
+        ],
+        officialUrl: "https://www.napkin.ai",
+        trending: false
+    },
+    {
+        id: "tome-beautiful-ai",
+        name: "Beautiful.ai",
+        category: "AI Productivity & Design",
+        hasFreePlan: false,
+        pricingLabel: "Paid (14-Day Free Trial)",
+        freeLimit: "No permanent free plan; offers a 14-day free trial starting around $12/month (billed annually).",
+        description: "Smart presentation software with DesignerBot AI that auto-adjusts slide layouts as you add content.",
+        features: [
+            "Smart Slide templates that automatically maintain alignment",
+            "DesignerBot generates draft decks from prompts",
+            "Exports to PowerPoint and PDF"
+        ],
+        officialUrl: "https://www.beautiful.ai",
+        trending: false
     }
 ];
 
@@ -296,10 +917,10 @@ const GUIDES_CONTENT = {
         title: "How to Choose Between Free and Paid AI Plans",
         tag: "Beginner Guide",
         body: `
-            <p>Most major AI tools use a <strong>freemium model</strong>, which means you can test their core capabilities at zero cost before spending money.</p>
+            <p>Most major AI tools use a <strong>freemium model</strong>, letting you test their core capabilities at zero cost before spending money.</p>
             <div class="modal-section">
                 <h4>1. Understand Daily vs. One-Time Credits</h4>
-                <p>Tools like <strong>Leonardo AI</strong> reset your free tokens every 24 hours, making them great for ongoing light use. In contrast, tools like <strong>Runway</strong> give a one-time credit grant—use those carefully for testing quality.</p>
+                <p>Tools like <strong>Leonardo AI</strong>, <strong>Suno</strong>, and <strong>Recraft</strong> reset free credits every 24 hours, making them great for regular light use. In contrast, tools like <strong>Runway</strong> or <strong>Gamma</strong> give a one-time credit grant—use those carefully for testing quality.</p>
             </div>
             <div class="modal-section">
                 <h4>2. When Should You Upgrade?</h4>
@@ -315,7 +936,7 @@ const GUIDES_CONTENT = {
         title: "Building Websites with AI Without Complex Setup",
         tag: "Coding Workflow",
         body: `
-            <p>You do not need heavy frameworks like React or Node.js to launch a fast, high-ranking directory or content website.</p>
+            <p>You do not need heavy frameworks to launch a fast, high-ranking directory or content website.</p>
             <div class="modal-section">
                 <h4>The Zero-Overhead Stack</h4>
                 <ul>
@@ -330,12 +951,12 @@ const GUIDES_CONTENT = {
         title: "Structured Prompting for Accurate Research & Writing",
         tag: "Prompting",
         body: `
-            <p>Generic prompts produce generic answers. Structuring your instructions improves accuracy across ChatGPT, Claude, and Gemini.</p>
+            <p>Generic prompts produce generic answers. Structuring your instructions improves accuracy across ChatGPT, Claude, DeepSeek, and Gemini.</p>
             <div class="modal-section">
                 <h4>Use the 3-Part Prompt Formula</h4>
                 <ul>
-                    <li><strong>Context & Role:</strong> Define who the AI is helping and the target audience (e.g., beginners in India and globally).</li>
-                    <li><strong>Clear Constraints:</strong> Specify word count, tone, and ask it to clearly note uncertainties instead of guessing.</li>
+                    <li><strong>Context & Role:</strong> Define who the AI is helping and the target audience.</li>
+                    <li><strong>Clear Constraints:</strong> Specify word count, tone, and ask it to note uncertainties instead of guessing.</li>
                     <li><strong>Output Format:</strong> Request bullet points, comparison tables, or step-by-step checklists.</li>
                 </ul>
             </div>
@@ -357,34 +978,27 @@ const closeModalBtn = document.getElementById("closeModalBtn");
 const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 const navLinks = document.getElementById("navLinks");
 
+// Comparison DOM Elements
+const compareSelect1 = document.getElementById("compareSelect1");
+const compareSelect2 = document.getElementById("compareSelect2");
+const compareSelect3 = document.getElementById("compareSelect3");
+const compareHead = document.getElementById("compareHead");
+const compareBody = document.getElementById("compareBody");
+
 // ===== Filter State =====
 let currentCategory = "All";
 let searchQuery = "";
 let freeOnly = false;
 
-// ===== Create Single Tool Card HTML =====
-function createToolCard(tool) {
+// ===== Create Compact Pill Card (Name + Free/Paid Badge Only) =====
+function createToolPill(tool) {
     const badgeClass = tool.hasFreePlan ? "pricing-free" : "pricing-paid";
+    const badgeText = tool.hasFreePlan ? "Free" : "Paid";
     return `
-        <article class="tool-card">
-            <div>
-                <div class="tool-top">
-                    <div class="tool-title-group">
-                        <span class="tool-category">${tool.category}</span>
-                        <h3>${tool.name}</h3>
-                    </div>
-                    <span class="pricing-badge ${badgeClass}">${tool.pricingLabel}</span>
-                </div>
-                <p class="tool-desc">${tool.description}</p>
-                <div class="tool-limit">
-                    <strong>Free Tier Info:</strong> ${tool.freeLimit}
-                </div>
-            </div>
-            <div class="tool-actions">
-                <a href="${tool.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Official Site ↗</a>
-                <button class="btn btn-outline" onclick="openToolModal('${tool.id}')">Details</button>
-            </div>
-        </article>
+        <button type="button" class="tool-pill" onclick="openToolModal('${tool.id}')" title="Click to view ${tool.name} details">
+            <span class="pill-name">${tool.name}</span>
+            <span class="pricing-badge ${badgeClass}">${badgeText}</span>
+        </button>
     `;
 }
 
@@ -404,7 +1018,7 @@ function renderDirectory() {
         return matchesCategory && matchesFree && matchesSearch;
     });
 
-    resultsCount.textContent = `Showing ${filtered.length} of ${AI_TOOLS.length} verified AI tools`;
+    resultsCount.textContent = `Showing ${filtered.length} of ${AI_TOOLS.length} verified AI tools (Click any tool for details)`;
 
     if (filtered.length === 0) {
         toolsGrid.innerHTML = `
@@ -416,17 +1030,113 @@ function renderDirectory() {
         return;
     }
 
-    toolsGrid.innerHTML = filtered.map(createToolCard).join("");
+    toolsGrid.innerHTML = filtered.map(createToolPill).join("");
 }
 
 // ===== Render Trending Section =====
 function renderTrending() {
     const trendingTools = AI_TOOLS.filter(tool => tool.trending);
-    trendingGrid.innerHTML = trendingTools.map(createToolCard).join("");
+    trendingGrid.innerHTML = trendingTools.map(createToolPill).join("");
+}
+
+// ===== Interactive Comparison Logic =====
+function initCompareSelectors() {
+    const sortedTools = [...AI_TOOLS].sort((a, b) => a.name.localeCompare(b.name));
+    const optionsHtml = sortedTools
+        .map(t => `<option value="${t.id}">${t.name} (${t.hasFreePlan ? "Free" : "Paid"})</option>`)
+        .join("");
+
+    compareSelect1.innerHTML = optionsHtml;
+    compareSelect2.innerHTML = optionsHtml;
+    compareSelect3.innerHTML = `<option value="">-- None (Compare 2 Tools) --</option>` + optionsHtml;
+
+    // Default initial comparison: ChatGPT vs Claude vs Google Gemini
+    compareSelect1.value = "chatgpt";
+    compareSelect2.value = "claude";
+    compareSelect3.value = "gemini";
+
+    compareSelect1.addEventListener("change", renderComparisonTable);
+    compareSelect2.addEventListener("change", renderComparisonTable);
+    compareSelect3.addEventListener("change", renderComparisonTable);
+
+    renderComparisonTable();
+}
+
+function renderComparisonTable() {
+    const selectedIds = [compareSelect1.value, compareSelect2.value, compareSelect3.value].filter(Boolean);
+    const selectedTools = selectedIds
+        .map(id => AI_TOOLS.find(t => t.id === id))
+        .filter(Boolean);
+
+    if (selectedTools.length === 0) return;
+
+    compareHead.innerHTML = `
+        <tr>
+            <th>Feature</th>
+            ${selectedTools.map(t => `<th>${t.name}</th>`).join("")}
+        </tr>
+    `;
+
+    compareBody.innerHTML = `
+        <tr>
+            <td><strong>Category</strong></td>
+            ${selectedTools.map(t => `<td>${t.category}</td>`).join("")}
+        </tr>
+        <tr>
+            <td><strong>Free Plan?</strong></td>
+            ${selectedTools
+                .map(t => {
+                    const cls = t.hasFreePlan ? "pricing-free" : "pricing-paid";
+                    const label = t.hasFreePlan ? "Yes (Free Tier)" : "No Free Plan";
+                    return `<td><span class="pricing-badge ${cls}">${label}</span></td>`;
+                })
+                .join("")}
+        </tr>
+        <tr>
+            <td><strong>Pricing</strong></td>
+            ${selectedTools.map(t => `<td><strong>${t.pricingLabel}</strong></td>`).join("")}
+        </tr>
+        <tr>
+            <td><strong>Free Tier Limit</strong></td>
+            ${selectedTools.map(t => `<td>${t.freeLimit}</td>`).join("")}
+        </tr>
+        <tr>
+            <td><strong>Overview</strong></td>
+            ${selectedTools.map(t => `<td>${t.description}</td>`).join("")}
+        </tr>
+        <tr>
+            <td><strong>Key Highlights</strong></td>
+            ${selectedTools
+                .map(t => `<td><ul class="compare-list">${t.features.map(f => `<li>${f}</li>`).join("")}</ul></td>`)
+                .join("")}
+        </tr>
+        <tr>
+            <td><strong>Official Link</strong></td>
+            ${selectedTools
+                .map(t => `<td><a href="${t.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;">Open ${t.name} ↗</a></td>`)
+                .join("")}
+        </tr>
+    `;
+}
+
+function addToCompareFromModal(toolId) {
+    // Place tool in slot 3 if empty, otherwise rotate into slot 1/2/3 cleanly
+    if (compareSelect1.value !== toolId && compareSelect2.value !== toolId && compareSelect3.value !== toolId) {
+        if (!compareSelect3.value) {
+            compareSelect3.value = toolId;
+        } else {
+            compareSelect1.value = compareSelect2.value;
+            compareSelect2.value = compareSelect3.value;
+            compareSelect3.value = toolId;
+        }
+    }
+    renderComparisonTable();
+    closeModal();
+    document.getElementById("compare").scrollIntoView({ behavior: "smooth" });
 }
 
 // ===== Open Tool Detail Modal =====
-function openToolModal(toolId) {
+function renderToolModalContent(toolId) {
     const tool = AI_TOOLS.find(t => t.id === toolId);
     if (!tool) return;
 
@@ -449,13 +1159,24 @@ function openToolModal(toolId) {
                 <h4>Key Capabilities</h4>
                 <ul>${featuresList}</ul>
             </div>
-            <div class="modal-section">
-                <a href="${tool.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">Open ${tool.name} Official Website ↗</a>
+            <div class="modal-btn-row">
+                <a href="${tool.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit ${tool.name} ↗</a>
+                <button type="button" class="btn btn-outline" onclick="addToCompareFromModal('${tool.id}')">⚖️ Compare This Tool</button>
             </div>
         </div>
     `;
     detailModal.classList.add("open");
     detailModal.setAttribute("aria-hidden", "false");
+}
+
+function openToolModal(toolId) {
+    renderToolModalContent(toolId);
+    const tool = AI_TOOLS.find(t => t.id === toolId);
+    if (tool) {
+        const newUrl = `${window.location.pathname}?tool=${tool.id}`;
+        window.history.pushState({ toolId: tool.id }, "", newUrl);
+        document.title = `${tool.name} — Pricing, Free Plan & Review | Nexora AI`;
+    }
 }
 
 // ===== Open Guide Modal =====
@@ -475,9 +1196,13 @@ function openGuideModal(guideKey) {
 }
 
 // ===== Close Modal =====
-function closeModal() {
+function closeModal(skipHistory = false) {
     detailModal.classList.remove("open");
     detailModal.setAttribute("aria-hidden", "true");
+    if (!skipHistory) {
+        window.history.pushState({}, "", window.location.pathname);
+        document.title = "Nexora AI — Discover, Compare & Explore 55+ Best AI Tools";
+    }
 }
 
 // ===== Event Listeners =====
@@ -508,17 +1233,18 @@ freeOnlyToggle.addEventListener("change", (e) => {
     renderDirectory();
 });
 
-closeModalBtn.addEventListener("click", closeModal);
+closeModalBtn.addEventListener("click", () => closeModal(false));
 detailModal.addEventListener("click", (e) => {
-    if (e.target === detailModal) closeModal();
+    if (e.target === detailModal) closeModal(false);
 });
 document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
+    if (e.key === "Escape") closeModal(false);
 });
 
 mobileMenuBtn.addEventListener("click", () => {
     navLinks.classList.toggle("active");
 });
+
 // ===== URL Routing for Shareable Tool Pages =====
 function handleInitialUrl() {
     const params = new URLSearchParams(window.location.search);
@@ -526,41 +1252,24 @@ function handleInitialUrl() {
     if (toolParam) {
         const matchedTool = AI_TOOLS.find(t => t.id === toolParam);
         if (matchedTool) {
-            openToolModal(matchedTool.id);
+            renderToolModalContent(matchedTool.id);
+            document.title = `${matchedTool.name} — Pricing, Free Plan & Review | Nexora AI`;
         }
     }
 }
-
-// Update openToolModal & closeModal to sync browser URL
-const originalOpenToolModal = openToolModal;
-openToolModal = function(toolId) {
-    originalOpenToolModal(toolId);
-    const tool = AI_TOOLS.find(t => t.id === toolId);
-    if (tool) {
-        const newUrl = `${window.location.pathname}?tool=${tool.id}`;
-        window.history.pushState({ toolId: tool.id }, "", newUrl);
-        document.title = `${tool.name} — Pricing, Free Plan & Review | Nexora AI`;
-    }
-};
-
-const originalCloseModal = closeModal;
-closeModal = function() {
-    originalCloseModal();
-    window.history.pushState({}, "", window.location.pathname);
-    document.title = "Nexora AI — Discover. Compare. Create.";
-};
 
 window.addEventListener("popstate", () => {
     const params = new URLSearchParams(window.location.search);
     const toolParam = params.get("tool");
     if (toolParam) {
-        originalOpenToolModal(toolParam);
+        renderToolModalContent(toolParam);
     } else {
-        originalCloseModal();
+        closeModal(true);
     }
 });
 
 // ===== Initialize App =====
 renderDirectory();
 renderTrending();
+initCompareSelectors();
 handleInitialUrl();
