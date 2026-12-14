@@ -13419,4 +13419,716 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
 
 renderMyToolsDock();
 renderDirectory();
-initCompareSelectors();
+initCompareSelectors();// ===== PHASE B (PART 1): 2-CLICK TOOL FINDER & AI WORKFLOW RECIPES =====
+(function initPhaseBRetentionHub() {
+    if (document.getElementById("nexora-retention-hub")) return;
+
+    // 1. Inject clean, responsive dark-glass styles matching Nexora AI
+    const style = document.createElement("style");
+    style.textContent = `
+        #nexora-retention-hub {
+            max-width: 1200px;
+            margin: 36px auto 24px;
+            padding: 0 20px;
+            font-family: inherit;
+        }
+        .nx-hub-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        .nx-panel {
+            background: rgba(17, 24, 39, 0.78);
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(12px);
+        }
+        .nx-panel-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .nx-panel-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nx-pill-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            border: 1px solid rgba(129, 140, 248, 0.35);
+        }
+        .nx-quiz-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .nx-field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+        .nx-select {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: #0f172a;
+            color: #f1f5f9;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            font-size: 0.92rem;
+            outline: none;
+            cursor: pointer;
+        }
+        .nx-select:focus {
+            border-color: #818cf8;
+        }
+        .nx-quiz-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+        .nx-mini-card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+        .nx-mini-card:hover {
+            transform: translateY(-2px);
+            border-color: #818cf8;
+        }
+        .nx-mini-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .nx-mini-name {
+            font-weight: 700;
+            color: #f8fafc;
+            font-size: 0.98rem;
+            margin: 0;
+        }
+        .nx-free-chip {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            white-space: nowrap;
+        }
+        .nx-mini-desc {
+            font-size: 0.83rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+            margin: 0;
+        }
+        .nx-mini-limit {
+            font-size: 0.76rem;
+            color: #94a3b8;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 6px 9px;
+            border-radius: 8px;
+        }
+        .nx-mini-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .nx-btn-visit {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+        }
+        .nx-recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 16px;
+        }
+        .nx-recipe-card {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .nx-recipe-badge {
+            align-self: flex-start;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: rgba(245, 158, 11, 0.16);
+            color: #fcd34d;
+        }
+        .nx-recipe-title {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .nx-recipe-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .nx-recipe-steps li {
+            font-size: 0.83rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(30, 41, 59, 0.55);
+            padding: 7px 10px;
+            border-radius: 8px;
+        }
+        .nx-step-link {
+            color: #a5b4fc;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nx-step-link:hover {
+            text-decoration: underline;
+        }
+    `;
+    document.head.appendChild(style);
+
+    // 2. Workflow Recipes Data
+    const WORKFLOW_RECIPES = [
+        {
+            tag: "100% Free Creator Stack",
+            title: "Faceless YouTube Video in 15 Mins",
+            steps: [
+                { label: "1. Script & Hooks", tool: "ChatGPT / Claude", url: "https://chatgpt.com" },
+                { label: "2. Realistic Voiceover", tool: "ElevenLabs / TTSMaker", url: "https://elevenlabs.io" },
+                { label: "3. AI B-Roll Clips", tool: "Kling AI / Hailuo", url: "https://klingai.com" },
+                { label: "4. Auto-Captions & Edit", tool: "CapCut AI", url: "https://www.capcut.com" }
+            ]
+        },
+        {
+            tag: "Zero-to-Live Dev Stack",
+            title: "Build & Launch a Website Free",
+            steps: [
+                { label: "1. Generate Full UI & Code", tool: "Bolt.new / Lovable", url: "https://bolt.new" },
+                { label: "2. Edit Locally with AI", tool: "Cursor / Windsurf", url: "https://www.cursor.com" },
+                { label: "3. Free Auth & Database", tool: "Supabase", url: "https://supabase.com" },
+                { label: "4. Free Global Hosting", tool: "Cloudflare / Vercel", url: "https://pages.cloudflare.com" }
+            ]
+        },
+        {
+            tag: "Student & Research Stack",
+            title: "Assignments & PDFs in 10 Mins",
+            steps: [
+                { label: "1. Find Cited Papers", tool: "Consensus / Perplexity", url: "https://consensus.app" },
+                { label: "2. Audio Podcast Summary", tool: "Google NotebookLM", url: "https://notebooklm.google.com" },
+                { label: "3. Visual Flowcharts", tool: "Napkin AI", url: "https://www.napkin.ai" },
+                { label: "4. Free Citations (APA/MLA)", tool: "MyBib / Scribbr", url: "https://www.mybib.com" }
+            ]
+        },
+        {
+            tag: "Viral Growth Stack",
+            title: "Turn 1 Video into 10 Viral Shorts",
+            steps: [
+                { label: "1. Auto-Clip Best Moments", tool: "OpusClip", url: "https://www.opus.pro" },
+                { label: "2. Dub in Hindi / English", tool: "Dubverse.ai", url: "https://dubverse.ai" },
+                { label: "3. Thumbnail & Logo", tool: "Ideogram / Canva", url: "https://ideogram.ai" },
+                { label: "4. Schedule Social Posts", tool: "Buffer AI", url: "https://buffer.com/ai-assistant" }
+            ]
+        }
+    ];
+
+    // 3. Build Hub Container & Insert right above #directory
+    const hub = document.createElement("section");
+    hub.id = "nexora-retention-hub";
+    hub.innerHTML = `
+        <div class="nx-hub-grid">
+            <!-- 2-Click Tool Finder Quiz -->
+            <div class="nx-panel">
+                <div class="nx-panel-header">
+                    <h2 class="nx-panel-title">🎯 2-Click AI Tool Finder <span class="nx-pill-tag">Instant Match</span></h2>
+                </div>
+                <div class="nx-quiz-controls">
+                    <div class="nx-field">
+                        <label for="nxGoalSelect">1. Aapko kya kaam karna hai?</label>
+                        <select id="nxGoalSelect" class="nx-select">
+                            <option value="AI Chatbots">Chat, Research & PDF Q&A</option>
+                            <option value="AI Video Generation">Video Banana / Reels & Shorts</option>
+                            <option value="AI Image Generation">Image, Logo & Photo Editing</option>
+                            <option value="AI Coding">Coding, App & Website Building</option>
+                            <option value="AI Audio & Music">Voiceover, Song & Audio Cleanup</option>
+                            <option value="AI Writing">Writing, SEO & Paraphrasing</option>
+                            <option value="AI Productivity & Design">Slides, Resume, Notes & Meetings</option>
+                        </select>
+                    </div>
+                    <div class="nx-field">
+                        <label for="nxBudgetSelect">2. Budget / Plan Preference?</label>
+                        <select id="nxBudgetSelect" class="nx-select">
+                            <option value="unlimited">100% Free / Open Source First</option>
+                            <option value="free">Free Plan / Daily Free Credits</option>
+                            <option value="all">All Verified Tools (Free + Paid)</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="nxQuizResults" class="nx-quiz-results"></div>
+            </div>
+
+            <!-- AI Workflow Recipes -->
+            <div class="nx-panel">
+                <div class="nx-panel-header">
+                    <h2 class="nx-panel-title">⚡ Ready-Made AI Workflow Recipes <span class="nx-pill-tag">Step-by-Step Combos</span></h2>
+                </div>
+                <div class="nx-recipes-grid">
+                    ${WORKFLOW_RECIPES.map(r => `
+                        <div class="nx-recipe-card">
+                            <span class="nx-recipe-badge">${r.tag}</span>
+                            <h3 class="nx-recipe-title">${r.title}</h3>
+                            <ul class="nx-recipe-steps">
+                                ${r.steps.map(s => `
+                                    <li>
+                                        <span>${s.label}</span>
+                                        <a class="nx-step-link" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.tool} ↗</a>
+                                    </li>
+                                `).join("")}
+                            </ul>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+        </div>
+    `;
+
+    const directorySection = document.getElementById("directory") || document.querySelector("main");
+    if (directorySection && directorySection.parentNode) {
+        directorySection.parentNode.insertBefore(hub, directorySection);
+    } else {
+        document.body.appendChild(hub);
+    }
+
+    // 4. Quiz Matching Logic
+    function updateQuizResults() {
+        const goal = document.getElementById("nxGoalSelect").value;
+        const budget = document.getElementById("nxBudgetSelect").value;
+        const container = document.getElementById("nxQuizResults");
+
+        let matches = AI_TOOLS.filter(t => t.category === goal);
+
+        if (budget === "unlimited") {
+            const freeUnlimited = matches.filter(t =>
+                /100%\s*free|open\s*source|unlimited\s*free/i.test(`${t.pricingLabel} ${t.freeLimit}`)
+            );
+            matches = freeUnlimited.length >= 4 ? freeUnlimited : matches.filter(t => t.hasFreePlan);
+        } else if (budget === "free") {
+            matches = matches.filter(t => t.hasFreePlan);
+        }
+
+        const top4 = matches.slice(0, 4);
+        container.innerHTML = top4.map(tool => `
+            <div class="nx-mini-card">
+                <div>
+                    <div class="nx-mini-top">
+                        <h4 class="nx-mini-name">${tool.name}</h4>
+                        <span class="nx-free-chip">${tool.hasFreePlan ? "Free Tier" : "Paid"}</span>
+                    </div>
+                    <p class="nx-mini-desc" style="margin-top:6px;">${tool.description}</p>
+                </div>
+                <div>
+                    <div class="nx-mini-limit">${tool.freeLimit}</div>
+                    <div class="nx-mini-actions">
+                        <a class="nx-btn-visit" href="${tool.officialUrl}" target="_blank" rel="noopener noreferrer">Open Official Site ↗</a>
+                    </div>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    document.getElementById("nxGoalSelect").addEventListener("change", updateQuizResults);
+    document.getElementById("nxBudgetSelect").addEventListener("change", updateQuizResults);
+    updateQuizResults();
+})();// ===== PHASE B (PART 2): COPY-PASTE PROMPT LIBRARY & SMART RETENTION BADGES =====
+(function initPhaseBPart2() {
+    if (document.getElementById("nexora-prompt-library")) return;
+
+    // 1. Inject styles for Prompt Library & Smart Badges
+    const style = document.createElement("style");
+    style.textContent = `
+        #nexora-prompt-library {
+            max-width: 1200px;
+            margin: 0 auto 32px;
+            padding: 0 20px;
+            font-family: inherit;
+        }
+        .nx-prompt-panel {
+            background: rgba(17, 24, 39, 0.78);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(12px);
+        }
+        .nx-prompt-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .nx-ptab {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(15, 23, 42, 0.8);
+            color: #cbd5e1;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .nx-ptab:hover, .nx-ptab.active {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            border-color: transparent;
+        }
+        .nx-prompts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 14px;
+        }
+        .nx-prompt-card {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .nx-prompt-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .nx-prompt-title {
+            margin: 0;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .nx-prompt-tool {
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(99, 102, 241, 0.18);
+            color: #a5b4fc;
+            white-space: nowrap;
+        }
+        .nx-prompt-text {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 10px;
+            padding: 10px 12px;
+            line-height: 1.48;
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .nx-copy-btn {
+            align-self: flex-end;
+            padding: 7px 14px;
+            border-radius: 9px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: rgba(16, 185, 129, 0.18);
+            color: #6ee7b7;
+            transition: all 0.16s ease;
+        }
+        .nx-copy-btn:hover {
+            background: #10b981;
+            color: #fff;
+        }
+        /* Smart Retention Badges on Directory Cards */
+        .nx-smart-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 6px 0 4px;
+        }
+        .nx-badge-new {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(244, 63, 94, 0.18);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.35);
+        }
+        .nx-badge-unlimited {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.18);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+        .nx-spotlight-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(148, 163, 184, 0.15);
+        }
+        .nx-spot-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-right: 4px;
+        }
+        .nx-spot-chip {
+            font-size: 0.78rem;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.85);
+            color: #e2e8f0;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            text-decoration: none;
+            transition: border-color 0.15s ease;
+        }
+        .nx-spot-chip:hover {
+            border-color: #10b981;
+            color: #6ee7b7;
+        }
+    `;
+    document.head.appendChild(style);
+
+    // 2. Curated Copy-Paste Prompt Library Data
+    const PROMPT_LIBRARY = [
+        {
+            cat: "Coding",
+            title: "Full-Stack Bug Fixer & Root Cause",
+            tool: "Cursor / Claude / ChatGPT",
+            prompt: "Act as a senior full-stack engineer. Analyze the error and code below, identify the exact root cause in 2 sentences, provide the minimal clean fix, and explain how to prevent this bug in production:\n\n[PASTE ERROR & CODE HERE]"
+        },
+        {
+            cat: "Coding",
+            title: "Production Landing Page Generator",
+            tool: "Bolt.new / v0 / Lovable",
+            prompt: "Build a responsive, modern dark-mode SaaS landing page using semantic HTML, Tailwind CSS, and vanilla JS. Include a hero section with interactive preview, 3-tier pricing toggle, FAQ accordion, and smooth scroll animations for: [DESCRIBE YOUR APP]"
+        },
+        {
+            cat: "YouTube & Reels",
+            title: "High-Retention 60s Reel / Short Script",
+            tool: "ChatGPT / Claude",
+            prompt: "Write a 60-second vertical video script on [TOPIC]. Start with a 3-second pattern-interrupt hook, deliver 3 fast actionable points with visual B-roll cues in brackets, and end with a natural loop back to the opening line."
+        },
+        {
+            cat: "YouTube & Reels",
+            title: "Viral Thumbnail & Title Angles",
+            tool: "Ideogram / ChatGPT",
+            prompt: "Give me 10 high-CTR YouTube video titles under 55 characters for a video about [TOPIC]. For each title, suggest a 3-word bold thumbnail text and a high-contrast visual composition."
+        },
+        {
+            cat: "Study & Research",
+            title: "Complex Topic in Simple Terms + Quiz",
+            tool: "NotebookLM / Gemini / DeepSeek",
+            prompt: "Explain [COMPLEX TOPIC] like I am a beginner using a real-world analogy. Break it into 5 core building blocks, highlight 3 common misconceptions, and test me with 5 multiple-choice questions at the end."
+        },
+        {
+            cat: "Study & Research",
+            title: "Research Paper 5-Point Synthesis",
+            tool: "SciSpace / Consensus / Claude",
+            prompt: "Summarize the attached research text into: 1) Core Hypothesis, 2) Methodology & Sample Size, 3) Key Quantitative Findings, 4) Study Limitations, and 5) Practical Real-World Applications."
+        },
+        {
+            cat: "Resume & Career",
+            title: "ATS Resume Bullet Point Optimizer",
+            tool: "ChatGPT / Teal / Claude",
+            prompt: "Rewrite my resume bullet points below using the XYZ impact formula (Accomplished [X] as measured by [Y], by doing [Z]). Tailor keywords naturally to match this job description:\n\n[PASTE RESUME & JOB DESCRIPTION]"
+        },
+        {
+            cat: "Image & Design",
+            title: "Photorealistic Studio Product Shot",
+            tool: "FLUX.1 / Midjourney / Firefly",
+            prompt: "Commercial studio product photography of [PRODUCT], resting on a matte slate stone pedestal, soft diffused rim lighting, subtle morning condensation droplets, shallow depth of field, 85mm lens, f/2.8, ultra-detailed, clean minimalist background."
+        },
+        {
+            cat: "SEO & Marketing",
+            title: "Zero-Fluff SEO Blog Outline",
+            tool: "Perplexity / Jasper / Claude",
+            prompt: "Create a comprehensive SEO article outline targeting the keyword '[KEYWORD]'. Include search intent analysis, H1/H2/H3 structure answering People Also Ask questions, internal link ideas, and a compelling meta description under 155 characters."
+        }
+    ];
+
+    // 3. Build Prompt Library Section & Insert right after #nexora-retention-hub
+    const categories = ["All", ...new Set(PROMPT_LIBRARY.map(p => p.cat))];
+    const section = document.createElement("section");
+    section.id = "nexora-prompt-library";
+    section.innerHTML = `
+        <div class="nx-prompt-panel">
+            <div class="nx-panel-header">
+                <h2 class="nx-panel-title">📋 Copy-Paste AI Prompt Library <span class="nx-pill-tag" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border-color:rgba(16,185,129,0.35);">1-Click Copy</span></h2>
+            </div>
+            <div class="nx-prompt-tabs" id="nxPromptTabs">
+                ${categories.map((c, idx) => `
+                    <button type="button" class="nx-ptab ${idx === 0 ? "active" : ""}" data-cat="${c}">${c}</button>
+                `).join("")}
+            </div>
+            <div class="nx-prompts-grid" id="nxPromptsGrid"></div>
+            <div class="nx-spotlight-bar" id="nxSpotlightBar"></div>
+        </div>
+    `;
+
+    const retentionHub = document.getElementById("nexora-retention-hub");
+    if (retentionHub && retentionHub.parentNode) {
+        retentionHub.parentNode.insertBefore(section, retentionHub.nextSibling);
+    } else {
+        const dir = document.getElementById("directory") || document.body;
+        dir.parentNode.insertBefore(section, dir);
+    }
+
+    function renderPrompts(selectedCat) {
+        const grid = document.getElementById("nxPromptsGrid");
+        const filtered = selectedCat === "All"
+            ? PROMPT_LIBRARY
+            : PROMPT_LIBRARY.filter(p => p.cat === selectedCat);
+
+        grid.innerHTML = filtered.map((item, i) => `
+            <div class="nx-prompt-card">
+                <div>
+                    <div class="nx-prompt-head">
+                        <h3 class="nx-prompt-title">${item.title}</h3>
+                        <span class="nx-prompt-tool">${item.tool}</span>
+                    </div>
+                    <pre class="nx-prompt-text" style="margin-top:10px;">${item.prompt}</pre>
+                </div>
+                <button type="button" class="nx-copy-btn" data-idx="${i}">Copy Prompt</button>
+            </div>
+        `).join("");
+
+        grid.querySelectorAll(".nx-copy-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const idx = Number(btn.getAttribute("data-idx"));
+                const text = filtered[idx].prompt;
+                navigator.clipboard.writeText(text).then(() => {
+                    const orig = btn.textContent;
+                    btn.textContent = "Copied! ✓";
+                    setTimeout(() => { btn.textContent = orig; }, 1600);
+                });
+            });
+        });
+    }
+
+    document.getElementById("nxPromptTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".nx-ptab");
+        if (!btn) return;
+        document.querySelectorAll(".nx-ptab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPrompts(btn.getAttribute("data-cat"));
+    });
+
+    renderPrompts("All");
+
+    // 4. Spotlight Strip: 100% Free Unlimited & Newly Added Picks
+    const spotlightBar = document.getElementById("nxSpotlightBar");
+    const freeUnlimitedPicks = AI_TOOLS.filter(t =>
+        /100%\s*free|open\s*source|unlimited\s*free/i.test(`${t.pricingLabel} ${t.freeLimit}`)
+    ).slice(-6);
+
+    spotlightBar.innerHTML = `
+        <span class="nx-spot-label">🔥 100% Free Unlimited Spotlight:</span>
+        ${freeUnlimitedPicks.map(t => `
+            <a class="nx-spot-chip" href="${t.officialUrl}" target="_blank" rel="noopener noreferrer">${t.name} ↗</a>
+        `).join("")}
+    `;
+
+    // 5. Auto-inject "NEW" & "100% FREE UNLIMITED" badges onto Directory Tool Cards
+    const newToolIds = new Set(AI_TOOLS.slice(-60).map(t => t.id));
+    const toolByName = new Map(AI_TOOLS.map(t => [t.name.trim().toLowerCase(), t]));
+
+    function decorateDirectoryCards() {
+        const directory = document.getElementById("directory");
+        if (!directory) return;
+
+        directory.querySelectorAll("article, .tool-card, .card").forEach(card => {
+            if (card.querySelector(".nx-smart-badges")) return;
+            const heading = card.querySelector("h3, h4, .tool-title, .card-title");
+            if (!heading) return;
+
+            const tool = toolByName.get(heading.textContent.trim().toLowerCase());
+            if (!tool) return;
+
+            const isNew = newToolIds.has(tool.id);
+            const isFreeUnlimited = /100%\s*free|open\s*source|unlimited\s*free/i.test(
+                `${tool.pricingLabel} ${tool.freeLimit}`
+            );
+
+            if (!isNew && !isFreeUnlimited) return;
+
+            const badgeRow = document.createElement("div");
+            badgeRow.className = "nx-smart-badges";
+            if (isNew) {
+                badgeRow.innerHTML += `<span class="nx-badge-new">NEW</span>`;
+            }
+            if (isFreeUnlimited) {
+                badgeRow.innerHTML += `<span class="nx-badge-unlimited">100% FREE UNLIMITED</span>`;
+            }
+            heading.insertAdjacentElement("afterend", badgeRow);
+        });
+    }
+
+    decorateDirectoryCards();
+    const dirNode = document.getElementById("directory");
+    if (dirNode) {
+        const observer = new MutationObserver(() => decorateDirectoryCards());
+        observer.observe(dirNode, { childList: true, subtree: true });
+    }
+})();// ===== FIX EXTRA '+' SIGNS IN HEADERS & NAV LINKS =====
+document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #directory .section-desc, #totalToolsBadge").forEach(el => {
+    el.textContent = el.textContent
+        .replace(/(\d[\d,]*)\++/g, `${AI_TOOLS.length.toLocaleString()}+`)
+        .replace(/\+{2,}/g, "+");
+});
