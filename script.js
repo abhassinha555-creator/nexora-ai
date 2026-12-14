@@ -14131,4 +14131,138 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     el.textContent = el.textContent
         .replace(/(\d[\d,]*)\++/g, `${AI_TOOLS.length.toLocaleString()}+`)
         .replace(/\+{2,}/g, "+");
-});
+});// ===== UNIFORM COLLAPSIBLE ACCORDION (MINIMIZE/EXPAND) FOR ALL SECTIONS =====
+(function initUniformSectionToggles() {
+    if (document.getElementById("nx-accordion-styles")) return;
+
+    const style = document.createElement("style");
+    style.id = "nx-accordion-styles";
+    style.textContent = `
+        .nx-toggle-btn {
+            background: rgba(59, 130, 246, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #60a5fa;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+        .nx-toggle-btn:hover {
+            background: rgba(59, 130, 246, 0.28);
+            color: #93c5fd;
+        }
+        .nx-clickable-header {
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .nx-section-collapsed {
+            display: none !important;
+        }
+        /* Clean header layout for Category-Wise Top Picks (#trending-split) */
+        #trending-split .nx-top-bar {
+            background: rgba(17, 24, 39, 0.78);
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 18px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        #trending-split .nx-top-bar-text h2 {
+            margin: 0 0 4px 0;
+        }
+        #trending-split .nx-top-bar-text p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: #94a3b8;
+        }
+    `;
+    document.head.appendChild(style);
+
+    function attachToggle(headerEl, bodyEls, startCollapsed = false) {
+        if (!headerEl || headerEl.dataset.nxToggleReady) return;
+        headerEl.dataset.nxToggleReady = "true";
+        headerEl.classList.add("nx-clickable-header");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nx-toggle-btn";
+        btn.setAttribute("aria-label", "Expand or minimize section");
+        btn.textContent = startCollapsed ? "▼" : "▲";
+        headerEl.appendChild(btn);
+
+        let collapsed = startCollapsed;
+        const applyState = () => {
+            bodyEls.forEach(el => {
+                if (el) el.classList.toggle("nx-section-collapsed", collapsed);
+            });
+            btn.textContent = collapsed ? "▼" : "▲";
+        };
+
+        applyState();
+
+        headerEl.addEventListener("click", (e) => {
+            if (e.target.closest("a, select, input")) return;
+            collapsed = !collapsed;
+            applyState();
+        });
+    }
+
+    // 1. Category-Wise Top Picks (#trending-split)
+    const trendingSec = document.getElementById("trending-split");
+    if (trendingSec && !trendingSec.querySelector(".nx-top-bar")) {
+        const heading = trendingSec.querySelector("h2");
+        const desc = trendingSec.querySelector(".section-desc, p");
+        const bodyItems = Array.from(trendingSec.children).filter(
+            el => el !== heading && el !== desc
+        );
+
+        const bar = document.createElement("div");
+        bar.className = "nx-top-bar";
+        const textWrap = document.createElement("div");
+        textWrap.className = "nx-top-bar-text";
+
+        if (heading) textWrap.appendChild(heading);
+        if (desc) {
+            textWrap.appendChild(desc);
+        } else {
+            const sub = document.createElement("p");
+            sub.textContent = "Click here to expand/collapse category-wise top AI picks";
+            textWrap.appendChild(sub);
+        }
+
+        bar.appendChild(textWrap);
+        trendingSec.insertBefore(bar, trendingSec.firstChild);
+        attachToggle(bar, bodyItems, false);
+    }
+
+    // 2. 2-Click AI Tool Finder & 3. Ready-Made AI Workflow Recipes
+    document.querySelectorAll("#nexora-retention-hub .nx-panel").forEach(panel => {
+        const header = panel.querySelector(".nx-panel-header");
+        const bodyItems = Array.from(panel.children).filter(el => el !== header);
+        attachToggle(header, bodyItems, false);
+    });
+
+    // 4. Copy-Paste AI Prompt Library
+    const promptPanel = document.querySelector("#nexora-prompt-library .nx-prompt-panel");
+    if (promptPanel) {
+        const header = promptPanel.querySelector(".nx-panel-header");
+        const bodyItems = Array.from(promptPanel.children).filter(el => el !== header);
+        attachToggle(header, bodyItems, false);
+    }
+})();
