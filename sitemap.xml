@@ -1,116 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=chatgpt</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=chatgpt</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=claude</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=claude</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=gemini</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=gemini</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=grok</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=midjourney</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=midjourney</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=dalle-3</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=leonardo-ai</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=leonardo-ai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=canva-magic</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=runway-gen2</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=runway</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=pika-labs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=pika</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=heygen</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=elevenlabs</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=github-copilot</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=grammarly</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=cursor</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=jasper</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=v0-dev</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=quillbot</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=jasper-ai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=github-copilot</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=copy-ai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=cursor</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=notion-ai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=replit</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=elevenlabs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=notion-ai</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=suno-ai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexora-ai.abhassinha555.workers.dev/?tool=perplexity</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://nexorahunt.online/?tool=perplexity-ai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
