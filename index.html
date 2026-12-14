@@ -33,9 +33,10 @@
             </a>
 
             <nav class="nav-links" id="navLinks">
-                <a href="#directory">All Tools</a>
-                <a href="#compare">Compare AI</a>
+                <a href="#top-picks">Top 2 by Category</a>
                 <a href="#trending">Trending</a>
+                <a href="#directory">All 56 Tools</a>
+                <a href="#compare">Compare</a>
                 <a href="#guides">Guides</a>
                 <a href="#contact" class="nav-cta">Submit / Contact</a>
             </nav>
@@ -47,106 +48,133 @@
     <!-- Compact Top Hero + Global Search -->
     <section class="hero hero-compact">
         <div class="container">
-            <span class="badge">⚡ 55+ Verified AI Tools • Updated for 2026</span>
+            <span class="badge">⚡ 56 Verified AI Tools • 2026 Edition</span>
             <h1>Discover & Compare the <span class="gradient-text">Best AI Tools</span></h1>
-            <p class="hero-subtitle">Click any AI tool pill below to inspect its exact free-tier limits, pricing, and official link—or compare any 3 tools side-by-side.</p>
+            <p class="hero-subtitle">Search any AI tool, check category winners, or compare up to 3 tools side-by-side.</p>
 
             <!-- Top Global Search Bar -->
             <div class="search-wrapper">
-                <input type="text" id="searchInput" placeholder="Search 55+ AI tools by name, category, or use case (e.g., Cursor, Video, Free)..." autocomplete="off">
+                <input type="text" id="searchInput" placeholder="Search 56 AI tools (e.g., Cursor, Video, Free, Suno)..." autocomplete="off">
                 <button class="clear-btn" id="clearSearchBtn" aria-label="Clear search">✕</button>
             </div>
         </div>
     </section>
 
-    <!-- Compact Pill Directory Section (Right at the Top!) -->
-    <section class="section" id="directory">
+    <!-- 5. Category-Wise Top 1 & Top 2 AI Tools -->
+    <section class="section" id="top-picks">
         <div class="container">
             <div class="section-header">
                 <div>
-                    <h2>AI Tools Directory</h2>
-                    <p class="section-desc">Tap any tool pill to open full details, free limits & official link.</p>
+                    <h2>🏆 Category-Wise Top #1 & #2 AI Tools</h2>
+                    <p class="section-desc">The top two standout tools in every category—tap any tool for free limits & official link.</p>
                 </div>
-
-                <label class="free-toggle">
-                    <input type="checkbox" id="freeOnlyToggle">
-                    <span class="toggle-slider"></span>
-                    <span>Free Plan Available Only</span>
-                </label>
             </div>
-
-            <!-- Category Filter Pills -->
-            <div class="category-bar" id="categoryBar">
-                <button class="cat-btn active" data-category="All">All Tools</button>
-                <button class="cat-btn" data-category="AI Chatbots">AI Chatbots</button>
-                <button class="cat-btn" data-category="AI Image Generation">Image</button>
-                <button class="cat-btn" data-category="AI Video Generation">Video</button>
-                <button class="cat-btn" data-category="AI Audio & Music">Audio & Music</button>
-                <button class="cat-btn" data-category="AI Coding">Coding</button>
-                <button class="cat-btn" data-category="AI Writing">Writing</button>
-                <button class="cat-btn" data-category="AI Productivity & Design">Productivity & Design</button>
-            </div>
-
-            <div class="results-meta">
-                <span id="resultsCount">Loading AI tools...</span>
-            </div>
-
-            <!-- Compact Pill Grid -->
-            <div class="pill-grid" id="toolsGrid"></div>
+            <div class="category-winners-grid" id="categoryWinnersGrid"></div>
         </div>
     </section>
 
-    <!-- Custom Interactive AI Comparison Section -->
-    <section class="section section-alt" id="compare">
-        <div class="container">
-            <div class="section-header">
-                <div>
-                    <h2>Interactive AI Comparison</h2>
-                    <p class="section-desc">Select any 2 or 3 AI tools below (or click <strong>+ Compare</strong> inside any tool popup) to compare them side-by-side.</p>
-                </div>
-            </div>
-
-            <!-- User Tool Selectors -->
-            <div class="compare-selectors">
-                <div class="selector-box">
-                    <label for="compareSelect1">Tool 1</label>
-                    <select id="compareSelect1" class="form-input"></select>
-                </div>
-                <div class="selector-box">
-                    <label for="compareSelect2">Tool 2</label>
-                    <select id="compareSelect2" class="form-input"></select>
-                </div>
-                <div class="selector-box">
-                    <label for="compareSelect3">Tool 3 (Optional)</label>
-                    <select id="compareSelect3" class="form-input"></select>
-                </div>
-            </div>
-
-            <!-- Dynamic Comparison Table -->
-            <div class="table-responsive">
-                <table class="compare-table" id="compareTable">
-                    <thead id="compareHead"></thead>
-                    <tbody id="compareBody"></tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trending Tools Section -->
-    <section class="section" id="trending">
+    <!-- 4. Trending AI Tools (Top 6 by default + More Button) -->
+    <section class="section section-alt" id="trending">
         <div class="container">
             <div class="section-header">
                 <div>
                     <h2>🔥 Trending AI Tools</h2>
-                    <p class="section-desc">Most popular tools creators, students, and developers are using right now.</p>
+                    <p class="section-desc">Most popular AI tools right now across all categories.</p>
                 </div>
             </div>
             <div class="pill-grid" id="trendingGrid"></div>
+            <div class="section-action-center">
+                <button type="button" class="btn btn-outline btn-sm" id="toggleTrendingBtn">Show More Trending Tools ▼</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Collapsible All AI Tools Directory (Dropdown on Click, Compact Font) -->
+    <section class="section" id="directory">
+        <div class="container">
+            <div class="collapsible-card">
+                <button type="button" class="collapsible-header" id="directoryToggleBtn" aria-expanded="false">
+                    <div class="collapsible-title-wrap">
+                        <h2>📂 All AI Tools Directory <span class="count-pill" id="totalToolsBadge">56 Tools</span></h2>
+                        <p class="section-desc">Click here to expand/collapse all 56 tools with category & free-plan filters</p>
+                    </div>
+                    <span class="chevron-icon" id="directoryChevron">▼</span>
+                </button>
+
+                <div class="collapsible-body" id="directoryBody" hidden>
+                    <div class="directory-toolbar">
+                        <div class="category-bar" id="categoryBar">
+                            <button class="cat-btn active" data-category="All">All Tools</button>
+                            <button class="cat-btn" data-category="AI Chatbots">Chatbots</button>
+                            <button class="cat-btn" data-category="AI Image Generation">Image</button>
+                            <button class="cat-btn" data-category="AI Video Generation">Video</button>
+                            <button class="cat-btn" data-category="AI Audio & Music">Audio & Music</button>
+                            <button class="cat-btn" data-category="AI Coding">Coding</button>
+                            <button class="cat-btn" data-category="AI Writing">Writing</button>
+                            <button class="cat-btn" data-category="AI Productivity & Design">Productivity</button>
+                        </div>
+
+                        <label class="free-toggle">
+                            <input type="checkbox" id="freeOnlyToggle">
+                            <span class="toggle-slider"></span>
+                            <span>Free Only</span>
+                        </label>
+                    </div>
+
+                    <div class="results-meta">
+                        <span id="resultsCount">Showing 56 of 56 verified AI tools</span>
+                    </div>
+
+                    <!-- Compact Small-Font Pill Grid -->
+                    <div class="pill-grid pill-grid-compact" id="toolsGrid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Interactive AI Comparison (Tap/Click Header to Minimize/Expand Table) -->
+    <section class="section section-alt" id="compare">
+        <div class="container">
+            <div class="collapsible-card">
+                <button type="button" class="collapsible-header" id="compareToggleBtn" aria-expanded="true">
+                    <div class="collapsible-title-wrap">
+                        <h2>⚖️ Interactive AI Comparison</h2>
+                        <p class="section-desc">Select any 2 or 3 tools to compare side-by-side (Tap bar to minimize/expand)</p>
+                    </div>
+                    <span class="chevron-icon" id="compareChevron">▲</span>
+                </button>
+
+                <div class="collapsible-body" id="compareBodyWrap">
+                    <!-- User Tool Selectors -->
+                    <div class="compare-selectors">
+                        <div class="selector-box">
+                            <label for="compareSelect1">Tool 1</label>
+                            <select id="compareSelect1" class="form-input"></select>
+                        </div>
+                        <div class="selector-box">
+                            <label for="compareSelect2">Tool 2</label>
+                            <select id="compareSelect2" class="form-input"></select>
+                        </div>
+                        <div class="selector-box">
+                            <label for="compareSelect3">Tool 3 (Optional)</label>
+                            <select id="compareSelect3" class="form-input"></select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Comparison Table -->
+                    <div class="table-responsive">
+                        <table class="compare-table" id="compareTable">
+                            <thead id="compareHead"></thead>
+                            <tbody id="compareBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Practical AI Guides Section -->
-    <section class="section section-alt" id="guides">
+    <section class="section" id="guides">
         <div class="container">
             <div class="section-header">
                 <div>
@@ -178,7 +206,7 @@
     </section>
 
     <!-- Contact & Submit Tool Section -->
-    <section class="section" id="contact">
+    <section class="section section-alt" id="contact">
         <div class="container">
             <div class="info-grid">
                 <div class="info-box">
@@ -187,7 +215,7 @@
                     <div class="about-highlights">
                         <div class="highlight-item">
                             <strong>No Hidden Paywalls</strong>
-                            <span>Every tool clearly displays whether it is Free, Freemium, or Paid upfront.</span>
+                            <span>Every tool clearly displays whether it is Free or Paid upfront.</span>
                         </div>
                         <div class="highlight-item">
                             <strong>Direct Official Links</strong>
@@ -231,17 +259,17 @@
                 <p class="footer-tagline">Discover. Compare. Create. — nexorahunt.online</p>
             </div>
             <div class="footer-links">
-                <a href="#directory">Directory</a>
-                <a href="#compare">Compare</a>
+                <a href="#top-picks">Top 2 Picks</a>
                 <a href="#trending">Trending</a>
+                <a href="#directory">All Tools</a>
+                <a href="#compare">Compare</a>
                 <a href="#guides">Guides</a>
-                <a href="#contact">Submit Tool</a>
             </div>
             <p class="copyright">© 2026 Nexora AI (nexorahunt.online). All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Detail Modal (Shows Full Tool Info on Pill Click) -->
+    <!-- Detail Modal -->
     <div class="modal-backdrop" id="detailModal" aria-hidden="true">
         <div class="modal-card">
             <button class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>

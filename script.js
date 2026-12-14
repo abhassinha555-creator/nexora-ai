@@ -5,6 +5,7 @@ const AI_TOOLS = [
         id: "chatgpt",
         name: "ChatGPT",
         category: "AI Chatbots",
+        categoryRank: 1,
         hasFreePlan: true,
         pricingLabel: "Free / Plus ~$20/mo",
         freeLimit: "Free tier offers flagship model access with dynamic usage caps; reverts to lighter models once reached.",
@@ -21,6 +22,7 @@ const AI_TOOLS = [
         id: "claude",
         name: "Claude",
         category: "AI Chatbots",
+        categoryRank: 2,
         hasFreePlan: true,
         pricingLabel: "Free / Pro ~$20/mo",
         freeLimit: "Free tier includes daily message limits that reset every few hours based on conversation length.",
@@ -167,6 +169,7 @@ const AI_TOOLS = [
         id: "midjourney",
         name: "Midjourney",
         category: "AI Image Generation",
+        categoryRank: 1,
         hasFreePlan: false,
         pricingLabel: "Paid (From ~$10/mo)",
         freeLimit: "No permanent free tier; requires a paid subscription starting at ~$10/month.",
@@ -183,6 +186,7 @@ const AI_TOOLS = [
         id: "leonardo-ai",
         name: "Leonardo AI",
         category: "AI Image Generation",
+        categoryRank: 2,
         hasFreePlan: true,
         pricingLabel: "Free / Paid from ~$12/mo",
         freeLimit: "Free plan provides 150 daily fast tokens (resets every 24 hours) for image generation.",
@@ -313,6 +317,7 @@ const AI_TOOLS = [
         id: "kling-ai",
         name: "Kling AI",
         category: "AI Video Generation",
+        categoryRank: 1,
         hasFreePlan: true,
         pricingLabel: "Free / Standard ~$10/mo",
         freeLimit: "Free plan provides daily login credits for generating short AI video clips with watermark.",
@@ -329,6 +334,7 @@ const AI_TOOLS = [
         id: "runway",
         name: "Runway",
         category: "AI Video Generation",
+        categoryRank: 2,
         hasFreePlan: true,
         pricingLabel: "Free / Standard ~$15/mo",
         freeLimit: "Free plan includes a one-time grant of 125 credits (non-renewing) with watermarked exports.",
@@ -443,6 +449,7 @@ const AI_TOOLS = [
         id: "elevenlabs",
         name: "ElevenLabs",
         category: "AI Audio & Music",
+        categoryRank: 1,
         hasFreePlan: true,
         pricingLabel: "Free / Starter ~$5/mo",
         freeLimit: "Free tier includes 10,000 characters/month (~10 minutes of audio) with attribution required.",
@@ -459,6 +466,7 @@ const AI_TOOLS = [
         id: "suno",
         name: "Suno",
         category: "AI Audio & Music",
+        categoryRank: 2,
         hasFreePlan: true,
         pricingLabel: "Free / Pro ~$10/mo",
         freeLimit: "Free plan provides 50 credits/day (~10 songs/day) for non-commercial personal use.",
@@ -541,6 +549,7 @@ const AI_TOOLS = [
         id: "cursor",
         name: "Cursor",
         category: "AI Coding",
+        categoryRank: 1,
         hasFreePlan: true,
         pricingLabel: "Free / Pro ~$20/mo",
         freeLimit: "Hobby (Free) tier includes a two-week Pro trial plus limited monthly completions and agent requests.",
@@ -557,6 +566,7 @@ const AI_TOOLS = [
         id: "github-copilot",
         name: "GitHub Copilot",
         category: "AI Coding",
+        categoryRank: 2,
         hasFreePlan: true,
         pricingLabel: "Free / Pro ~$10/mo",
         freeLimit: "Free tier includes 2,000 code completions and 50 chat messages/month; free Pro for verified students.",
@@ -564,7 +574,7 @@ const AI_TOOLS = [
         features: [
             "Inline autocomplete across dozens of programming languages",
             "Workspace-aware chat and multi-file edits in VS Code",
-            "100% free Pro access for verified students and teachers"
+            "Free Pro access for verified students and teachers"
         ],
         officialUrl: "https://github.com/features/copilot",
         trending: true
@@ -687,6 +697,7 @@ const AI_TOOLS = [
         id: "grammarly",
         name: "Grammarly",
         category: "AI Writing",
+        categoryRank: 1,
         hasFreePlan: true,
         pricingLabel: "Free / Pro ~$12/mo",
         freeLimit: "Free version covers core grammar, spelling, punctuation, tone detection, and 100 AI prompts/month.",
@@ -703,6 +714,7 @@ const AI_TOOLS = [
         id: "quillbot",
         name: "QuillBot",
         category: "AI Writing",
+        categoryRank: 2,
         hasFreePlan: true,
         pricingLabel: "Free / Premium ~$8.33/mo",
         freeLimit: "Free plan lets you paraphrase up to 125 words at a time with Standard and Fluency modes.",
@@ -801,6 +813,7 @@ const AI_TOOLS = [
         id: "notebooklm",
         name: "Google NotebookLM",
         category: "AI Productivity & Design",
+        categoryRank: 1,
         hasFreePlan: true,
         pricingLabel: "Free / Plus via Google One",
         freeLimit: "Free Google account allows creating up to 100 notebooks with 50 sources each and Audio Overviews.",
@@ -817,6 +830,7 @@ const AI_TOOLS = [
         id: "gamma",
         name: "Gamma",
         category: "AI Productivity & Design",
+        categoryRank: 2,
         hasFreePlan: true,
         pricingLabel: "Free / Plus ~$8/mo",
         freeLimit: "Free plan includes 400 one-time AI credits to generate presentations, documents, and webpages.",
@@ -965,8 +979,10 @@ const GUIDES_CONTENT = {
 };
 
 // ===== DOM Elements =====
-const toolsGrid = document.getElementById("toolsGrid");
+const categoryWinnersGrid = document.getElementById("categoryWinnersGrid");
 const trendingGrid = document.getElementById("trendingGrid");
+const toggleTrendingBtn = document.getElementById("toggleTrendingBtn");
+const toolsGrid = document.getElementById("toolsGrid");
 const searchInput = document.getElementById("searchInput");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
 const categoryBar = document.getElementById("categoryBar");
@@ -978,19 +994,28 @@ const closeModalBtn = document.getElementById("closeModalBtn");
 const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 const navLinks = document.getElementById("navLinks");
 
-// Comparison DOM Elements
+// Collapsible Directory & Compare Elements
+const directoryToggleBtn = document.getElementById("directoryToggleBtn");
+const directoryBody = document.getElementById("directoryBody");
+const directoryChevron = document.getElementById("directoryChevron");
+const compareToggleBtn = document.getElementById("compareToggleBtn");
+const compareBodyWrap = document.getElementById("compareBodyWrap");
+const compareChevron = document.getElementById("compareChevron");
+
+// Comparison Selectors
 const compareSelect1 = document.getElementById("compareSelect1");
 const compareSelect2 = document.getElementById("compareSelect2");
 const compareSelect3 = document.getElementById("compareSelect3");
 const compareHead = document.getElementById("compareHead");
 const compareBody = document.getElementById("compareBody");
 
-// ===== Filter State =====
+// ===== App State =====
 let currentCategory = "All";
 let searchQuery = "";
 let freeOnly = false;
+let showAllTrending = false;
 
-// ===== Create Compact Pill Card (Name + Free/Paid Badge Only) =====
+// ===== Create Compact Pill Card =====
 function createToolPill(tool) {
     const badgeClass = tool.hasFreePlan ? "pricing-free" : "pricing-paid";
     const badgeText = tool.hasFreePlan ? "Free" : "Paid";
@@ -1002,7 +1027,72 @@ function createToolPill(tool) {
     `;
 }
 
-// ===== Render Directory Grid =====
+// ===== 5. Render Category-Wise Top #1 & #2 AI Tools =====
+function renderCategoryWinners() {
+    const categories = [
+        "AI Chatbots",
+        "AI Image Generation",
+        "AI Video Generation",
+        "AI Audio & Music",
+        "AI Coding",
+        "AI Writing",
+        "AI Productivity & Design"
+    ];
+
+    categoryWinnersGrid.innerHTML = categories
+        .map(cat => {
+            const catTools = AI_TOOLS.filter(t => t.category === cat);
+            const top1 = catTools.find(t => t.categoryRank === 1) || catTools[0];
+            const top2 = catTools.find(t => t.categoryRank === 2) || catTools[1];
+            const picks = [top1, top2].filter(Boolean);
+
+            return `
+                <div class="winner-card">
+                    <div class="winner-cat-title">${cat}</div>
+                    ${picks
+                        .map((tool, idx) => {
+                            const rank = idx + 1;
+                            const badgeClass = tool.hasFreePlan ? "pricing-free" : "pricing-paid";
+                            const badgeText = tool.hasFreePlan ? "Free" : "Paid";
+                            return `
+                                <button type="button" class="winner-item" onclick="openToolModal('${tool.id}')">
+                                    <span class="winner-left">
+                                        <span class="rank-tag rank-${rank}">#${rank}</span>
+                                        <span class="winner-name">${tool.name}</span>
+                                    </span>
+                                    <span class="pricing-badge ${badgeClass}">${badgeText}</span>
+                                </button>
+                            `;
+                        })
+                        .join("")}
+                </div>
+            `;
+        })
+        .join("");
+}
+
+// ===== 4. Render Trending Section (Top 6 + Show More Toggle) =====
+function renderTrending() {
+    const trendingTools = AI_TOOLS.filter(tool => tool.trending);
+    const visibleTools = showAllTrending ? trendingTools : trendingTools.slice(0, 6);
+    trendingGrid.innerHTML = visibleTools.map(createToolPill).join("");
+
+    if (trendingTools.length <= 6) {
+        toggleTrendingBtn.style.display = "none";
+    } else {
+        toggleTrendingBtn.style.display = "inline-flex";
+        toggleTrendingBtn.textContent = showAllTrending
+            ? "Show Less ▲"
+            : `Show More Trending Tools (${trendingTools.length - 6} more) ▼`;
+    }
+}
+
+toggleTrendingBtn.addEventListener("click", () => {
+    showAllTrending = !showAllTrending;
+    renderTrending();
+});
+
+// ===== 2. Render Collapsible Directory Grid =====
 function renderDirectory() {
     const filtered = AI_TOOLS.filter(tool => {
         const matchesCategory = currentCategory === "All" || tool.category === currentCategory;
@@ -1018,7 +1108,7 @@ function renderDirectory() {
         return matchesCategory && matchesFree && matchesSearch;
     });
 
-    resultsCount.textContent = `Showing ${filtered.length} of ${AI_TOOLS.length} verified AI tools (Click any tool for details)`;
+    resultsCount.textContent = `Showing ${filtered.length} of ${AI_TOOLS.length} verified AI tools`;
 
     if (filtered.length === 0) {
         toolsGrid.innerHTML = `
@@ -1033,11 +1123,24 @@ function renderDirectory() {
     toolsGrid.innerHTML = filtered.map(createToolPill).join("");
 }
 
-// ===== Render Trending Section =====
-function renderTrending() {
-    const trendingTools = AI_TOOLS.filter(tool => tool.trending);
-    trendingGrid.innerHTML = trendingTools.map(createToolPill).join("");
+// Toggle Directory Dropdown
+function setDirectoryOpen(isOpen) {
+    directoryBody.hidden = !isOpen;
+    directoryToggleBtn.setAttribute("aria-expanded", String(isOpen));
+    directoryChevron.textContent = isOpen ? "▲" : "▼";
 }
+
+directoryToggleBtn.addEventListener("click", () => {
+    setDirectoryOpen(directoryBody.hidden);
+});
+
+// ===== 3. Toggle / Minimize Comparison Section =====
+compareToggleBtn.addEventListener("click", () => {
+    const willOpen = compareBodyWrap.hidden;
+    compareBodyWrap.hidden = !willOpen;
+    compareToggleBtn.setAttribute("aria-expanded", String(willOpen));
+    compareChevron.textContent = willOpen ? "▲" : "▼";
+});
 
 // ===== Interactive Comparison Logic =====
 function initCompareSelectors() {
@@ -1050,7 +1153,6 @@ function initCompareSelectors() {
     compareSelect2.innerHTML = optionsHtml;
     compareSelect3.innerHTML = `<option value="">-- None (Compare 2 Tools) --</option>` + optionsHtml;
 
-    // Default initial comparison: ChatGPT vs Claude vs Google Gemini
     compareSelect1.value = "chatgpt";
     compareSelect2.value = "claude";
     compareSelect3.value = "gemini";
@@ -1087,7 +1189,7 @@ function renderComparisonTable() {
             ${selectedTools
                 .map(t => {
                     const cls = t.hasFreePlan ? "pricing-free" : "pricing-paid";
-                    const label = t.hasFreePlan ? "Yes (Free Tier)" : "No Free Plan";
+                    const label = t.hasFreePlan ? "Yes (Free)" : "Paid Only";
                     return `<td><span class="pricing-badge ${cls}">${label}</span></td>`;
                 })
                 .join("")}
@@ -1097,7 +1199,7 @@ function renderComparisonTable() {
             ${selectedTools.map(t => `<td><strong>${t.pricingLabel}</strong></td>`).join("")}
         </tr>
         <tr>
-            <td><strong>Free Tier Limit</strong></td>
+            <td><strong>Free Limit</strong></td>
             ${selectedTools.map(t => `<td>${t.freeLimit}</td>`).join("")}
         </tr>
         <tr>
@@ -1105,7 +1207,7 @@ function renderComparisonTable() {
             ${selectedTools.map(t => `<td>${t.description}</td>`).join("")}
         </tr>
         <tr>
-            <td><strong>Key Highlights</strong></td>
+            <td><strong>Highlights</strong></td>
             ${selectedTools
                 .map(t => `<td><ul class="compare-list">${t.features.map(f => `<li>${f}</li>`).join("")}</ul></td>`)
                 .join("")}
@@ -1113,14 +1215,13 @@ function renderComparisonTable() {
         <tr>
             <td><strong>Official Link</strong></td>
             ${selectedTools
-                .map(t => `<td><a href="${t.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;">Open ${t.name} ↗</a></td>`)
+                .map(t => `<td><a href="${t.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open ${t.name} ↗</a></td>`)
                 .join("")}
         </tr>
     `;
 }
 
 function addToCompareFromModal(toolId) {
-    // Place tool in slot 3 if empty, otherwise rotate into slot 1/2/3 cleanly
     if (compareSelect1.value !== toolId && compareSelect2.value !== toolId && compareSelect3.value !== toolId) {
         if (!compareSelect3.value) {
             compareSelect3.value = toolId;
@@ -1130,6 +1231,11 @@ function addToCompareFromModal(toolId) {
             compareSelect3.value = toolId;
         }
     }
+    // Ensure compare panel is expanded when user adds a tool to compare
+    compareBodyWrap.hidden = false;
+    compareToggleBtn.setAttribute("aria-expanded", "true");
+    compareChevron.textContent = "▲";
+
     renderComparisonTable();
     closeModal();
     document.getElementById("compare").scrollIntoView({ behavior: "smooth" });
@@ -1161,7 +1267,7 @@ function renderToolModalContent(toolId) {
             </div>
             <div class="modal-btn-row">
                 <a href="${tool.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit ${tool.name} ↗</a>
-                <button type="button" class="btn btn-outline" onclick="addToCompareFromModal('${tool.id}')">⚖️ Compare This Tool</button>
+                <button type="button" class="btn btn-outline" onclick="addToCompareFromModal('${tool.id}')">⚖️ Compare Tool</button>
             </div>
         </div>
     `;
@@ -1205,10 +1311,13 @@ function closeModal(skipHistory = false) {
     }
 }
 
-// ===== Event Listeners =====
+// ===== Search & Filter Listeners =====
 searchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value;
     clearSearchBtn.style.display = searchQuery.length > 0 ? "block" : "none";
+    if (searchQuery.trim().length > 0 && directoryBody.hidden) {
+        setDirectoryOpen(true);
+    }
     renderDirectory();
 });
 
@@ -1269,7 +1378,8 @@ window.addEventListener("popstate", () => {
 });
 
 // ===== Initialize App =====
-renderDirectory();
+renderCategoryWinners();
 renderTrending();
+renderDirectory();
 initCompareSelectors();
 handleInitialUrl();
