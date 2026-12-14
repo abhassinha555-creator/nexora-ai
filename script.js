@@ -1027,6 +1027,7 @@ const clearSearchBtn = document.getElementById("clearSearchBtn");
 const categoryBar = document.getElementById("categoryBar");
 const freeOnlyToggle = document.getElementById("freeOnlyToggle");
 const resultsCount = document.getElementById("resultsCount");
+const directoryPagination = document.getElementById("directoryPagination");
 const detailModal = document.getElementById("detailModal");
 const modalBody = document.getElementById("modalBody");
 const closeModalBtn = document.getElementById("closeModalBtn");
@@ -1069,6 +1070,8 @@ let currentCategory = "All";
 let searchQuery = "";
 let freeOnly = false;
 let showAllTrending = false;
+const TOOLS_PER_PAGE = 15;
+let currentDirectoryPage = 1;
 let toastTimer = null;
 
 function showToast(message) {
@@ -1148,6 +1151,7 @@ editDockBtn.addEventListener("click", () => {
 // ===== Quick Filters & Jump Helper =====
 function jumpToDirectory(category) {
     currentCategory = category;
+    currentDirectoryPage = 1;
     document.querySelectorAll(".cat-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.category === category);
     });
@@ -1280,7 +1284,7 @@ function createToolPill(tool) {
     `;
 }
 
-// ===== Render Collapsible Directory Grid =====
+// ===== Render Collapsible Directory Grid (15 Tools Per Page) =====
 function renderDirectory() {
     const filtered = AI_TOOLS.filter(tool => {
         const matchesCategory = currentCategory === "All" || tool.category === currentCategory;
@@ -1296,19 +1300,61 @@ function renderDirectory() {
         return matchesCategory && matchesFree && matchesSearch;
     });
 
-    resultsCount.textContent = `Showing ${filtered.length} of ${AI_TOOLS.length} verified AI tools`;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / TOOLS_PER_PAGE));
+    if (currentDirectoryPage > totalPages) currentDirectoryPage = 1;
+
+    const startIndex = (currentDirectoryPage - 1) * TOOLS_PER_PAGE;
+    const endIndex = startIndex + TOOLS_PER_PAGE;
+    const pageTools = filtered.slice(startIndex, endIndex);
 
     if (filtered.length === 0) {
+        resultsCount.textContent = `Showing 0 of ${AI_TOOLS.length} verified AI tools`;
         toolsGrid.innerHTML = `
             <div class="empty-state">
                 <h3>No matching AI tools found</h3>
                 <p>Try clearing your search term or switching back to "All Tools".</p>
             </div>
         `;
+        if (directoryPagination) directoryPagination.innerHTML = "";
         return;
     }
 
-    toolsGrid.innerHTML = filtered.map(createToolPill).join("");
+    const showingFrom = startIndex + 1;
+    const showingTo = Math.min(endIndex, filtered.length);
+    resultsCount.textContent = `Showing ${showingFrom}–${showingTo} of ${filtered.length} tools (Page ${currentDirectoryPage} of ${totalPages})`;
+
+    toolsGrid.innerHTML = pageTools.map(createToolPill).join("");
+    renderDirectoryPagination(totalPages);
+}
+
+function renderDirectoryPagination(totalPages) {
+    if (!directoryPagination) return;
+    if (totalPages <= 1) {
+        directoryPagination.innerHTML = "";
+        return;
+    }
+
+    let buttonsHtml = `
+        <button type="button" class="page-btn" onclick="changeDirectoryPage(${currentDirectoryPage - 1})" ${currentDirectoryPage === 1 ? "disabled" : ""}>← Prev</button>
+    `;
+
+    for (let page = 1; page <= totalPages; page++) {
+        buttonsHtml += `
+            <button type="button" class="page-btn ${page === currentDirectoryPage ? "active" : ""}" onclick="changeDirectoryPage(${page})">${page}</button>
+        `;
+    }
+
+    buttonsHtml += `
+        <button type="button" class="page-btn" onclick="changeDirectoryPage(${currentDirectoryPage + 1})" ${currentDirectoryPage === totalPages ? "disabled" : ""}>Next →</button>
+    `;
+
+    directoryPagination.innerHTML = buttonsHtml;
+}
+
+function changeDirectoryPage(page) {
+    currentDirectoryPage = page;
+    renderDirectory();
+    document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
 }
 
 function setDirectoryOpen(isOpen) {
@@ -1530,6 +1576,7 @@ function closeModal(skipHistory = false) {
 // ===== Search & Filter Listeners =====
 searchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value;
+    currentDirectoryPage = 1;
     clearSearchBtn.style.display = searchQuery.length > 0 ? "block" : "none";
     if (searchQuery.trim().length > 0 && directoryBody.hidden) {
         setDirectoryOpen(true);
@@ -1538,6 +1585,7 @@ searchInput.addEventListener("input", (e) => {
 });
 
 searchSubmitBtn.addEventListener("click", () => {
+    currentDirectoryPage = 1;
     setDirectoryOpen(true);
     renderDirectory();
     document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
@@ -1546,6 +1594,7 @@ searchSubmitBtn.addEventListener("click", () => {
 clearSearchBtn.addEventListener("click", () => {
     searchInput.value = "";
     searchQuery = "";
+    currentDirectoryPage = 1;
     clearSearchBtn.style.display = "none";
     renderDirectory();
     searchInput.focus();
@@ -1556,11 +1605,13 @@ categoryBar.addEventListener("click", (e) => {
     document.querySelectorAll(".cat-btn").forEach(btn => btn.classList.remove("active"));
     e.target.classList.add("active");
     currentCategory = e.target.dataset.category;
+    currentDirectoryPage = 1;
     renderDirectory();
 });
 
 freeOnlyToggle.addEventListener("change", (e) => {
     freeOnly = e.target.checked;
+    currentDirectoryPage = 1;
     renderDirectory();
 });
 
