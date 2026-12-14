@@ -15,6 +15,7 @@ const AI_TOOLS = [
             "Custom GPTs, canvas editing, and image generation",
             "Available on Web, iOS, Android, and Desktop"
         ],
+        starterPrompt: "Act as a senior product strategist. Break down my idea [insert idea] into target users, core MVP features, and a 7-day launch plan.",
         officialUrl: "https://chatgpt.com",
         trending: true
     },
@@ -32,6 +33,7 @@ const AI_TOOLS = [
             "Artifacts workspace for live code and document previews",
             "Strong instruction-following with clean, structured output"
         ],
+        starterPrompt: "Review the following text/code for clarity, edge cases, and structure. Rewrite it cleanly while preserving my exact intent: [paste text]",
         officialUrl: "https://claude.ai",
         trending: true
     },
@@ -48,6 +50,7 @@ const AI_TOOLS = [
             "Multimodal understanding for images, video, code, and long text",
             "Available on Web, Android, and iOS"
         ],
+        starterPrompt: "Summarize the key takeaways from this topic/document into 5 actionable bullet points and a quick comparison table: [insert topic]",
         officialUrl: "https://gemini.google.com",
         trending: true
     },
@@ -64,6 +67,7 @@ const AI_TOOLS = [
             "Strong performance on coding and mathematical problem solving",
             "Live web search integration on web and mobile apps"
         ],
+        starterPrompt: "Think step by step and solve this logic/coding problem, explaining trade-offs and time complexity clearly: [insert problem]",
         officialUrl: "https://chat.deepseek.com",
         trending: true
     },
@@ -80,6 +84,7 @@ const AI_TOOLS = [
             "DeepSearch reasoning mode and built-in image generation",
             "Available via standalone web/app and inside X"
         ],
+        starterPrompt: "Give me a real-time summary of the latest developments and community reactions around [insert topic] today.",
         officialUrl: "https://grok.com",
         trending: true
     },
@@ -96,6 +101,7 @@ const AI_TOOLS = [
             "Academic, Web, and Social search focus filters",
             "Spaces for organizing collaborative research threads"
         ],
+        starterPrompt: "Research [insert topic] using recent credible sources. Provide a concise summary with exact numbers and cited links.",
         officialUrl: "https://www.perplexity.ai",
         trending: true
     },
@@ -179,6 +185,7 @@ const AI_TOOLS = [
             "In-painting (Vary Region) and aspect ratio controls",
             "Dedicated web editor and community gallery"
         ],
+        starterPrompt: "Editorial product photography of a sleek minimalist smartwatch on dark slate stone, dramatic rim lighting, 85mm lens, shallow depth of field --ar 16:9",
         officialUrl: "https://www.midjourney.com",
         trending: false
     },
@@ -196,6 +203,7 @@ const AI_TOOLS = [
             "Realtime Canvas and image-to-motion tools",
             "Multiple preset art, 3D, and photography models"
         ],
+        starterPrompt: "Isometric 3D illustration of a futuristic cozy developer workspace at night, glowing neon blue accents, ultra-detailed, clean dark background",
         officialUrl: "https://leonardo.ai",
         trending: true
     },
@@ -212,6 +220,7 @@ const AI_TOOLS = [
             "Magic Prompt enhancer and style presets",
             "Ideal for posters, logos, and social graphics"
         ],
+        starterPrompt: "Minimalist modern tech brand logo with bold geometric typography reading 'NEXORA AI' on a deep navy background, vector style",
         officialUrl: "https://ideogram.ai",
         trending: true
     },
@@ -327,6 +336,7 @@ const AI_TOOLS = [
             "Image-to-video, text-to-video, and lip-sync features",
             "Camera movement controls and motion brush"
         ],
+        starterPrompt: "Slow cinematic dolly zoom towards a solo creator working on a glowing laptop in a rainy Tokyo cafe at night, realistic reflections, 4k",
         officialUrl: "https://klingai.com",
         trending: true
     },
@@ -344,6 +354,7 @@ const AI_TOOLS = [
             "Background removal, inpainting, and lip-sync tools",
             "Browser-based multi-track video timeline"
         ],
+        starterPrompt: "Aerial drone shot gliding smoothly over misty emerald mountains at sunrise, golden hour volumetric light, smooth motion",
         officialUrl: "https://runwayml.com",
         trending: true
     },
@@ -459,6 +470,7 @@ const AI_TOOLS = [
             "Voice cloning and AI audio dubbing for videos",
             "Sound effects generator from text prompts"
         ],
+        starterPrompt: "Welcome to Nexora AI — where you can discover, compare, and master the world's best artificial intelligence tools in seconds.",
         officialUrl: "https://elevenlabs.io",
         trending: true
     },
@@ -476,6 +488,7 @@ const AI_TOOLS = [
             "Custom lyrics mode and instrumental-only toggle",
             "Extend and remix song sections easily"
         ],
+        starterPrompt: "Upbeat lo-fi synthwave instrumental track for late-night coding and deep focus, warm analog bass, crisp drums, 95 BPM",
         officialUrl: "https://suno.com",
         trending: true
     },
@@ -559,6 +572,7 @@ const AI_TOOLS = [
             "Agent / Composer mode for building and refactoring features",
             "Compatible with existing VS Code extensions and themes"
         ],
+        starterPrompt: "Inspect the current folder structure, identify any responsive layout bugs on mobile, and refactor cleanly without breaking existing state.",
         officialUrl: "https://www.cursor.com",
         trending: true
     },
@@ -576,6 +590,7 @@ const AI_TOOLS = [
             "Workspace-aware chat and multi-file edits in VS Code",
             "Free Pro access for verified students and teachers"
         ],
+        starterPrompt: "Write clean, well-commented unit tests for this function covering normal inputs, empty values, and edge cases.",
         officialUrl: "https://github.com/features/copilot",
         trending: true
     },
@@ -608,6 +623,7 @@ const AI_TOOLS = [
             "Two-way GitHub repository synchronization",
             "Built-in Supabase database and authentication integration"
         ],
+        starterPrompt: "Build a dark-mode SaaS waitlist landing page with a live email form, feature cards, and mobile navigation.",
         officialUrl: "https://lovable.dev",
         trending: true
     },
@@ -707,6 +723,7 @@ const AI_TOOLS = [
             "AI rewrite and email drafting assistant",
             "Cross-platform browser and desktop extensions"
         ],
+        starterPrompt: "Polish this email to sound confident, polite, and concise while removing filler words: [paste email]",
         officialUrl: "https://www.grammarly.com",
         trending: false
     },
@@ -823,6 +840,7 @@ const AI_TOOLS = [
             "Inline citations pointing directly to exact passages in your PDFs",
             "Creates study guides, timelines, and FAQs automatically"
         ],
+        starterPrompt: "Based strictly on my uploaded sources, list the 5 most important concepts and any contradictions across the documents.",
         officialUrl: "https://notebooklm.google.com",
         trending: true
     },
@@ -840,6 +858,7 @@ const AI_TOOLS = [
             "Exports cleanly to PowerPoint (PPTX), PDF, and Google Slides",
             "One-click theme restyling"
         ],
+        starterPrompt: "Create an 8-slide investor pitch deck outline for an AI tools discovery platform covering problem, solution, traction, and roadmap.",
         officialUrl: "https://gamma.app",
         trending: true
     },
@@ -947,7 +966,7 @@ const GUIDES_CONTENT = {
         `
     },
     "ai-web-dev": {
-        title: "Building Websites with AI Without Complex Setup",
+        title: "Building Fast Websites with AI & Zero Server Cost",
         tag: "Coding Workflow",
         body: `
             <p>You do not need heavy frameworks to launch a fast, high-ranking directory or content website.</p>
@@ -962,7 +981,7 @@ const GUIDES_CONTENT = {
         `
     },
     "structured-prompting": {
-        title: "Structured Prompting for Accurate Research & Writing",
+        title: "3-Part Prompt Formula for Accurate Research",
         tag: "Prompting",
         body: `
             <p>Generic prompts produce generic answers. Structuring your instructions improves accuracy across ChatGPT, Claude, DeepSeek, and Gemini.</p>
@@ -978,12 +997,32 @@ const GUIDES_CONTENT = {
     }
 };
 
+// ===== Logo Helper (Official Domain Favicon + Clean Fallback) =====
+function getToolLogoUrl(officialUrl) {
+    try {
+        const hostname = new URL(officialUrl).hostname;
+        return `https://www.google.com/s2/favicons?domain=${hostname}&sz=64`;
+    } catch {
+        return "";
+    }
+}
+
+function renderLogoImg(tool, className = "") {
+    const src = getToolLogoUrl(tool.officialUrl);
+    return `<img src="${src}" alt="${tool.name} logo" class="${className}" loading="lazy" onerror="this.style.display='none'">`;
+}
+
 // ===== DOM Elements =====
+const myToolsDockGrid = document.getElementById("myToolsDockGrid");
+const editDockBtn = document.getElementById("editDockBtn");
+const quickFiltersRow = document.getElementById("quickFiltersRow");
+const viewAllTrendingJumpBtn = document.getElementById("viewAllTrendingJumpBtn");
 const categoryWinnersGrid = document.getElementById("categoryWinnersGrid");
 const trendingGrid = document.getElementById("trendingGrid");
 const toggleTrendingBtn = document.getElementById("toggleTrendingBtn");
 const toolsGrid = document.getElementById("toolsGrid");
 const searchInput = document.getElementById("searchInput");
+const searchSubmitBtn = document.getElementById("searchSubmitBtn");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
 const categoryBar = document.getElementById("categoryBar");
 const freeOnlyToggle = document.getElementById("freeOnlyToggle");
@@ -993,6 +1032,7 @@ const modalBody = document.getElementById("modalBody");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 const navLinks = document.getElementById("navLinks");
+const toastMsg = document.getElementById("toastMsg");
 
 // Collapsible Directory & Compare Elements
 const directoryToggleBtn = document.getElementById("directoryToggleBtn");
@@ -1010,24 +1050,177 @@ const compareHead = document.getElementById("compareHead");
 const compareBody = document.getElementById("compareBody");
 
 // ===== App State =====
+const DEFAULT_PINNED = [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "deepseek",
+    "cursor",
+    "leonardo-ai",
+    "kling-ai",
+    "elevenlabs",
+    "suno",
+    "notebooklm"
+];
+
+let pinnedToolIds = JSON.parse(localStorage.getItem("nexora_pinned_tools") || "null") || [...DEFAULT_PINNED];
+let isEditDockMode = false;
 let currentCategory = "All";
 let searchQuery = "";
 let freeOnly = false;
 let showAllTrending = false;
+let toastTimer = null;
 
-// ===== Create Compact Pill Card =====
-function createToolPill(tool) {
-    const badgeClass = tool.hasFreePlan ? "pricing-free" : "pricing-paid";
-    const badgeText = tool.hasFreePlan ? "Free" : "Paid";
-    return `
-        <button type="button" class="tool-pill" onclick="openToolModal('${tool.id}')" title="Click to view ${tool.name} details">
-            <span class="pill-name">${tool.name}</span>
-            <span class="pricing-badge ${badgeClass}">${badgeText}</span>
-        </button>
-    `;
+function showToast(message) {
+    toastMsg.textContent = message;
+    toastMsg.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toastMsg.classList.remove("show");
+    }, 2400);
 }
 
-// ===== 5. Render Category-Wise Top #1 & #2 AI Tools =====
+function savePinnedTools() {
+    localStorage.setItem("nexora_pinned_tools", JSON.stringify(pinnedToolIds));
+}
+
+function togglePinTool(toolId, event) {
+    if (event) event.stopPropagation();
+    const tool = AI_TOOLS.find(t => t.id === toolId);
+    if (!tool) return;
+
+    if (pinnedToolIds.includes(toolId)) {
+        pinnedToolIds = pinnedToolIds.filter(id => id !== toolId);
+        showToast(`Removed ${tool.name} from My Tools`);
+    } else {
+        pinnedToolIds.push(toolId);
+        showToast(`Pinned ${tool.name} to My Tools ♥`);
+    }
+    savePinnedTools();
+    renderMyToolsDock();
+    renderTrending();
+}
+
+// ===== Render MY TOOLS App-Icon Dock =====
+function renderMyToolsDock() {
+    const pinnedTools = pinnedToolIds
+        .map(id => AI_TOOLS.find(t => t.id === id))
+        .filter(Boolean);
+
+    const remainingCount = Math.max(0, AI_TOOLS.length - pinnedTools.length);
+
+    const tilesHtml = pinnedTools
+        .map(tool => {
+            const removeBadge = isEditDockMode ? `<span class="dock-remove-badge">✕</span>` : "";
+            const clickAction = isEditDockMode
+                ? `togglePinTool('${tool.id}', event)`
+                : `openToolModal('${tool.id}')`;
+
+            return `
+                <button type="button" class="dock-tile" onclick="${clickAction}" title="${isEditDockMode ? 'Remove ' + tool.name : 'Open ' + tool.name}">
+                    ${removeBadge}
+                    <div class="app-icon-box">
+                        ${renderLogoImg(tool)}
+                    </div>
+                    <span class="dock-label">${tool.name}</span>
+                </button>
+            `;
+        })
+        .join("");
+
+    const showAllTile = `
+        <button type="button" class="dock-tile show-all-tile" onclick="jumpToDirectory('All')">
+            <div class="app-icon-box" style="font-size: 1.1rem; color: var(--accent-cyan);">+</div>
+            <span class="dock-label">Show All (${remainingCount})</span>
+        </button>
+    `;
+
+    myToolsDockGrid.innerHTML = tilesHtml + showAllTile;
+}
+
+editDockBtn.addEventListener("click", () => {
+    isEditDockMode = !isEditDockMode;
+    editDockBtn.classList.toggle("active", isEditDockMode);
+    editDockBtn.textContent = isEditDockMode ? "Done" : "Edit";
+    renderMyToolsDock();
+});
+
+// ===== Quick Filters & Jump Helper =====
+function jumpToDirectory(category) {
+    currentCategory = category;
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.category === category);
+    });
+    document.querySelectorAll(".qf-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.qf === category);
+    });
+    setDirectoryOpen(true);
+    renderDirectory();
+    document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+}
+
+quickFiltersRow.addEventListener("click", (e) => {
+    const btn = e.target.closest(".qf-pill");
+    if (!btn) return;
+    jumpToDirectory(btn.dataset.qf);
+});
+
+viewAllTrendingJumpBtn.addEventListener("click", () => {
+    jumpToDirectory("All");
+});
+
+// ===== Render Featured Trending Cards (Split Left) =====
+function renderTrending() {
+    const trendingTools = AI_TOOLS.filter(tool => tool.trending);
+    const visibleTools = showAllTrending ? trendingTools : trendingTools.slice(0, 6);
+
+    trendingGrid.innerHTML = visibleTools
+        .map(tool => {
+            const isPinned = pinnedToolIds.includes(tool.id);
+            const badgeClass = tool.hasFreePlan ? "pricing-free" : "pricing-paid";
+            const badgeText = tool.hasFreePlan ? "Free Tier" : "Paid";
+            const shortCat = tool.category.replace("AI ", "");
+
+            return `
+                <article class="featured-tool-card" onclick="openToolModal('${tool.id}')">
+                    <div class="ft-top">
+                        <div class="ft-brand">
+                            <div class="app-icon-box">${renderLogoImg(tool)}</div>
+                            <div style="min-width:0;">
+                                <h3>${tool.name}</h3>
+                                <span class="ft-cat">${shortCat}</span>
+                            </div>
+                        </div>
+                        <button type="button" class="pin-icon-btn ${isPinned ? "pinned" : ""}" onclick="togglePinTool('${tool.id}', event)" title="${isPinned ? "Pinned in My Tools" : "Pin to My Tools"}">
+                            ${isPinned ? "♥" : "♡"}
+                        </button>
+                    </div>
+                    <p class="ft-desc">${tool.description}</p>
+                    <div class="ft-tags">
+                        <span class="pricing-badge ${badgeClass}">${badgeText}</span>
+                        <span class="mini-tag">${shortCat}</span>
+                    </div>
+                </article>
+            `;
+        })
+        .join("");
+
+    if (trendingTools.length <= 6) {
+        toggleTrendingBtn.style.display = "none";
+    } else {
+        toggleTrendingBtn.style.display = "inline-flex";
+        toggleTrendingBtn.textContent = showAllTrending
+            ? "Show Less ▲"
+            : `Show More Trending Tools (${trendingTools.length - 6} more) ▼`;
+    }
+}
+
+toggleTrendingBtn.addEventListener("click", () => {
+    showAllTrending = !showAllTrending;
+    renderTrending();
+});
+
+// ===== Render Category-Wise Top #1 & #2 AI Tools =====
 function renderCategoryWinners() {
     const categories = [
         "AI Chatbots",
@@ -1058,6 +1251,7 @@ function renderCategoryWinners() {
                                 <button type="button" class="winner-item" onclick="openToolModal('${tool.id}')">
                                     <span class="winner-left">
                                         <span class="rank-tag rank-${rank}">#${rank}</span>
+                                        ${renderLogoImg(tool, "mini-logo")}
                                         <span class="winner-name">${tool.name}</span>
                                     </span>
                                     <span class="pricing-badge ${badgeClass}">${badgeText}</span>
@@ -1071,28 +1265,22 @@ function renderCategoryWinners() {
         .join("");
 }
 
-// ===== 4. Render Trending Section (Top 6 + Show More Toggle) =====
-function renderTrending() {
-    const trendingTools = AI_TOOLS.filter(tool => tool.trending);
-    const visibleTools = showAllTrending ? trendingTools : trendingTools.slice(0, 6);
-    trendingGrid.innerHTML = visibleTools.map(createToolPill).join("");
-
-    if (trendingTools.length <= 6) {
-        toggleTrendingBtn.style.display = "none";
-    } else {
-        toggleTrendingBtn.style.display = "inline-flex";
-        toggleTrendingBtn.textContent = showAllTrending
-            ? "Show Less ▲"
-            : `Show More Trending Tools (${trendingTools.length - 6} more) ▼`;
-    }
+// ===== Create Compact Pill Card for Directory =====
+function createToolPill(tool) {
+    const badgeClass = tool.hasFreePlan ? "pricing-free" : "pricing-paid";
+    const badgeText = tool.hasFreePlan ? "Free" : "Paid";
+    return `
+        <button type="button" class="tool-pill" onclick="openToolModal('${tool.id}')" title="Click to view ${tool.name} details">
+            <span class="pill-left">
+                ${renderLogoImg(tool, "mini-logo")}
+                <span class="pill-name">${tool.name}</span>
+            </span>
+            <span class="pricing-badge ${badgeClass}">${badgeText}</span>
+        </button>
+    `;
 }
 
-toggleTrendingBtn.addEventListener("click", () => {
-    showAllTrending = !showAllTrending;
-    renderTrending();
-});
-
-// ===== 2. Render Collapsible Directory Grid =====
+// ===== Render Collapsible Directory Grid =====
 function renderDirectory() {
     const filtered = AI_TOOLS.filter(tool => {
         const matchesCategory = currentCategory === "All" || tool.category === currentCategory;
@@ -1123,7 +1311,6 @@ function renderDirectory() {
     toolsGrid.innerHTML = filtered.map(createToolPill).join("");
 }
 
-// Toggle Directory Dropdown
 function setDirectoryOpen(isOpen) {
     directoryBody.hidden = !isOpen;
     directoryToggleBtn.setAttribute("aria-expanded", String(isOpen));
@@ -1134,7 +1321,7 @@ directoryToggleBtn.addEventListener("click", () => {
     setDirectoryOpen(directoryBody.hidden);
 });
 
-// ===== 3. Toggle / Minimize Comparison Section =====
+// ===== Toggle / Minimize Comparison Section =====
 compareToggleBtn.addEventListener("click", () => {
     const willOpen = compareBodyWrap.hidden;
     compareBodyWrap.hidden = !willOpen;
@@ -1231,7 +1418,6 @@ function addToCompareFromModal(toolId) {
             compareSelect3.value = toolId;
         }
     }
-    // Ensure compare panel is expanded when user adds a tool to compare
     compareBodyWrap.hidden = false;
     compareToggleBtn.setAttribute("aria-expanded", "true");
     compareChevron.textContent = "▲";
@@ -1239,6 +1425,15 @@ function addToCompareFromModal(toolId) {
     renderComparisonTable();
     closeModal();
     document.getElementById("compare").scrollIntoView({ behavior: "smooth" });
+    showToast("Added tool to Comparison Table");
+}
+
+function copyStarterPrompt(toolId) {
+    const tool = AI_TOOLS.find(t => t.id === toolId);
+    if (!tool || !tool.starterPrompt) return;
+    navigator.clipboard.writeText(tool.starterPrompt).then(() => {
+        showToast(`Copied ${tool.name} starter prompt!`);
+    });
 }
 
 // ===== Open Tool Detail Modal =====
@@ -1246,13 +1441,30 @@ function renderToolModalContent(toolId) {
     const tool = AI_TOOLS.find(t => t.id === toolId);
     if (!tool) return;
 
+    const isPinned = pinnedToolIds.includes(tool.id);
     const badgeClass = tool.hasFreePlan ? "pricing-free" : "pricing-paid";
     const featuresList = tool.features.map(f => `<li>${f}</li>`).join("");
+    const promptSection = tool.starterPrompt
+        ? `
+            <div class="modal-section">
+                <h4>⚡ Ready-to-Use Starter Prompt</h4>
+                <div class="prompt-copy-box">
+                    <code>${tool.starterPrompt}</code>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="copyStarterPrompt('${tool.id}')">Copy</button>
+                </div>
+            </div>
+        `
+        : "";
 
     modalBody.innerHTML = `
         <div class="modal-body">
-            <span class="tool-category">${tool.category}</span>
-            <h2>${tool.name}</h2>
+            <div class="modal-header-brand">
+                <div class="app-icon-box">${renderLogoImg(tool)}</div>
+                <div>
+                    <span class="tool-category" style="margin-bottom:0;">${tool.category}</span>
+                    <h2>${tool.name}</h2>
+                </div>
+            </div>
             <div class="modal-meta">
                 <span class="pricing-badge ${badgeClass}">${tool.pricingLabel}</span>
             </div>
@@ -1265,9 +1477,13 @@ function renderToolModalContent(toolId) {
                 <h4>Key Capabilities</h4>
                 <ul>${featuresList}</ul>
             </div>
+            ${promptSection}
             <div class="modal-btn-row">
                 <a href="${tool.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit ${tool.name} ↗</a>
-                <button type="button" class="btn btn-outline" onclick="addToCompareFromModal('${tool.id}')">⚖️ Compare Tool</button>
+                <button type="button" class="btn btn-outline" onclick="togglePinTool('${tool.id}'); renderToolModalContent('${tool.id}');">
+                    ${isPinned ? "♥ Pinned" : "♡ Pin Tool"}
+                </button>
+                <button type="button" class="btn btn-outline" onclick="addToCompareFromModal('${tool.id}')">⚖️ Compare</button>
             </div>
         </div>
     `;
@@ -1292,7 +1508,7 @@ function openGuideModal(guideKey) {
 
     modalBody.innerHTML = `
         <div class="modal-body">
-            <span class="guide-tag">${guide.tag}</span>
+            <span class="pricing-badge pricing-free">${guide.tag}</span>
             <h2 style="margin-top: 8px;">${guide.title}</h2>
             <div style="margin-top: 14px;">${guide.body}</div>
         </div>
@@ -1307,7 +1523,7 @@ function closeModal(skipHistory = false) {
     detailModal.setAttribute("aria-hidden", "true");
     if (!skipHistory) {
         window.history.pushState({}, "", window.location.pathname);
-        document.title = "Nexora AI — Discover, Compare & Explore 55+ Best AI Tools";
+        document.title = "Nexora AI — Find Your Perfect AI Tool | 56+ Verified Tools";
     }
 }
 
@@ -1319,6 +1535,12 @@ searchInput.addEventListener("input", (e) => {
         setDirectoryOpen(true);
     }
     renderDirectory();
+});
+
+searchSubmitBtn.addEventListener("click", () => {
+    setDirectoryOpen(true);
+    renderDirectory();
+    document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
 });
 
 clearSearchBtn.addEventListener("click", () => {
@@ -1378,8 +1600,9 @@ window.addEventListener("popstate", () => {
 });
 
 // ===== Initialize App =====
-renderCategoryWinners();
+renderMyToolsDock();
 renderTrending();
+renderCategoryWinners();
 renderDirectory();
 initCompareSelectors();
 handleInitialUrl();

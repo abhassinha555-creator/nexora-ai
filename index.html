@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexora AI — Discover, Compare & Explore 55+ Best AI Tools</title>
-    <meta name="description" content="Explore and compare 55+ verified AI tools across Chatbots, Image, Video, Audio, Coding, Writing, and Productivity. Filter by Free vs Paid and compare tools side-by-side.">
+    <title>Nexora AI — Find Your Perfect AI Tool | 56+ Verified Tools</title>
+    <meta name="description" content="Explore, pin, and compare 56+ verified AI tools across Chatbots, Image, Video, Audio, Coding, Writing, and Productivity with transparent free-tier limits.">
     <meta name="keywords" content="AI tools directory, compare AI tools, free AI tools, ChatGPT vs Claude vs Gemini, AI video generator, AI coding tools, Nexora AI">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nexorahunt.online/">
 
     <!-- Open Graph / Social Meta -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Nexora AI — Discover. Compare. Create.">
-    <meta property="og:description" content="55+ verified AI tools with instant search, Free/Paid badges, detailed limits, and custom side-by-side comparison.">
+    <meta property="og:title" content="Nexora AI — Find Your Perfect AI Tool">
+    <meta property="og:description" content="56+ verified AI tools with pinned My Tools dock, real logos, Free/Paid limits, and custom side-by-side comparison.">
     <meta property="og:url" content="https://nexorahunt.online/">
     <meta property="og:site_name" content="Nexora AI">
 
@@ -33,11 +33,11 @@
             </a>
 
             <nav class="nav-links" id="navLinks">
-                <a href="#top-picks">Top 2 by Category</a>
-                <a href="#trending">Trending</a>
+                <a href="#my-tools-dock">My Tools</a>
+                <a href="#trending-split">Trending</a>
+                <a href="#top-picks">Top 2 Picks</a>
                 <a href="#directory">All 56 Tools</a>
                 <a href="#compare">Compare</a>
-                <a href="#guides">Guides</a>
                 <a href="#contact" class="nav-cta">Submit / Contact</a>
             </nav>
 
@@ -45,58 +45,126 @@
         </div>
     </header>
 
-    <!-- Compact Top Hero + Global Search -->
-    <section class="hero hero-compact">
+    <!-- Hero Section + Glowing Search Bar -->
+    <section class="hero hero-glow">
         <div class="container">
-            <span class="badge">⚡ 56 Verified AI Tools • 2026 Edition</span>
-            <h1>Discover & Compare the <span class="gradient-text">Best AI Tools</span></h1>
-            <p class="hero-subtitle">Search any AI tool, check category winners, or compare up to 3 tools side-by-side.</p>
+            <span class="hero-kicker">THE AI DIRECTORY WITH VERIFIED FREE LIMITS & EXPERT REVIEWS</span>
+            <h1>Find Your Perfect <span class="gold-text">AI Tool</span></h1>
+            <p class="hero-stats">56+ Verified Tools • Instant Search • Transparent Free Tiers</p>
+            <p class="hero-subtitle">Curated AI tools across 7 categories with side-by-side comparison and starter prompts.</p>
 
-            <!-- Top Global Search Bar -->
-            <div class="search-wrapper">
-                <input type="text" id="searchInput" placeholder="Search 56 AI tools (e.g., Cursor, Video, Free, Suno)..." autocomplete="off">
+            <!-- Glowing Search Bar -->
+            <div class="search-wrapper glowing-search">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Find the best AI for coding, video, music, or writing..." autocomplete="off">
                 <button class="clear-btn" id="clearSearchBtn" aria-label="Clear search">✕</button>
+                <button type="button" class="search-submit-btn" id="searchSubmitBtn" aria-label="Search">↵</button>
             </div>
         </div>
     </section>
 
-    <!-- 5. Category-Wise Top 1 & Top 2 AI Tools -->
-    <section class="section" id="top-picks">
+    <!-- MY TOOLS App-Icon Dock + Quick Filters -->
+    <section class="dock-section" id="my-tools-dock">
+        <div class="container">
+            <div class="dock-header">
+                <div>
+                    <span class="dock-title">♥ MY TOOLS</span>
+                    <p class="dock-sub">Pin, customize, and launch your favorite AI tools just like an app screen.</p>
+                </div>
+                <button type="button" class="dock-edit-btn" id="editDockBtn">Edit</button>
+            </div>
+
+            <div class="app-dock-grid" id="myToolsDockGrid"></div>
+
+            <!-- Quick Filters Bar -->
+            <div class="quick-filters-wrap">
+                <span class="quick-filters-label">QUICK FILTERS FOR THE TOOL DIRECTORY BELOW</span>
+                <div class="quick-filters-row" id="quickFiltersRow">
+                    <button type="button" class="qf-pill active" data-qf="All">Most Popular</button>
+                    <button type="button" class="qf-pill" data-qf="AI Chatbots">AI Chatbots</button>
+                    <button type="button" class="qf-pill" data-qf="AI Image Generation">Image Generation</button>
+                    <button type="button" class="qf-pill" data-qf="AI Video Generation">Video Generation</button>
+                    <button type="button" class="qf-pill" data-qf="AI Audio & Music">Audio & Music</button>
+                    <button type="button" class="qf-pill" data-qf="AI Coding">Coding Assistants</button>
+                    <button type="button" class="qf-pill" data-qf="AI Writing">Writing & Content</button>
+                    <button type="button" class="qf-pill" data-qf="AI Productivity & Design">Productivity</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Split Layout: Left = Trending Right Now | Right = AI Guides & News -->
+    <section class="section" id="trending-split">
+        <div class="container">
+            <div class="split-dashboard">
+                <!-- Left Column: Trending Cards -->
+                <div class="split-main">
+                    <div class="section-header">
+                        <div>
+                            <span class="mini-kicker">TRENDING RIGHT NOW</span>
+                            <h2>Explore 56+ Expert-Reviewed AI Solutions</h2>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" id="viewAllTrendingJumpBtn">View all tools</button>
+                    </div>
+
+                    <div class="featured-cards-grid" id="trendingGrid"></div>
+
+                    <div class="section-action-center">
+                        <button type="button" class="btn btn-outline btn-sm" id="toggleTrendingBtn">Show More Trending Tools ▼</button>
+                    </div>
+                </div>
+
+                <!-- Right Column: AI Guides & Insights Sidebar -->
+                <aside class="split-sidebar" id="guides">
+                    <div class="sidebar-card">
+                        <div class="sidebar-head">
+                            <h3>📰 AI Guides & Insights</h3>
+                            <button type="button" class="text-btn" onclick="openGuideModal('free-vs-paid')">Read more</button>
+                        </div>
+
+                        <div class="news-list">
+                            <article class="news-item" onclick="openGuideModal('free-vs-paid')">
+                                <h4>How to Choose Between Free and Paid AI Plans</h4>
+                                <span class="news-meta">Beginner Guide • Daily vs. One-Time Credits</span>
+                            </article>
+
+                            <article class="news-item" onclick="openGuideModal('ai-web-dev')">
+                                <h4>Building Fast Websites with AI & Zero Server Cost</h4>
+                                <span class="news-meta">Coding Workflow • HTML, GitHub & Cloudflare</span>
+                            </article>
+
+                            <article class="news-item" onclick="openGuideModal('structured-prompting')">
+                                <h4>3-Part Prompt Formula for Accurate Research</h4>
+                                <span class="news-meta">Prompting • ChatGPT, Claude & DeepSeek</span>
+                            </article>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category-Wise Top #1 & #2 AI Tools -->
+    <section class="section section-alt" id="top-picks">
         <div class="container">
             <div class="section-header">
                 <div>
                     <h2>🏆 Category-Wise Top #1 & #2 AI Tools</h2>
-                    <p class="section-desc">The top two standout tools in every category—tap any tool for free limits & official link.</p>
+                    <p class="section-desc">The top two standout tools in every category—tap any tool for limits, prompts & official link.</p>
                 </div>
             </div>
             <div class="category-winners-grid" id="categoryWinnersGrid"></div>
         </div>
     </section>
 
-    <!-- 4. Trending AI Tools (Top 6 by default + More Button) -->
-    <section class="section section-alt" id="trending">
-        <div class="container">
-            <div class="section-header">
-                <div>
-                    <h2>🔥 Trending AI Tools</h2>
-                    <p class="section-desc">Most popular AI tools right now across all categories.</p>
-                </div>
-            </div>
-            <div class="pill-grid" id="trendingGrid"></div>
-            <div class="section-action-center">
-                <button type="button" class="btn btn-outline btn-sm" id="toggleTrendingBtn">Show More Trending Tools ▼</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- 2. Collapsible All AI Tools Directory (Dropdown on Click, Compact Font) -->
+    <!-- Collapsible All AI Tools Directory -->
     <section class="section" id="directory">
         <div class="container">
             <div class="collapsible-card">
                 <button type="button" class="collapsible-header" id="directoryToggleBtn" aria-expanded="false">
                     <div class="collapsible-title-wrap">
                         <h2>📂 All AI Tools Directory <span class="count-pill" id="totalToolsBadge">56 Tools</span></h2>
-                        <p class="section-desc">Click here to expand/collapse all 56 tools with category & free-plan filters</p>
+                        <p class="section-desc">Click here to expand/collapse all 56 tools with category, free-plan & pin controls</p>
                     </div>
                     <span class="chevron-icon" id="directoryChevron">▼</span>
                 </button>
@@ -125,14 +193,13 @@
                         <span id="resultsCount">Showing 56 of 56 verified AI tools</span>
                     </div>
 
-                    <!-- Compact Small-Font Pill Grid -->
                     <div class="pill-grid pill-grid-compact" id="toolsGrid"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. Interactive AI Comparison (Tap/Click Header to Minimize/Expand Table) -->
+    <!-- Collapsible Interactive AI Comparison -->
     <section class="section section-alt" id="compare">
         <div class="container">
             <div class="collapsible-card">
@@ -145,7 +212,6 @@
                 </button>
 
                 <div class="collapsible-body" id="compareBodyWrap">
-                    <!-- User Tool Selectors -->
                     <div class="compare-selectors">
                         <div class="selector-box">
                             <label for="compareSelect1">Tool 1</label>
@@ -161,7 +227,6 @@
                         </div>
                     </div>
 
-                    <!-- Dynamic Comparison Table -->
                     <div class="table-responsive">
                         <table class="compare-table" id="compareTable">
                             <thead id="compareHead"></thead>
@@ -173,40 +238,8 @@
         </div>
     </section>
 
-    <!-- Practical AI Guides Section -->
-    <section class="section" id="guides">
-        <div class="container">
-            <div class="section-header">
-                <div>
-                    <h2>Practical AI Guides</h2>
-                    <p class="section-desc">Actionable workflows to get real value without wasting money on unused subscriptions.</p>
-                </div>
-            </div>
-            <div class="guides-grid">
-                <article class="guide-card">
-                    <span class="guide-tag">Beginner Guide</span>
-                    <h3>How to Choose Between Free and Paid AI Plans</h3>
-                    <p>Learn the difference between daily resetting tokens and one-time credit grants before upgrading.</p>
-                    <button class="text-btn" onclick="openGuideModal('free-vs-paid')">Read Guide →</button>
-                </article>
-                <article class="guide-card">
-                    <span class="guide-tag">Coding Workflow</span>
-                    <h3>Building Websites with AI Without Complex Setup</h3>
-                    <p>How to launch fast, SEO-friendly websites using HTML, CSS, Vanilla JS, GitHub, and Cloudflare.</p>
-                    <button class="text-btn" onclick="openGuideModal('ai-web-dev')">Read Guide →</button>
-                </article>
-                <article class="guide-card">
-                    <span class="guide-tag">Prompting</span>
-                    <h3>Structured Prompting for Accurate Research & Writing</h3>
-                    <p>A simple 3-part formula to eliminate generic AI fluff across ChatGPT, Claude, and Gemini.</p>
-                    <button class="text-btn" onclick="openGuideModal('structured-prompting')">Read Guide →</button>
-                </article>
-            </div>
-        </div>
-    </section>
-
     <!-- Contact & Submit Tool Section -->
-    <section class="section section-alt" id="contact">
+    <section class="section" id="contact">
         <div class="container">
             <div class="info-grid">
                 <div class="info-box">
@@ -259,11 +292,11 @@
                 <p class="footer-tagline">Discover. Compare. Create. — nexorahunt.online</p>
             </div>
             <div class="footer-links">
+                <a href="#my-tools-dock">My Tools</a>
+                <a href="#trending-split">Trending</a>
                 <a href="#top-picks">Top 2 Picks</a>
-                <a href="#trending">Trending</a>
                 <a href="#directory">All Tools</a>
                 <a href="#compare">Compare</a>
-                <a href="#guides">Guides</a>
             </div>
             <p class="copyright">© 2026 Nexora AI (nexorahunt.online). All rights reserved.</p>
         </div>
@@ -276,6 +309,9 @@
             <div id="modalBody"></div>
         </div>
     </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
 
     <!-- Cloudflare Web Analytics -->
     <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187584f0a6b248638734a92ad0eb140f"}'></script>
