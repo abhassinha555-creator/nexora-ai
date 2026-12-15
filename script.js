@@ -14513,304 +14513,86 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         init();
     }
-})();// ===== MOBILE POLISH PATCH: COMPACT PAGINATION + DEFAULT COLLAPSE + FULL-WIDTH CARDS =====
-(function applyNexoraMobilePolish() {
-    // 1. Inject Mobile Responsive & Compact Pagination CSS
-    if (!document.getElementById("nexora-mobile-polish-css")) {
-        const style = document.createElement("style");
-        style.id = "nexora-mobile-polish-css";
-        style.textContent = `
-            /* Compact Pagination Bar (Prev | 1 2 3 ... 68 | Next) */
-            .pagination-bar {
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                flex-wrap: nowrap !important;
-                gap: 6px !important;
-                overflow-x: auto;
-                padding: 14px 4px 4px !important;
+})();// ===== SINGLE CLEAN ACCORDION & MOBILE FIX =====
+(function nexoraCleanUI() {
+    function setup() {
+        // 1. Compact Pagination (Prev | 1 2 3 ... 68 | Next)
+        window.renderDirectoryPagination = function(totalPages) {
+            const el = document.getElementById("directoryPagination");
+            if (!el) return;
+            if (totalPages <= 1) { el.innerHTML = ""; return; }
+            const cur = typeof currentDirectoryPage !== "undefined" ? currentDirectoryPage : 1;
+            const pages = Array.from(new Set([1, totalPages, cur, cur - 1, cur + 1]))
+                .filter(p => p >= 1 && p <= totalPages).sort((a, b) => a - b);
+            let html = `<button type="button" class="page-btn" onclick="changeDirectoryPage(${cur - 1})" ${cur === 1 ? "disabled" : ""}>← Prev</button>`;
+            let prev = 0;
+            for (const p of pages) {
+                if (prev && p - prev > 1) html += `<span style="color:#94a3b8;padding:0 4px;">…</span>`;
+                html += `<button type="button" class="page-btn ${p === cur ? "active" : ""}" onclick="changeDirectoryPage(${p})">${p}</button>`;
+                prev = p;
             }
-            .pagination-bar .page-btn {
-                min-width: 34px !important;
-                height: 34px !important;
-                padding: 0 10px !important;
-                font-size: 0.82rem !important;
-                flex-shrink: 0;
-            }
-            .page-ellipsis {
-                color: #94a3b8;
-                font-size: 0.85rem;
-                padding: 0 4px;
-                user-select: none;
-            }
+            html += `<button type="button" class="page-btn" onclick="changeDirectoryPage(${cur + 1})" ${cur === totalPages ? "disabled" : ""}>Next →</button>`;
+            el.innerHTML = html;
+        };
+        if (typeof renderDirectory === "function") renderDirectory();
 
-            /* Mobile Full-Width Cards & Clean Spacing */
-            @media (max-width: 640px) {
-                .nx-recipes-grid,
-                .nx-quiz-results,
-                #nexora-prompt-library [class*="grid"],
-                .prompt-grid {
-                    grid-template-columns: 1fr !important;
-                }
-                .nx-recipe-card,
-                .nx-mini-card,
-                .prompt-card {
-                    width: 100% !important;
-                    max-width: 100% !important;
-                }
-                .nx-recipe-steps li {
-                    flex-direction: column !important;
-                    align-items: flex-start !important;
-                    gap: 4px !important;
-                }
-                .nx-panel {
-                    padding: 16px !important;
-                }
-                .logo {
-                    gap: 8px !important;
-                    font-size: 1.2rem !important;
-                }
-                .badge {
-                    padding: 5px 12px !important;
-                    font-size: 0.78rem !important;
-                }
-            }
-        `;
-        document.head.appendChild(style);
-    }
-
-    // 2. Override Pagination Renderer to Compact Windowed Pagination (Max 5 numbers + Prev/Next)
-    window.renderDirectoryPagination = function(totalPages) {
-        const paginationEl = document.getElementById("directoryPagination");
-        if (!paginationEl) return;
-        if (totalPages <= 1) {
-            paginationEl.innerHTML = "";
-            return;
-        }
-
-        const current = typeof currentDirectoryPage !== "undefined" ? currentDirectoryPage : 1;
-        const pages = new Set([1, totalPages, current, current - 1, current + 1]);
-        const sorted = Array.from(pages)
-            .filter(p => p >= 1 && p <= totalPages)
-            .sort((a, b) => a - b);
-
-        let html = `<button type="button" class="page-btn" onclick="changeDirectoryPage(${current - 1})" ${current === 1 ? "disabled" : ""}>← Prev</button>`;
-
-        let lastPage = 0;
-        for (const p of sorted) {
-            if (lastPage && p - lastPage > 1) {
-                html += `<span class="page-ellipsis">…</span>`;
-            }
-            html += `<button type="button" class="page-btn ${p === current ? "active" : ""}" onclick="changeDirectoryPage(${p})">${p}</button>`;
-            lastPage = p;
-        }
-
-        html += `<button type="button" class="page-btn" onclick="changeDirectoryPage(${current + 1})" ${current === totalPages ? "disabled" : ""}>Next →</button>`;
-        paginationEl.innerHTML = html;
-    };
-
-    // 3. Add Missing Quick Links to Mobile Hamburger Menu
-    function enhanceMobileMenu() {
-        const navLinks = document.getElementById("navLinks");
-        if (!navLinks || document.getElementById("nx-nav-finder")) return;
-
-        const extraLinks = [
-            { id: "nx-nav-finder", href: "#nx-finder-section", label: "Tool Finder" },
-            { id: "nx-nav-recipes", href: "#nx-recipes-section", label: "Workflows" },
-            { id: "nx-nav-prompts", href: "#nexora-prompt-library", label: "Prompt Library" }
-        ];
-
-        const cta = navLinks.querySelector(".nav-cta");
-        extraLinks.forEach(item => {
-            const a = document.createElement("a");
-            a.id = item.id;
-            a.href = item.href;
-            a.textContent = item.label;
-            a.addEventListener("click", () => navLinks.classList.remove("active"));
-            if (cta) {
-                navLinks.insertBefore(a, cta);
-            } else {
-                navLinks.appendChild(a);
-            }
-        });
-    }
-
-    // 4. Keep ONLY 2-Click Tool Finder & All AI Tools Directory Open (▲), Minimize Others (▼)
-    function enforceCleanDefaultCollapse() {
-        // Ensure Directory is Expanded
-        const dirBtn = document.getElementById("directoryToggleBtn");
-        const dirBody = document.getElementById("directoryBody");
-        const dirChevron = document.getElementById("directoryChevron");
-        if (dirBtn && dirBody && dirBody.hidden) {
-            dirBody.hidden = false;
-            dirBtn.setAttribute("aria-expanded", "true");
-            if (dirChevron) dirChevron.textContent = "▲";
-        }
-
-        // Collapse non-primary sections if currently expanded
-        const collapseTargets = [
-            "trending-split",
-            "compare",
-            "nx-recipes-section",
-            "nexora-prompt-library",
-            "top-picks"
-        ];
-
-        collapseTargets.forEach(secId => {
-            const sec = document.getElementById(secId);
+        // 2. Make Finder, Recipes & Prompt Library Collapsible (Without Duplicate Arrows)
+        [
+            { id: "nx-finder-section", open: true },
+            { id: "nx-recipes-section", open: false },
+            { id: "nexora-prompt-library", open: false }
+        ].forEach(cfg => {
+            const sec = document.getElementById(cfg.id);
             if (!sec) return;
-            const toggleBtn = sec.querySelector("[aria-expanded='true'], .collapsible-header");
-            const body = sec.querySelector(".collapsible-body, #compareBodyWrap");
-            if (body && !body.hidden) {
-                if (toggleBtn && typeof toggleBtn.click === "function") {
-                    toggleBtn.click();
-                } else {
-                    body.hidden = true;
-                }
-            }
-        });
+            const panel = sec.querySelector(".nx-panel, .nx-prompt-panel");
+            const header = panel ? panel.querySelector(".nx-panel-header") : null;
+            if (!panel || !header || panel.dataset.nxReady) return;
+            panel.dataset.nxReady = "1";
 
-        // Re-render pagination with new compact layout
-        if (typeof renderDirectory === "function") {
-            renderDirectory();
-        }
-    }
-
-    function initPolish() {
-        enhanceMobileMenu();
-        setTimeout(enforceCleanDefaultCollapse, 450);
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initPolish);
-    } else {
-        initPolish();
-    }
-})();// ===== CLEAN LANDING SCREEN: ONLY HERO + MY TOOLS + TOOL FINDER + DIRECTORY OPEN =====
-(function enforceCleanLandingScreen() {
-    function makeSectionCollapsible(sectionId, defaultOpen) {
-        const sec = document.getElementById(sectionId);
-        if (!sec) return;
-
-        // 1. Handle existing native .collapsible-card sections (directory, compare)
-        const nativeBtn = sec.querySelector(".collapsible-header");
-        const nativeBody = sec.querySelector(".collapsible-body");
-        if (nativeBtn && nativeBody) {
-            const chev = nativeBtn.querySelector(".chevron-icon");
-            nativeBody.hidden = !defaultOpen;
-            nativeBtn.setAttribute("aria-expanded", String(defaultOpen));
-            if (chev) chev.textContent = defaultOpen ? "▲" : "▼";
-            return;
-        }
-
-        // 2. Handle injected .nx-panel sections (nx-finder-section, nx-recipes-section, nexora-prompt-library)
-        const nxPanel = sec.querySelector(".nx-panel") || (sec.classList.contains("nx-panel") ? sec : null);
-        if (nxPanel) {
-            const header = nxPanel.querySelector(".nx-panel-header");
-            if (!header) return;
-
-            let bodyWrap = nxPanel.querySelector(".nx-collapsible-body");
-            if (!bodyWrap) {
-                bodyWrap = document.createElement("div");
-                bodyWrap.className = "nx-collapsible-body";
-                while (header.nextSibling) {
-                    bodyWrap.appendChild(header.nextSibling);
-                }
-                nxPanel.appendChild(bodyWrap);
-
-                const chev = document.createElement("span");
-                chev.className = "chevron-icon nx-dyn-chev";
-                header.appendChild(chev);
-                header.style.cursor = "pointer";
-                header.style.marginBottom = defaultOpen ? "18px" : "0";
-
-                header.addEventListener("click", () => {
-                    const isHidden = !bodyWrap.hidden;
-                    bodyWrap.hidden = isHidden;
-                    chev.textContent = isHidden ? "▼" : "▲";
-                    header.style.marginBottom = isHidden ? "0" : "18px";
-                });
-            }
-
-            const chev = header.querySelector(".nx-dyn-chev");
-            bodyWrap.hidden = !defaultOpen;
-            if (chev) chev.textContent = defaultOpen ? "▲" : "▼";
-            header.style.marginBottom = defaultOpen ? "18px" : "0";
-            return;
-        }
-
-        // 3. Handle standard HTML sections (trending-split, top-picks)
-        const container = sec.querySelector(".container");
-        if (!container) return;
-
-        let card = container.querySelector(".nx-auto-accordion");
-        if (!card) {
-            const titleEl = container.querySelector("h2");
-            const descEl = container.querySelector(".section-desc, .mini-kicker");
-            const titleText = titleEl ? titleEl.innerHTML : sectionId;
-            const descText = descEl ? descEl.textContent : "Click to expand or minimize";
-
-            card = document.createElement("div");
-            card.className = "collapsible-card nx-auto-accordion";
-
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "collapsible-header";
-            btn.innerHTML = `
-                <div class="collapsible-title-wrap">
-                    <h2>${titleText}</h2>
-                    <p class="section-desc">${descText}</p>
-                </div>
-                <span class="chevron-icon">${defaultOpen ? "▲" : "▼"}</span>
-            `;
+            // Remove any old extra arrow buttons inside header
+            header.querySelectorAll("button, .chevron-icon").forEach(b => b.remove());
 
             const body = document.createElement("div");
-            body.className = "collapsible-body";
+            while (header.nextSibling) body.appendChild(header.nextSibling);
+            panel.appendChild(body);
 
-            // Move existing children into collapsible body (hide duplicate top heading)
-            const oldHeader = container.querySelector(".section-header");
-            if (oldHeader) oldHeader.style.display = "none";
+            const arrow = document.createElement("span");
+            arrow.className = "chevron-icon";
+            arrow.textContent = cfg.open ? "▲" : "▼";
+            header.style.cursor = "pointer";
+            header.style.marginBottom = cfg.open ? "18px" : "0";
+            header.appendChild(arrow);
+            body.hidden = !cfg.open;
 
-            while (container.firstChild) {
-                body.appendChild(container.firstChild);
-            }
-
-            card.appendChild(btn);
-            card.appendChild(body);
-            container.appendChild(card);
-
-            btn.addEventListener("click", () => {
-                const nextHidden = !body.hidden;
-                body.hidden = nextHidden;
-                btn.setAttribute("aria-expanded", String(!nextHidden));
-                btn.querySelector(".chevron-icon").textContent = nextHidden ? "▼" : "▲";
+            header.addEventListener("click", () => {
+                body.hidden = !body.hidden;
+                arrow.textContent = body.hidden ? "▼" : "▲";
+                header.style.marginBottom = body.hidden ? "0" : "18px";
             });
-        }
+        });
 
-        const btn = card.querySelector(".collapsible-header");
-        const body = card.querySelector(".collapsible-body");
-        body.hidden = !defaultOpen;
-        btn.setAttribute("aria-expanded", String(defaultOpen));
-        btn.querySelector(".chevron-icon").textContent = defaultOpen ? "▲" : "▼";
-    }
-
-    function applyLandingState() {
-        // Default OPEN (▲)
-        makeSectionCollapsible("nx-finder-section", true);
-        makeSectionCollapsible("directory", true);
-
-        // Default MINIMIZED (▼)
-        makeSectionCollapsible("trending-split", false);
-        makeSectionCollapsible("compare", false);
-        makeSectionCollapsible("nx-recipes-section", false);
-        makeSectionCollapsible("nexora-prompt-library", false);
-        makeSectionCollapsible("top-picks", false);
+        // 3. Set Native Sections (Directory Open ▲, Trending & Compare Closed ▼)
+        [
+            { id: "directory", open: true },
+            { id: "trending-split", open: false },
+            { id: "compare", open: false }
+        ].forEach(cfg => {
+            const sec = document.getElementById(cfg.id);
+            if (!sec) return;
+            const btn = sec.querySelector(".collapsible-header");
+            const body = sec.querySelector(".collapsible-body");
+            const chev = btn ? btn.querySelector(".chevron-icon") : null;
+            if (btn && body) {
+                body.hidden = !cfg.open;
+                btn.setAttribute("aria-expanded", String(cfg.open));
+                if (chev) chev.textContent = cfg.open ? "▲" : "▼";
+            }
+        });
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => setTimeout(applyLandingState, 250));
+        document.addEventListener("DOMContentLoaded", () => setTimeout(setup, 250));
     } else {
-        setTimeout(applyLandingState, 250);
+        setTimeout(setup, 250);
     }
-    setTimeout(applyLandingState, 700);
 })();
