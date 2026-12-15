@@ -14265,4 +14265,81 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
         const bodyItems = Array.from(promptPanel.children).filter(el => el !== header);
         attachToggle(header, bodyItems, false);
     }
+})();// ===== REORDER HOMEPAGE SECTIONS IN EXACT USER-REQUESTED FUNNEL =====
+(function reorderNexoraSections() {
+    const heroSection = document.querySelector(".hero, #hero, header + section");
+    const retentionHub = document.getElementById("nexora-retention-hub");
+    const directorySection = document.getElementById("directory");
+    const promptSection = document.getElementById("nexora-prompt-library");
+    const trendingSection = document.getElementById("trending-split");
+
+    // Find Interactive AI Comparison section dynamically
+    const compareSection = document.getElementById("compare")
+        || document.getElementById("comparison")
+        || Array.from(document.querySelectorAll("section")).find(sec =>
+            /interactive ai comparison/i.test(sec.textContent)
+        );
+
+    // Split 2-Click Tool Finder and Ready-Made Workflow Recipes into separate movable sections
+    let finderSection = document.getElementById("nx-finder-section");
+    let recipesSection = document.getElementById("nx-recipes-section");
+
+    if (retentionHub && !finderSection) {
+        const panels = retentionHub.querySelectorAll(".nx-panel");
+        if (panels.length >= 2) {
+            finderSection = document.createElement("section");
+            finderSection.id = "nx-finder-section";
+            finderSection.style.cssText = "max-width:1200px;margin:28px auto;padding:0 20px;";
+            finderSection.appendChild(panels[0]);
+
+            recipesSection = document.createElement("section");
+            recipesSection.id = "nx-recipes-section";
+            recipesSection.style.cssText = "max-width:1200px;margin:28px auto;padding:0 20px;";
+            recipesSection.appendChild(panels[1]);
+
+            retentionHub.remove();
+        }
+    }
+
+    // Update Hero heading text cleanly to "Explore 1,006+ Expert-Reviewed AI Solutions"
+    if (heroSection) {
+        const heroH1 = heroSection.querySelector("h1");
+        if (heroH1 && /explore|discover|find/i.test(heroH1.textContent)) {
+            heroH1.innerHTML = heroH1.innerHTML.replace(
+                /Explore\s+[\d,]+\+?\s+[^<]+/i,
+                `Explore ${AI_TOOLS.length.toLocaleString()}+ Expert-Reviewed AI Solutions`
+            );
+        }
+    }
+
+    // Determine common parent container (e.g., <main> or <body>)
+    const parentContainer = (directorySection && directorySection.parentNode) || document.body;
+
+    // Exact target order after Hero (1):
+    // 2. 2-Click AI Tool Finder
+    // 3. All AI Tools Directory
+    // 4. Interactive AI Comparison
+    // 5. Ready-Made AI Workflow Recipes
+    // 6. Copy-Paste AI Prompt Library
+    // 7. Category-Wise Top Picks
+    const orderedSections = [
+        finderSection,
+        directorySection,
+        compareSection,
+        recipesSection,
+        promptSection,
+        trendingSection
+    ].filter(Boolean);
+
+    // Anchor insertion right after Hero section (or at top of parentContainer)
+    let anchor = heroSection && heroSection.parentNode === parentContainer
+        ? heroSection.nextSibling
+        : parentContainer.firstChild;
+
+    orderedSections.forEach(sec => {
+        if (sec.parentNode !== parentContainer || sec !== anchor) {
+            parentContainer.insertBefore(sec, anchor);
+        }
+        anchor = sec.nextSibling;
+    });
 })();
