@@ -14513,4 +14513,177 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         init();
     }
+})();// ===== MOBILE POLISH PATCH: COMPACT PAGINATION + DEFAULT COLLAPSE + FULL-WIDTH CARDS =====
+(function applyNexoraMobilePolish() {
+    // 1. Inject Mobile Responsive & Compact Pagination CSS
+    if (!document.getElementById("nexora-mobile-polish-css")) {
+        const style = document.createElement("style");
+        style.id = "nexora-mobile-polish-css";
+        style.textContent = `
+            /* Compact Pagination Bar (Prev | 1 2 3 ... 68 | Next) */
+            .pagination-bar {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                flex-wrap: nowrap !important;
+                gap: 6px !important;
+                overflow-x: auto;
+                padding: 14px 4px 4px !important;
+            }
+            .pagination-bar .page-btn {
+                min-width: 34px !important;
+                height: 34px !important;
+                padding: 0 10px !important;
+                font-size: 0.82rem !important;
+                flex-shrink: 0;
+            }
+            .page-ellipsis {
+                color: #94a3b8;
+                font-size: 0.85rem;
+                padding: 0 4px;
+                user-select: none;
+            }
+
+            /* Mobile Full-Width Cards & Clean Spacing */
+            @media (max-width: 640px) {
+                .nx-recipes-grid,
+                .nx-quiz-results,
+                #nexora-prompt-library [class*="grid"],
+                .prompt-grid {
+                    grid-template-columns: 1fr !important;
+                }
+                .nx-recipe-card,
+                .nx-mini-card,
+                .prompt-card {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+                .nx-recipe-steps li {
+                    flex-direction: column !important;
+                    align-items: flex-start !important;
+                    gap: 4px !important;
+                }
+                .nx-panel {
+                    padding: 16px !important;
+                }
+                .logo {
+                    gap: 8px !important;
+                    font-size: 1.2rem !important;
+                }
+                .badge {
+                    padding: 5px 12px !important;
+                    font-size: 0.78rem !important;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // 2. Override Pagination Renderer to Compact Windowed Pagination (Max 5 numbers + Prev/Next)
+    window.renderDirectoryPagination = function(totalPages) {
+        const paginationEl = document.getElementById("directoryPagination");
+        if (!paginationEl) return;
+        if (totalPages <= 1) {
+            paginationEl.innerHTML = "";
+            return;
+        }
+
+        const current = typeof currentDirectoryPage !== "undefined" ? currentDirectoryPage : 1;
+        const pages = new Set([1, totalPages, current, current - 1, current + 1]);
+        const sorted = Array.from(pages)
+            .filter(p => p >= 1 && p <= totalPages)
+            .sort((a, b) => a - b);
+
+        let html = `<button type="button" class="page-btn" onclick="changeDirectoryPage(${current - 1})" ${current === 1 ? "disabled" : ""}>← Prev</button>`;
+
+        let lastPage = 0;
+        for (const p of sorted) {
+            if (lastPage && p - lastPage > 1) {
+                html += `<span class="page-ellipsis">…</span>`;
+            }
+            html += `<button type="button" class="page-btn ${p === current ? "active" : ""}" onclick="changeDirectoryPage(${p})">${p}</button>`;
+            lastPage = p;
+        }
+
+        html += `<button type="button" class="page-btn" onclick="changeDirectoryPage(${current + 1})" ${current === totalPages ? "disabled" : ""}>Next →</button>`;
+        paginationEl.innerHTML = html;
+    };
+
+    // 3. Add Missing Quick Links to Mobile Hamburger Menu
+    function enhanceMobileMenu() {
+        const navLinks = document.getElementById("navLinks");
+        if (!navLinks || document.getElementById("nx-nav-finder")) return;
+
+        const extraLinks = [
+            { id: "nx-nav-finder", href: "#nx-finder-section", label: "Tool Finder" },
+            { id: "nx-nav-recipes", href: "#nx-recipes-section", label: "Workflows" },
+            { id: "nx-nav-prompts", href: "#nexora-prompt-library", label: "Prompt Library" }
+        ];
+
+        const cta = navLinks.querySelector(".nav-cta");
+        extraLinks.forEach(item => {
+            const a = document.createElement("a");
+            a.id = item.id;
+            a.href = item.href;
+            a.textContent = item.label;
+            a.addEventListener("click", () => navLinks.classList.remove("active"));
+            if (cta) {
+                navLinks.insertBefore(a, cta);
+            } else {
+                navLinks.appendChild(a);
+            }
+        });
+    }
+
+    // 4. Keep ONLY 2-Click Tool Finder & All AI Tools Directory Open (▲), Minimize Others (▼)
+    function enforceCleanDefaultCollapse() {
+        // Ensure Directory is Expanded
+        const dirBtn = document.getElementById("directoryToggleBtn");
+        const dirBody = document.getElementById("directoryBody");
+        const dirChevron = document.getElementById("directoryChevron");
+        if (dirBtn && dirBody && dirBody.hidden) {
+            dirBody.hidden = false;
+            dirBtn.setAttribute("aria-expanded", "true");
+            if (dirChevron) dirChevron.textContent = "▲";
+        }
+
+        // Collapse non-primary sections if currently expanded
+        const collapseTargets = [
+            "trending-split",
+            "compare",
+            "nx-recipes-section",
+            "nexora-prompt-library",
+            "top-picks"
+        ];
+
+        collapseTargets.forEach(secId => {
+            const sec = document.getElementById(secId);
+            if (!sec) return;
+            const toggleBtn = sec.querySelector("[aria-expanded='true'], .collapsible-header");
+            const body = sec.querySelector(".collapsible-body, #compareBodyWrap");
+            if (body && !body.hidden) {
+                if (toggleBtn && typeof toggleBtn.click === "function") {
+                    toggleBtn.click();
+                } else {
+                    body.hidden = true;
+                }
+            }
+        });
+
+        // Re-render pagination with new compact layout
+        if (typeof renderDirectory === "function") {
+            renderDirectory();
+        }
+    }
+
+    function initPolish() {
+        enhanceMobileMenu();
+        setTimeout(enforceCleanDefaultCollapse, 450);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPolish);
+    } else {
+        initPolish();
+    }
 })();
