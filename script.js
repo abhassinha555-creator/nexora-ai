@@ -14399,4 +14399,18 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
         arrangeAll();
     }
     setTimeout(arrangeAll, 200);
+})();// ===== MOVE FOOTER TO THE VERY BOTTOM OF THE PAGE =====
+(function fixFooterAtBottom() {
+    function moveFooter() {
+        const footer = document.querySelector("footer.footer");
+        if (footer && footer.parentNode) {
+            footer.parentNode.appendChild(footer);
+        }
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", moveFooter);
+    } else {
+        moveFooter();
+    }
+    setTimeout(moveFooter, 250);
 })();
