@@ -14413,4 +14413,27 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
         moveFooter();
     }
     setTimeout(moveFooter, 250);
+})();// ===== CLEANUP DUPLICATE "1,006+,1,006+" & FIX NAVBAR TEXT =====
+(function cleanDuplicateCounts() {
+    function fixTexts() {
+        // Fix duplicate 1,006+,1,006+ anywhere in body text
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeValue && node.nodeValue.includes("1,006+")) {
+                node.nodeValue = node.nodeValue
+                    .replace(/1,006\+\s*,\s*1,006\+/g, "1,006+")
+                    .replace(/1,006\+\s+1,006\+/g, "1,006+")
+                    .replace(/Top\s+1,006\+\s+Picks/gi, "Top 2 Picks");
+            }
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", fixTexts);
+    } else {
+        fixTexts();
+    }
+    setTimeout(fixTexts, 300);
+    setTimeout(fixTexts, 800);
 })();
