@@ -14513,8 +14513,9 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         init();
     }
-})();// ===== SINGLE CLEAN ACCORDION & MOBILE FIX =====
-(function nexoraCleanUI() {
+})();
+// ===== FIXED ACCORDION + PAGINATION (REMOVES .nx-section-collapsed LOCK) =====
+(function nexoraFinalAccordionFix() {
     function setup() {
         // 1. Compact Pagination (Prev | 1 2 3 ... 68 | Next)
         window.renderDirectoryPagination = function(totalPages) {
@@ -14536,7 +14537,7 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
         };
         if (typeof renderDirectory === "function") renderDirectory();
 
-        // 2. Make Finder, Recipes & Prompt Library Collapsible (Without Duplicate Arrows)
+        // 2. Fix Finder, Workflow Recipes & Prompt Library Toggles Properly
         [
             { id: "nx-finder-section", open: true },
             { id: "nx-recipes-section", open: false },
@@ -14546,32 +14547,48 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
             if (!sec) return;
             const panel = sec.querySelector(".nx-panel, .nx-prompt-panel");
             const header = panel ? panel.querySelector(".nx-panel-header") : null;
-            if (!panel || !header || panel.dataset.nxReady) return;
-            panel.dataset.nxReady = "1";
+            if (!panel || !header) return;
 
-            // Remove any old extra arrow buttons inside header
-            header.querySelectorAll("button, .chevron-icon").forEach(b => b.remove());
+            // Remove old forced-hide class from all inner children
+            panel.querySelectorAll(".nx-section-collapsed").forEach(el => {
+                el.classList.remove("nx-section-collapsed");
+                el.style.display = "";
+            });
 
-            const body = document.createElement("div");
-            while (header.nextSibling) body.appendChild(header.nextSibling);
-            panel.appendChild(body);
+            // Clone header to strip old conflicting click listeners
+            const cleanHeader = header.cloneNode(true);
+            header.parentNode.replaceChild(cleanHeader, header);
+            cleanHeader.querySelectorAll("button, .chevron-icon").forEach(b => b.remove());
+
+            // Wrap all content after header inside one clean body container
+            let body = panel.querySelector(".nx-clean-body");
+            if (!body) {
+                body = document.createElement("div");
+                body.className = "nx-clean-body";
+                while (cleanHeader.nextSibling) {
+                    body.appendChild(cleanHeader.nextSibling);
+                }
+                panel.appendChild(body);
+            }
 
             const arrow = document.createElement("span");
             arrow.className = "chevron-icon";
             arrow.textContent = cfg.open ? "▲" : "▼";
-            header.style.cursor = "pointer";
-            header.style.marginBottom = cfg.open ? "18px" : "0";
-            header.appendChild(arrow);
-            body.hidden = !cfg.open;
+            cleanHeader.style.cursor = "pointer";
+            cleanHeader.style.marginBottom = cfg.open ? "18px" : "0";
+            cleanHeader.appendChild(arrow);
 
-            header.addEventListener("click", () => {
-                body.hidden = !body.hidden;
-                arrow.textContent = body.hidden ? "▼" : "▲";
-                header.style.marginBottom = body.hidden ? "0" : "18px";
+            body.style.display = cfg.open ? "block" : "none";
+
+            cleanHeader.addEventListener("click", () => {
+                const isClosed = body.style.display === "none";
+                body.style.display = isClosed ? "block" : "none";
+                arrow.textContent = isClosed ? "▲" : "▼";
+                cleanHeader.style.marginBottom = isClosed ? "18px" : "0";
             });
         });
 
-        // 3. Set Native Sections (Directory Open ▲, Trending & Compare Closed ▼)
+        // 3. Native Sections (Directory Open ▲, Trending & Compare Closed ▼)
         [
             { id: "directory", open: true },
             { id: "trending-split", open: false },
@@ -14591,8 +14608,8 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => setTimeout(setup, 250));
+        document.addEventListener("DOMContentLoaded", () => setTimeout(setup, 300));
     } else {
-        setTimeout(setup, 250);
+        setTimeout(setup, 300);
     }
 })();
