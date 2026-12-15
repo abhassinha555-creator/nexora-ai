@@ -14436,4 +14436,81 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     }
     setTimeout(fixTexts, 300);
     setTimeout(fixTexts, 800);
+})();// ===== NEXORA CLEAN LAYOUT: DEFAULT EXPANDED/MINIMIZED + 100% FREE UNLIMITED PILL =====
+(function setupCleanLayoutAndFreeFilter() {
+    function injectFreeUnlimitedFilter() {
+        const catBar = document.getElementById("categoryBar");
+        if (!catBar || document.getElementById("freeUnlimitedPillBtn")) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "freeUnlimitedPillBtn";
+        btn.className = "cat-btn";
+        btn.textContent = "✨ 100% Free Unlimited";
+        btn.style.borderColor = "rgba(16, 185, 129, 0.45)";
+        btn.style.color = "#34d399";
+
+        let active = false;
+        btn.addEventListener("click", () => {
+            active = !active;
+            btn.classList.toggle("active", active);
+            btn.style.background = active ? "#10b981" : "";
+            btn.style.color = active ? "#060b19" : "#34d399";
+
+            const searchInput = document.getElementById("searchInput");
+            if (searchInput) {
+                searchInput.value = active ? "Unlimited" : "";
+                searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+        });
+
+        catBar.appendChild(btn);
+    }
+
+    function applyDefaultAccordionStates() {
+        // 1. Expand "All AI Tools Directory" (#directory) by default
+        const dirBtn = document.getElementById("directoryToggleBtn");
+        const dirBody = document.getElementById("directoryBody");
+        const dirChevron = document.getElementById("directoryChevron");
+        if (dirBtn && dirBody && dirBody.hidden) {
+            dirBody.hidden = false;
+            dirBtn.setAttribute("aria-expanded", "true");
+            if (dirChevron) dirChevron.textContent = "▲";
+        }
+
+        // 2. Minimize "Interactive AI Comparison" (#compare) by default
+        const cmpBtn = document.getElementById("compareToggleBtn");
+        const cmpBody = document.getElementById("compareBodyWrap");
+        const cmpChevron = document.getElementById("compareChevron");
+        if (cmpBtn && cmpBody && !cmpBody.hidden) {
+            cmpBody.hidden = true;
+            cmpBtn.setAttribute("aria-expanded", "false");
+            if (cmpChevron) cmpChevron.textContent = "▼";
+        }
+
+        // 3. Auto-minimize Trending, Workflow Recipes & Prompt Library headers if expanded
+        document.querySelectorAll("button, .collapsible-header, [data-accordion-toggle]").forEach((el) => {
+            const txt = (el.textContent || "").toLowerCase();
+            const isTargetMinimize =
+                txt.includes("trending right now") ||
+                txt.includes("workflow recipes") ||
+                txt.includes("prompt library") ||
+                txt.includes("category-wise top");
+
+            if (isTargetMinimize && el.getAttribute("aria-expanded") === "true") {
+                el.click();
+            }
+        });
+    }
+
+    function init() {
+        injectFreeUnlimitedFilter();
+        setTimeout(applyDefaultAccordionStates, 350);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
 })();
