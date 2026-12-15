@@ -14684,4 +14684,68 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
         a.textContent = "Privacy Policy";
         links.appendChild(a);
     }
+})();// ===== STEP 40: DEDICATED "⭐ TOP PICKS" CATEGORY FILTER FOR HIGH-VALUE AI TOOLS =====
+(function addTopPicksCategory() {
+    const TOP_PICK_SLUGS = [
+        "elevenlabs", "heygen", "synthesia", "murf-ai", "jasper",
+        "copy-ai", "writesonic", "fliki", "opusclip", "notion-ai",
+        "chatgpt", "claude", "gemini", "perplexity", "midjourney"
+    ];
+
+    function isTopPickTool(tool) {
+        const hay = `${tool.id || ""} ${tool.name || ""}`.toLowerCase();
+        return TOP_PICK_SLUGS.some(slug => hay.includes(slug));
+    }
+
+    function setupTopPicksPill() {
+        const bar = document.getElementById("categoryBar");
+        if (!bar || bar.querySelector('[data-cat="Top Picks"]')) return;
+
+        const btn = document.createElement("button");
+        btn.className = "cat-pill";
+        btn.dataset.cat = "Top Picks";
+        btn.textContent = "⭐ Top Picks";
+
+        // Insert right after the "All" button
+        const firstBtn = bar.querySelector("button");
+        if (firstBtn && firstBtn.nextSibling) {
+            bar.insertBefore(btn, firstBtn.nextSibling);
+        } else {
+            bar.appendChild(btn);
+        }
+
+        btn.addEventListener("click", () => {
+            bar.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            // Temporarily tag matching tools so existing directory filter & pagination work seamlessly
+            if (typeof AI_TOOLS !== "undefined") {
+                AI_TOOLS.forEach(t => {
+                    if (!t._origCat) t._origCat = t.category;
+                    t.category = isTopPickTool(t) ? "Top Picks" : t._origCat;
+                });
+            }
+            if (typeof currentCategory !== "undefined") currentCategory = "Top Picks";
+            if (typeof currentPage !== "undefined") currentPage = 1;
+            if (typeof renderDirectory === "function") renderDirectory();
+        });
+
+        // Restore original categories whenever user clicks any other category button
+        bar.querySelectorAll("button").forEach(otherBtn => {
+            if (otherBtn === btn) return;
+            otherBtn.addEventListener("click", () => {
+                if (typeof AI_TOOLS !== "undefined") {
+                    AI_TOOLS.forEach(t => {
+                        if (t._origCat) t.category = t._origCat;
+                    });
+                }
+            }, true);
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", setupTopPicksPill);
+    } else {
+        setupTopPicksPill();
+    }
 })();
