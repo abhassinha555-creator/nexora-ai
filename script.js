@@ -14675,4 +14675,13 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         initMonetization();
     }
+})();// ===== STEP 38: AUTO-ADD PRIVACY POLICY LINK IN FOOTER =====
+(function addPrivacyLinkToFooter() {
+    const links = document.querySelector(".footer-links");
+    if (links && !links.querySelector('a[href*="privacy.html"]')) {
+        const a = document.createElement("a");
+        a.href = "/privacy.html";
+        a.textContent = "Privacy Policy";
+        links.appendChild(a);
+    }
 })();
