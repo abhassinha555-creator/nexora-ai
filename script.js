@@ -14768,10 +14768,10 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
             accent: "#8b5cf6"
         },
         {
-            badge: "PROMPT VAULT • ₹149",
+            badge: "PROMPT VAULT • ₹99",
             title: "Top 1% System Prompt Engineering & Anti-Hallucination Vault",
             desc: "50+ copy-paste system prompt architectures, Chain-of-Verification accuracy loops, and JSON templates for coding, research, and content.",
-            price: "₹149",
+            price: "₹99",
             url: "https://topmate.io/abhas_sinha10/2461434",
             accent: "#10b981"
         }
