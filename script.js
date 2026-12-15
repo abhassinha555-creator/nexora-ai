@@ -14612,4 +14612,67 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         setTimeout(setup, 300);
     }
+})();// ===== STEP 36: MONETIZATION ENGINE (AFFILIATE LINKS + DISCLOSURE + FEATURED LISTING) =====
+(function setupNexoraMonetization() {
+    // 1. Central Affiliate Referral Links (Replace # with your referral URLs once approved)
+    const AFFILIATE_LINKS = {
+        "elevenlabs-voice": "",   // https://elevenlabs.io/?from=YOUR_ID
+        "elevenlabs": "",
+        "heygen-avatars": "",     // https://heygen.com/?sid=YOUR_ID
+        "jasper-ai": "",          // https://jasper.ai?fpr=YOUR_ID
+        "jasper": "",
+        "copy-ai": "",            // https://www.copy.ai/?via=YOUR_ID
+        "notion-ai-workspace": "",// https://affiliate.notion.so/YOUR_ID
+        "notion-ai": "",
+        "gamma-ai-presentations": "",
+        "kling-ai-video": "",
+        "suno-ai-music": ""
+    };
+
+    // 2. Auto-apply affiliate links across AI_TOOLS dataset
+    function applyAffiliateUrls() {
+        if (typeof AI_TOOLS === "undefined") return;
+        AI_TOOLS.forEach(tool => {
+            const refUrl = AFFILIATE_LINKS[tool.id];
+            if (refUrl && refUrl.startsWith("http")) {
+                tool.officialUrl = refUrl;
+                tool.isAffiliate = true;
+            }
+        });
+    }
+
+    // 3. Add FTC/Google-Compliant Affiliate Disclosure in Footer
+    function injectAffiliateDisclosure() {
+        const footer = document.querySelector(".footer-content");
+        if (!footer || document.getElementById("nx-affiliate-disclosure")) return;
+
+        const note = document.createElement("p");
+        note.id = "nx-affiliate-disclosure";
+        note.style.cssText = "font-size:0.78rem;color:#94a3b8;max-width:760px;margin:8px auto 0;line-height:1.5;";
+        note.textContent = "Disclosure: Nexora AI is an independent directory. Some outbound links may be affiliate links—if you sign up through them, we may earn a small commission at zero extra cost to you.";
+        footer.appendChild(note);
+    }
+
+    // 4. Upgrade Contact / Submit Form with Paid "Featured / Top Pick" Listing Option
+    function upgradeSponsorshipForm() {
+        const select = document.querySelector('select[name="inquiry_type"]');
+        if (!select || select.querySelector('option[value="Featured Tool Listing ($29/mo)"]')) return;
+
+        const opt = document.createElement("option");
+        opt.value = "Featured Tool Listing ($29/mo)";
+        opt.textContent = "⭐ Featured / Top Pick Listing ($29/mo)";
+        select.insertBefore(opt, select.options[1] || null);
+    }
+
+    function initMonetization() {
+        applyAffiliateUrls();
+        injectAffiliateDisclosure();
+        upgradeSponsorshipForm();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initMonetization);
+    } else {
+        initMonetization();
+    }
 })();
