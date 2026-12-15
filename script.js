@@ -14616,8 +14616,8 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
 (function setupNexoraMonetization() {
     // 1. Central Affiliate Referral Links (Replace # with your referral URLs once approved)
     const AFFILIATE_LINKS = {
-        "elevenlabs-voice": "",   // https://elevenlabs.io/?from=YOUR_ID
-        "elevenlabs": "",
+        "elevenlabs-voice": "https://try.elevenlabs.io/w93fe9h0qhfx",   // https://elevenlabs.io/?from=YOUR_ID
+        "elevenlabs": "https://try.elevenlabs.io/w93fe9h0qhfx",
         "heygen-avatars": "",     // https://heygen.com/?sid=YOUR_ID
         "jasper-ai": "",          // https://jasper.ai?fpr=YOUR_ID
         "jasper": "",
