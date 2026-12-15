@@ -14748,4 +14748,59 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         setupTopPicksPill();
     }
+})();// ===== STEP 41: NEXORA PRO AI PLAYBOOK (₹149) MONETIZATION CARD & NAVBAR BADGE =====
+(function injectProPlaybookMonetization() {
+    const PLAYBOOK_URL = "https://topmate.io/abhas_sinha10/2461299";
+
+    function setupPlaybookUI() {
+        // 1. Add subtle "📘 Playbook ₹149" link in Navbar
+        const nav = document.getElementById("navLinks");
+        if (nav && !nav.querySelector(".playbook-nav-pill")) {
+            const navLink = document.createElement("a");
+            navLink.href = PLAYBOOK_URL;
+            navLink.target = "_blank";
+            navLink.rel = "noopener noreferrer";
+            navLink.className = "playbook-nav-pill";
+            navLink.textContent = "📘 Playbook ₹149";
+            navLink.style.cssText = "background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; text-decoration: none; white-space: nowrap;";
+            const contactCta = nav.querySelector(".nav-cta");
+            if (contactCta) {
+                nav.insertBefore(navLink, contactCta);
+            } else {
+                nav.appendChild(navLink);
+            }
+        }
+
+        // 2. Inject High-Converting Playbook Banner Card right above #directory
+        const directorySection = document.getElementById("directory");
+        if (!directorySection || document.getElementById("nexora-playbook-banner")) return;
+
+        const banner = document.createElement("section");
+        banner.id = "nexora-playbook-banner";
+        banner.style.cssText = "padding: 20px 0 8px;";
+        banner.innerHTML = `
+            <div class="container">
+                <div style="background: linear-gradient(135deg, rgba(30, 58, 138, 0.45), rgba(88, 28, 135, 0.4)); border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 16px; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+                    <div style="max-width: 680px;">
+                        <span style="display: inline-block; background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.4); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">📘 NEXORA OFFICIAL DIGITAL PLAYBOOK • 2026 EDITION</span>
+                        <h3 style="margin: 0 0 6px; font-size: 1.25rem; color: #f8fafc; font-weight: 800;">The Zero-Cost AI Stack & System Prompting Playbook</h3>
+                        <p style="margin: 0; color: #cbd5e1; font-size: 0.92rem; line-height: 1.5;">Save ₹25,000/mo on paid AI subscriptions. Get verified free-tier loopholes, offline local AI tools, and Top 1% Copy-Paste System Prompt Architectures in one instant PDF.</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px;">
+                        <a href="${PLAYBOOK_URL}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #ffffff; font-weight: 700; font-size: 0.95rem; padding: 12px 22px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); white-space: nowrap;">
+                            Get Instant PDF — ₹149 ↗
+                        </a>
+                        <span style="font-size: 0.75rem; color: #94a3b8;">Instant UPI / Card download via Topmate</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        directorySection.parentNode.insertBefore(banner, directorySection);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", setupPlaybookUI);
+    } else {
+        setupPlaybookUI();
+    }
 })();
