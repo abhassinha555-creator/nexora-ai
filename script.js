@@ -14748,20 +14748,43 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         setupTopPicksPill();
     }
-})();// ===== STEP 41: NEXORA PRO AI PLAYBOOK (₹149) MONETIZATION CARD & NAVBAR BADGE =====
-(function injectProPlaybookMonetization() {
-    const PLAYBOOK_URL = "https://topmate.io/abhas_sinha10/2461299";
+})();// ===== STEP 41: NEXORA PRO DIGITAL PLAYBOOKS STORE (3 PRODUCTS) =====
+(function injectNexoraPlaybooksStore() {
+    const PLAYBOOKS = [
+        {
+            badge: "MOST POPULAR • ₹149",
+            title: "The Zero-Cost AI Stack & System Prompting Playbook",
+            desc: "Replace $300/mo (₹25,000/mo) paid subscriptions with verified free-tier loopholes, offline local AI tools, and 4-block system prompt frames.",
+            price: "₹149",
+            url: "https://topmate.io/abhas_sinha10/2461299",
+            accent: "#3b82f6"
+        },
+        {
+            badge: "FLAGSHIP BLUEPRINT • ₹199",
+            title: "Faceless AI Content & Micro-SaaS Automation Blueprint",
+            desc: "Complete ₹0-to-$500 execution roadmap: automated faceless YouTube/Shorts pipeline, zero-cost micro-SaaS launch stack, and monetization systems.",
+            price: "₹199",
+            url: "https://topmate.io/abhas_sinha10/2461423",
+            accent: "#8b5cf6"
+        },
+        {
+            badge: "PROMPT VAULT • ₹149",
+            title: "Top 1% System Prompt Engineering & Anti-Hallucination Vault",
+            desc: "50+ copy-paste system prompt architectures, Chain-of-Verification accuracy loops, and JSON templates for coding, research, and content.",
+            price: "₹149",
+            url: "https://topmate.io/abhas_sinha10/2461434",
+            accent: "#10b981"
+        }
+    ];
 
-    function setupPlaybookUI() {
-        // 1. Add subtle "📘 Playbook ₹149" link in Navbar
+    function setupPlaybooksStore() {
+        // 1. Add "📘 Playbooks" pill in Navbar scrolling smoothly to store
         const nav = document.getElementById("navLinks");
         if (nav && !nav.querySelector(".playbook-nav-pill")) {
             const navLink = document.createElement("a");
-            navLink.href = PLAYBOOK_URL;
-            navLink.target = "_blank";
-            navLink.rel = "noopener noreferrer";
+            navLink.href = "#nexora-playbooks-store";
             navLink.className = "playbook-nav-pill";
-            navLink.textContent = "📘 Playbook ₹149";
+            navLink.textContent = "📘 Playbooks";
             navLink.style.cssText = "background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; text-decoration: none; white-space: nowrap;";
             const contactCta = nav.querySelector(".nav-cta");
             if (contactCta) {
@@ -14771,36 +14794,51 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
             }
         }
 
-        // 2. Inject High-Converting Playbook Banner Card right above #directory
+        // 2. Inject 3-Card Digital Store Showcase right above #directory
         const directorySection = document.getElementById("directory");
-        if (!directorySection || document.getElementById("nexora-playbook-banner")) return;
+        if (!directorySection || document.getElementById("nexora-playbooks-store")) return;
 
-        const banner = document.createElement("section");
-        banner.id = "nexora-playbook-banner";
-        banner.style.cssText = "padding: 20px 0 8px;";
-        banner.innerHTML = `
+        const cardsHtml = PLAYBOOKS.map(item => `
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.22);">
+                <div>
+                    <span style="display: inline-block; background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;">${item.badge}</span>
+                    <h3 style="margin: 0 0 8px; font-size: 1.08rem; color: #f8fafc; font-weight: 800; line-height: 1.35;">${item.title}</h3>
+                    <p style="margin: 0; color: #cbd5e1; font-size: 0.88rem; line-height: 1.5;">${item.desc}</p>
+                </div>
+                <div style="padding-top: 6px; border-top: 1px solid rgba(148, 163, 184, 0.14); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                    <span style="font-size: 1.15rem; font-weight: 800; color: #f8fafc;">${item.price} <small style="font-size: 0.72rem; font-weight: 500; color: #94a3b8;">PDF</small></span>
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, ${item.accent}, #6366f1); color: #ffffff; font-weight: 700; font-size: 0.86rem; padding: 9px 15px; border-radius: 9px; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);">
+                        Get Instant PDF ↗
+                    </a>
+                </div>
+            </div>
+        `).join("");
+
+        const storeSection = document.createElement("section");
+        storeSection.id = "nexora-playbooks-store";
+        storeSection.style.cssText = "padding: 24px 0 10px;";
+        storeSection.innerHTML = `
             <div class="container">
-                <div style="background: linear-gradient(135deg, rgba(30, 58, 138, 0.45), rgba(88, 28, 135, 0.4)); border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 16px; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
-                    <div style="max-width: 680px;">
-                        <span style="display: inline-block; background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.4); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">📘 NEXORA OFFICIAL DIGITAL PLAYBOOK • 2026 EDITION</span>
-                        <h3 style="margin: 0 0 6px; font-size: 1.25rem; color: #f8fafc; font-weight: 800;">The Zero-Cost AI Stack & System Prompting Playbook</h3>
-                        <p style="margin: 0; color: #cbd5e1; font-size: 0.92rem; line-height: 1.5;">Save ₹25,000/mo on paid AI subscriptions. Get verified free-tier loopholes, offline local AI tools, and Top 1% Copy-Paste System Prompt Architectures in one instant PDF.</p>
+                <div style="background: linear-gradient(135deg, rgba(30, 58, 138, 0.32), rgba(88, 28, 135, 0.28)); border: 1px solid rgba(96, 165, 250, 0.3); border-radius: 18px; padding: 24px;">
+                    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 18px;">
+                        <div>
+                            <span style="display: inline-block; color: #60a5fa; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;">📘 NEXORA DIGITAL PLAYBOOKS • 2026 EDITION</span>
+                            <h2 style="margin: 0; font-size: 1.4rem; color: #f8fafc; font-weight: 800;">Pro AI Execution Guides & Prompt Vaults</h2>
+                        </div>
+                        <span style="font-size: 0.8rem; color: #94a3b8;">Instant UPI / Card Checkout & Auto-PDF Delivery via Topmate</span>
                     </div>
-                    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px;">
-                        <a href="${PLAYBOOK_URL}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #ffffff; font-weight: 700; font-size: 0.95rem; padding: 12px 22px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); white-space: nowrap;">
-                            Get Instant PDF — ₹149 ↗
-                        </a>
-                        <span style="font-size: 0.75rem; color: #94a3b8;">Instant UPI / Card download via Topmate</span>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px;">
+                        ${cardsHtml}
                     </div>
                 </div>
             </div>
         `;
-        directorySection.parentNode.insertBefore(banner, directorySection);
+        directorySection.parentNode.insertBefore(storeSection, directorySection);
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", setupPlaybookUI);
+        document.addEventListener("DOMContentLoaded", setupPlaybooksStore);
     } else {
-        setupPlaybookUI();
+        setupPlaybooksStore();
     }
 })();
