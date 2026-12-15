@@ -14342,4 +14342,61 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
         }
         anchor = sec.nextSibling;
     });
+})();// ===== LOCK HERO & MY TOOLS AT TOP + EXACT 1-TO-7 ORDER BELOW =====
+(function lockTopAndExactOrder() {
+    function arrangeAll() {
+        const contactSec = document.getElementById("contact");
+        if (!contactSec || !contactSec.parentNode) return;
+        const container = contactSec.parentNode;
+
+        // Ensure Finder & Recipes are split cleanly if still inside #nexora-retention-hub
+        const hub = document.getElementById("nexora-retention-hub");
+        if (hub && !document.getElementById("nx-finder-section")) {
+            const panels = hub.querySelectorAll(".nx-panel");
+            if (panels.length >= 2) {
+                const fSec = document.createElement("section");
+                fSec.id = "nx-finder-section";
+                fSec.className = "section";
+                fSec.innerHTML = `<div class="container"></div>`;
+                fSec.firstChild.appendChild(panels[0]);
+
+                const rSec = document.createElement("section");
+                rSec.id = "nx-recipes-section";
+                rSec.className = "section";
+                rSec.innerHTML = `<div class="container"></div>`;
+                rSec.firstChild.appendChild(panels[1]);
+
+                hub.replaceWith(fSec, rSec);
+            }
+        }
+
+        const heroSec = document.querySelector(".hero");
+        const myToolsDock = document.getElementById("my-tools-dock");
+
+        const fullPageSequence = [
+            heroSec,                                              // Top 0A: Hero Search Bar
+            myToolsDock,                                          // Top 0B: MY TOOLS App-Icon Dock (Pehle jaisa!)
+            document.getElementById("trending-split"),            // 1. Explore 1,006+ Expert-Reviewed AI Solutions
+            document.getElementById("nx-finder-section"),         // 2. 2-Click AI Tool Finder
+            document.getElementById("directory"),                 // 3. All AI Tools Directory
+            document.getElementById("compare"),                   // 4. Interactive AI Comparison
+            document.getElementById("nx-recipes-section"),        // 5. Ready-Made AI Workflow Recipes
+            document.getElementById("nexora-prompt-library"),     // 6. Copy-Paste AI Prompt Library
+            document.getElementById("top-picks"),                 // 7. Category-Wise Top #1 & #2 AI Tools
+            contactSec                                            // 8. About & Submit Form
+        ].filter(Boolean);
+
+        fullPageSequence.forEach(sec => {
+            if (sec.parentNode === container) {
+                container.appendChild(sec);
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", arrangeAll);
+    } else {
+        arrangeAll();
+    }
+    setTimeout(arrangeAll, 200);
 })();
