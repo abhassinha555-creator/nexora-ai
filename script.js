@@ -14894,4 +14894,24 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     if (document.readyState === "complete") {
         setTimeout(stabilizeOnce, 500);
     }
+})();// ===== EMERGENCY SCROLL UNLOCK PATCH =====
+(function forceEnableScroll() {
+    function unlock() {
+        document.documentElement.style.setProperty("overflow-y", "auto", "important");
+        document.body.style.setProperty("overflow-y", "auto", "important");
+        document.body.style.setProperty("position", "static", "important");
+        document.body.style.setProperty("height", "auto", "important");
+        document.body.style.setProperty("touch-action", "pan-y", "important");
+
+        // Ensure no hidden modal is blocking touch scroll
+        const modal = document.getElementById("detailModal");
+        if (modal && !modal.classList.contains("open")) {
+            modal.style.display = "none";
+            modal.style.pointerEvents = "none";
+        }
+    }
+
+    unlock();
+    window.addEventListener("load", unlock);
+    setTimeout(unlock, 300);
 })();
