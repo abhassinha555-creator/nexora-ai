@@ -14841,4 +14841,31 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         setupPlaybooksStore();
     }
+})();// ===== FINAL POSITION & SMOOTH SCROLL FIX =====
+(function fixPlaybooksPositionAndScroll() {
+    function placePlaybooksCleanly() {
+        const store = document.getElementById("nexora-playbooks-store");
+        const directory = document.getElementById("directory");
+        const finder = document.getElementById("nx-finder-section");
+
+        if (store && directory && directory.parentNode) {
+            // 1. Place Playbooks Store strictly AFTER 2-Click Finder and BEFORE All AI Tools Directory
+            directory.parentNode.insertBefore(store, directory);
+        } else if (store && finder && finder.parentNode) {
+            finder.parentNode.insertBefore(store, finder.nextSibling);
+        }
+
+        // 2. Ensure vertical scroll is NEVER locked
+        document.documentElement.style.overflowY = "auto";
+        document.body.style.overflowY = "auto";
+        document.body.style.overflowX = "hidden";
+    }
+
+    // Run immediately (no delayed jump)
+    placePlaybooksCleanly();
+
+    // Backup check once DOM is fully ready
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", placePlaybooksCleanly);
+    }
 })();
