@@ -14841,31 +14841,32 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         setupPlaybooksStore();
     }
-})();// ===== FINAL POSITION & SMOOTH SCROLL FIX =====
-(function fixPlaybooksPositionAndScroll() {
-    function placePlaybooksCleanly() {
+})();// ===== EXACT PLAYBOOKS POSITION FIX (RUNS AFTER 150MS ORDER TIMER) =====
+(function fixPlaybooksFinal() {
+    function moveStore() {
         const store = document.getElementById("nexora-playbooks-store");
         const directory = document.getElementById("directory");
-        const finder = document.getElementById("nx-finder-section");
 
         if (store && directory && directory.parentNode) {
-            // 1. Place Playbooks Store strictly AFTER 2-Click Finder and BEFORE All AI Tools Directory
-            directory.parentNode.insertBefore(store, directory);
-        } else if (store && finder && finder.parentNode) {
-            finder.parentNode.insertBefore(store, finder.nextSibling);
+            // Sirf tabhi move karo jab woh directory ke theek upar na ho
+            if (store.nextElementSibling !== directory) {
+                directory.parentNode.insertBefore(store, directory);
+            }
         }
 
-        // 2. Ensure vertical scroll is NEVER locked
+        // Scroll hamesha smooth aur unlocked rahe
         document.documentElement.style.overflowY = "auto";
         document.body.style.overflowY = "auto";
         document.body.style.overflowX = "hidden";
     }
 
-    // Run immediately (no delayed jump)
-    placePlaybooksCleanly();
+    // Purane 150ms timer ke baad run hoga taaki position lock rahe
+    window.addEventListener("load", () => {
+        setTimeout(moveStore, 250);
+        setTimeout(moveStore, 700);
+    });
 
-    // Backup check once DOM is fully ready
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", placePlaybooksCleanly);
+    if (document.readyState === "complete") {
+        setTimeout(moveStore, 250);
     }
 })();
