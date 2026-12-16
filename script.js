@@ -14841,4 +14841,45 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         setupPlaybooksStore();
     }
+})();// ===== MOBILE JUMP & DUPLICATE LAYOUT FIX =====
+(function fixMobileLayoutJump() {
+    // 1. Prevent horizontal wobble & pull-to-refresh jitter on mobile
+    if (!document.getElementById("nx-mobile-lock-css")) {
+        const s = document.createElement("style");
+        s.id = "nx-mobile-lock-css";
+        s.textContent = `
+            html, body {
+                max-width: 100vw;
+                overflow-x: hidden;
+            }
+            #nexora-playbooks-store {
+                scroll-margin-top: 76px;
+            }
+        `;
+        document.head.appendChild(s);
+    }
+
+    // 2. Lock Playbooks Store cleanly right below #nx-finder-section (no mid-directory jump)
+    function lockStorePosition() {
+        const store = document.getElementById("nexora-playbooks-store");
+        const finder = document.getElementById("nx-finder-section");
+        const directory = document.getElementById("directory");
+        if (!store) return;
+
+        // Remove any accidental duplicate store nodes if re-triggered
+        document.querySelectorAll("#nexora-playbooks-store").forEach((el, idx) => {
+            if (idx > 0) el.remove();
+        });
+
+        const anchor = finder || directory;
+        if (anchor && anchor.parentNode && store.previousElementSibling !== anchor) {
+            anchor.parentNode.insertBefore(store, anchor.nextSibling);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => setTimeout(lockStorePosition, 400));
+    } else {
+        setTimeout(lockStorePosition, 400);
+    }
 })();
