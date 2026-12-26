@@ -1,6 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <style>
+  html, body { background: #060b19; }
+  #nexora-playbooks-store:not(.nx-ready) { display: none !important; }
+  html:not(.nx-loaded) body > * {
+    opacity: 0;
+    pointer-events: none;
+    animation: nxAutoShow 0.01s linear 1.4s forwards;
+  }
+  @keyframes nxAutoShow {
+    to { opacity: 1; pointer-events: auto; }
+  }
+</style>
+<script>
+  (function () {
+    var done = false;
+    function reveal() {
+      if (done) return;
+      done = true;
+      document.documentElement.classList.add("nx-loaded");
+    }
+    function checkReady() {
+      if (done) return;
+      var header = document.querySelector("header, nav");
+      var h1 = document.querySelector("h1");
+      var footer = document.querySelector("footer");
+      if (!header || !h1 || !footer) return;
+      var navText = header.textContent || "";
+      var hasPlaybooksBtn = /playbook/i.test(navText);
+      var navClean = !/1,006\+1,006\+|Top\s+1,006\+/i.test(navText);
+      var footerBelowHero = !!(h1.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING);
+      var finder = document.getElementById("nx-finder-section");
+      var myTools = document.getElementById("my-tools-dock") || document.querySelector(".my-tools, #myTools");
+      var finderNotAboveTools = true;
+      if (finder && myTools) {
+        finderNotAboveTools = !!(myTools.compareDocumentPosition(finder) & Node.DOCUMENT_POSITION_FOLLOWING);
+      }
+      if (hasPlaybooksBtn && navClean && footerBelowHero && finderNotAboveTools) {
+        setTimeout(reveal, 50);
+      }
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      var t = setInterval(function () {
+        checkReady();
+        if (done) clearInterval(t);
+      }, 30);
+      setTimeout(function () {
+        clearInterval(t);
+        reveal();
+      }, 1000);
+    });
+  })();
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexora AI — Explore 1,006+ Expert-Reviewed AI Solutions &amp; Tools</title>

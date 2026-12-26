@@ -14869,4 +14869,98 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     if (document.readyState === "complete") {
         setTimeout(moveStore, 250);
     }
+})();// ===== 3-BUG SURGICAL FIX (EXACT CARD ALIGNMENT + NO PLAYBOOKS FLASH) =====
+(function nexoraSurgicalFixes() {
+    if (!document.getElementById("nx-scroll-margin-fix")) {
+        const st = document.createElement("style");
+        st.id = "nx-scroll-margin-fix";
+        st.textContent = `
+            section, #nexora-playbooks-store, #directory, #compare, #trending-split, #top-picks, #contact {
+                scroll-margin-top: 88px !important;
+            }
+        `;
+        document.head.appendChild(st);
+    }
+
+    function applyFixes(revealPlaybooks = false) {
+        // 1. Lock Playbooks Store right after 2-Click Finder before revealing it
+        const playbooks = document.getElementById("nexora-playbooks-store");
+        const finder = document.getElementById("nx-finder-section");
+        const directory = document.getElementById("directory");
+        if (playbooks) {
+            if (finder && finder.parentNode && finder.nextElementSibling !== playbooks) {
+                finder.parentNode.insertBefore(playbooks, finder.nextSibling);
+            } else if (!finder && directory && directory.parentNode && directory.previousElementSibling !== playbooks) {
+                directory.parentNode.insertBefore(playbooks, directory);
+            }
+            if (
+                revealPlaybooks &&
+                ((finder && finder.nextElementSibling === playbooks) ||
+                    (!finder && directory && directory.previousElementSibling === playbooks))
+            ) {
+                playbooks.classList.add("nx-ready");
+            }
+        }
+
+        // 2. Replace Hinglish text in 2-Click AI Tool Finder with clean English
+        const goalLabel = document.querySelector('label[for="nxGoalSelect"]');
+        if (goalLabel && /aapko|kaam/i.test(goalLabel.textContent)) {
+            goalLabel.textContent = "1. What do you want to do?";
+        }
+        const goalSelect = document.getElementById("nxGoalSelect");
+        if (goalSelect) {
+            Array.from(goalSelect.options).forEach(opt => {
+                if (/video banana/i.test(opt.textContent)) {
+                    opt.textContent = "Video Creation / Reels & Shorts";
+                }
+            });
+        }
+
+        // 3. Fix misplaced ChatGPT subtitle & match ChatGPT card layout to Claude/Gemini
+        const trendingSplit = document.getElementById("trending-split");
+        if (trendingSplit) {
+            trendingSplit.querySelectorAll("p").forEach(p => {
+                if (
+                    /Versatile conversational AI assistant for brainstorming/i.test(p.textContent) &&
+                    !p.closest("article, .featured-card, .tool-card, .pill-card")
+                ) {
+                    p.textContent = "Discover top trending, verified AI tools with honest free-tier limits and expert guides.";
+                }
+            });
+
+            const trendingGrid = document.getElementById("trendingGrid");
+            if (trendingGrid) {
+                const sampleP = trendingGrid.querySelector("article > p, .featured-card > p, .tool-card > p");
+                trendingGrid.querySelectorAll("article, .featured-card, .tool-card").forEach(card => {
+                    const heading = card.querySelector("h3, h4");
+                    if (heading && /^ChatGPT\b/i.test(heading.textContent.trim())) {
+                        const chatDesc = "Versatile conversational AI assistant for brainstorming, writing, coding, image analysis, and voice conversations.";
+                        let p = Array.from(card.children).find(el => el.tagName === "P");
+                        if (!p) {
+                            p = document.createElement("p");
+                            if (sampleP && sampleP.className) p.className = sampleP.className;
+                            else p.style.cssText = "font-size:0.86rem;color:#94a3b8;line-height:1.45;margin:12px 0;";
+                            if (card.firstElementChild) {
+                                card.firstElementChild.insertAdjacentElement("afterend", p);
+                            } else {
+                                card.appendChild(p);
+                            }
+                        }
+                        if (!p.textContent.trim()) p.textContent = chatDesc;
+                    }
+                });
+            }
+        }
+    }
+
+    applyFixes(false);
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => applyFixes(false));
+    }
+    setTimeout(() => applyFixes(true), 350);
+    setTimeout(() => {
+        applyFixes(true);
+        const pb = document.getElementById("nexora-playbooks-store");
+        if (pb) pb.classList.add("nx-ready");
+    }, 900);
 })();
