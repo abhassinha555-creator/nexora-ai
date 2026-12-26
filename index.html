@@ -1,13 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <style>
+   <style>
   html, body { background: #060b19; }
   #nexora-playbooks-store:not(.nx-ready) { display: none !important; }
   html:not(.nx-loaded) body > * {
     opacity: 0;
     pointer-events: none;
-    animation: nxAutoShow 0.01s linear 1.4s forwards;
+    animation: nxAutoShow 0.01s linear 3.2s forwards;
+  }
+  html:not(.nx-loaded) body::before {
+    content: "N";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #3b82f6, #38bdf8);
+    color: #ffffff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 28px rgba(59, 130, 246, 0.5);
+    z-index: 99999;
+    animation: nxLogoPulse 0.85s ease-in-out infinite alternate, nxHideLoader 0.01s linear 1.4s forwards;
+  }
+  html:not(.nx-loaded) body::after {
+    content: "";
+    position: fixed;
+    top: calc(50% + 44px);
+    left: 50%;
+    width: 100px;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), #38bdf8, rgba(59, 130, 246, 0.2));
+    background-size: 200% 100%;
+    z-index: 99999;
+    animation: nxBarShimmer 0.9s linear infinite, nxHideLoader 0.01s linear 1.4s forwards;
+  }
+  @keyframes nxLogoPulse {
+    from { transform: translate(-50%, -50%) scale(0.95); box-shadow: 0 0 18px rgba(59, 130, 246, 0.35); }
+    to   { transform: translate(-50%, -50%) scale(1.04); box-shadow: 0 0 36px rgba(56, 189, 248, 0.72); }
+  }
+  @keyframes nxBarShimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+  }
+  @keyframes nxHideLoader {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
   }
   @keyframes nxAutoShow {
     to { opacity: 1; pointer-events: auto; }
@@ -15,42 +61,61 @@
 </style>
 <script>
   (function () {
+    var startTime = Date.now();
+    var MIN_TIME = 1600; // 1.6 second dikhega (2000 = 2 second)
+    var MAX_TIME = 2800; // Slow load ke liye safety limit
     var done = false;
+    var readyAt = 0;
+    var timer = null;
+
     function reveal() {
       if (done) return;
       done = true;
+      if (timer) clearInterval(timer);
       document.documentElement.classList.add("nx-loaded");
     }
+
     function checkReady() {
       if (done) return;
-      var header = document.querySelector("header, nav");
-      var h1 = document.querySelector("h1");
-      var footer = document.querySelector("footer");
-      if (!header || !h1 || !footer) return;
-      var navText = header.textContent || "";
-      var hasPlaybooksBtn = /playbook/i.test(navText);
-      var navClean = !/1,006\+1,006\+|Top\s+1,006\+/i.test(navText);
-      var footerBelowHero = !!(h1.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING);
-      var finder = document.getElementById("nx-finder-section");
-      var myTools = document.getElementById("my-tools-dock") || document.querySelector(".my-tools, #myTools");
-      var finderNotAboveTools = true;
-      if (finder && myTools) {
-        finderNotAboveTools = !!(myTools.compareDocumentPosition(finder) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (!readyAt) {
+        var header = document.querySelector("header, nav");
+        var h1 = document.querySelector("h1");
+        var footer = document.querySelector("footer");
+        if (!header || !h1 || !footer) return;
+
+        var navText = header.textContent || "";
+        var hasPlaybooksBtn = /playbook/i.test(navText);
+        var navClean = !/1,006\+1,006\+|Top\s+1,006\+/i.test(navText);
+        var footerBelowHero = !!(h1.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING);
+        var finder = document.getElementById("nx-finder-section");
+        var myTools = document.getElementById("my-tools-dock") || document.querySelector(".my-tools, #myTools");
+        var finderNotAboveTools = true;
+        if (finder && myTools) {
+          finderNotAboveTools = !!(myTools.compareDocumentPosition(finder) & Node.DOCUMENT_POSITION_FOLLOWING);
+        }
+
+        if (hasPlaybooksBtn && navClean && footerBelowHero && finderNotAboveTools) {
+          readyAt = Date.now();
+        }
       }
-      if (hasPlaybooksBtn && navClean && footerBelowHero && finderNotAboveTools) {
-        setTimeout(reveal, 50);
+
+      if (readyAt && Date.now() - startTime >= MIN_TIME) {
+        reveal();
       }
     }
-    document.addEventListener("DOMContentLoaded", function () {
-      var t = setInterval(function () {
-        checkReady();
-        if (done) clearInterval(t);
-      }, 30);
-      setTimeout(function () {
-        clearInterval(t);
-        reveal();
-      }, 1000);
-    });
+
+    function startWatch() {
+      if (done) return;
+      timer = setInterval(checkReady, 40);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", startWatch);
+    } else {
+      startWatch();
+    }
+
+    setTimeout(reveal, MAX_TIME);
   })();
 </script>
     <meta charset="UTF-8">
