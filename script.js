@@ -15190,351 +15190,475 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         fastReveal();
     }
-})();// ===== NEXORA AI — V2 ULTRA CINEMATIC: PLASMA VORTEX + LIGHTNING + BOOM =====
-(function nexoraUltraCinematicIntro() {
-    if (document.getElementById("nx-ultra-intro")) return;
+})();// ===== NEXORA AI — FINAL AWWWARDS-GRADE CINEMATIC INTRO (WEBGL + LASER 'N' + PORTAL REVEAL) =====
+(function nexoraMasterpieceIntro() {
+    if (document.getElementById("nx-master-intro")) return;
 
-    const IMPLODE_MS = 3850;   // 3.85s: Energy kheench kar compress hogi + shake
-    const BOOM_MS = 4350;      // 4.35s: MEGA BOOM
-    const TOTAL_MS = 5600;     // 5.6s: Smooth homepage reveal
+    const style = document.createElement("style");
+    style.id = "nx-master-intro-css";
+    style.textContent = `
+        #nx-master-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: #000000;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            perspective: 1400px;
+            opacity: 1;
+            clip-path: circle(150% at 50% 50%);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #nx-master-intro.nx-exit {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #nx-master-webgl {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), filter 1.05s ease;
+        }
+        #nx-master-intro.nx-exit #nx-master-webgl {
+            transform: scale(1.35);
+            filter: blur(14px) brightness(1.4);
+        }
+
+        /* 3D Interactive Stage */
+        .nx-m-stage {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out;
+        }
+        #nx-master-intro.nx-exit .nx-m-stage {
+            transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease, filter 0.85s ease;
+            transform: scale(1.9) translateZ(160px) !important;
+            filter: blur(14px);
+            opacity: 0;
+        }
+
+        /* Razor-Sharp 'N' Emblem Container */
+        .nx-m-logo {
+            width: clamp(92px, 14vw, 128px);
+            height: clamp(92px, 14vw, 128px);
+            position: relative;
+            filter: drop-shadow(0 0 20px rgba(37, 99, 235, 0.45));
+            transition: filter 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nx-m-logo.nx-locked {
+            filter: drop-shadow(0 0 42px rgba(59, 130, 246, 0.95)) drop-shadow(0 0 12px rgba(147, 197, 253, 0.8));
+            transform: scale(1.03);
+        }
+        .nx-m-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        /* Precision 3-Bar Kinetic Entry */
+        .nx-m-bar {
+            opacity: 0;
+            filter: blur(10px);
+            will-change: transform, opacity, filter;
+        }
+        .nx-m-left {
+            transform: translateX(-28vw) scale(0.82);
+            transition: transform 0.92s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease, filter 0.8s ease;
+        }
+        .nx-m-right {
+            transform: translateX(28vw) scale(0.82);
+            transition: transform 0.92s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease, filter 0.8s ease;
+        }
+        .nx-m-diag {
+            transform: translateY(-26vh) scale(0.84);
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease, filter 0.8s ease;
+        }
+        .nx-m-bar.nx-in {
+            transform: translate(0, 0) scale(1);
+            opacity: 1;
+            filter: blur(0);
+        }
+
+        /* Apple-Style Specular Light Sweep across the 'N' */
+        .nx-sheen-rect {
+            transform: translateX(-160px);
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nx-m-logo.nx-sheen .nx-sheen-rect {
+            transform: translateX(180px);
+        }
+
+        /* Cinematic Typography: Tracking Compression */
+        .nx-m-title {
+            margin-top: 24px;
+            font-size: clamp(1.65rem, 4.2vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: 0.68em;
+            text-indent: 0.68em;
+            color: #dbeafe;
+            text-shadow: 0 0 32px rgba(37, 99, 235, 0.85);
+            opacity: 0;
+            filter: blur(12px);
+            transform: translateY(12px);
+            transition:
+                opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+                letter-spacing 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+                text-indent 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.95s ease,
+                transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nx-m-title span {
+            color: #3b82f6;
+        }
+        .nx-m-title.nx-show {
+            opacity: 1;
+            letter-spacing: 0.34em;
+            text-indent: 0.34em;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        /* Razor-Sharp Hairline Divider */
+        .nx-m-line {
+            margin-top: 14px;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #3b82f6, #93c5fd, #3b82f6, transparent);
+            box-shadow: 0 0 14px rgba(59, 130, 246, 0.9);
+            opacity: 0;
+            transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        }
+        .nx-m-line.nx-show {
+            width: 190px;
+            opacity: 1;
+        }
+
+        /* Micro Tagline */
+        .nx-m-tag {
+            margin-top: 12px;
+            font-size: clamp(0.62rem, 1.15vw, 0.76rem);
+            font-weight: 500;
+            letter-spacing: 0.42em;
+            text-indent: 0.42em;
+            color: #60a5fa;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nx-m-tag.nx-show {
+            opacity: 0.88;
+            transform: translateY(0);
+        }
+
+        /* Minimal Glass Skip Pill */
+        .nx-m-skip {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            z-index: 4;
+            background: rgba(0, 0, 0, 0.45);
+            color: rgba(147, 197, 253, 0.78);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.2s ease;
+        }
+        .nx-m-skip:hover {
+            border-color: rgba(96, 165, 250, 0.75);
+            color: #eff6ff;
+        }
+    `;
+    document.head.appendChild(style);
 
     const overlay = document.createElement("div");
-    overlay.id = "nx-ultra-intro";
-    overlay.style.cssText = `
-        position: fixed;
-        inset: 0;
-        z-index: 999999;
-        background: #010308;
-        overflow: hidden;
-        transition: opacity 0.7s ease-out;
-        opacity: 1;
-    `;
-
-    const canvas = document.createElement("canvas");
-    canvas.style.cssText = "display:block;width:100%;height:100%;";
-    overlay.appendChild(canvas);
-
-    // Center Holographic Brand Title
-    const brand = document.createElement("div");
-    brand.innerHTML = `
-        <div style="text-align:center;font-family:Inter,system-ui,sans-serif;">
-            <div style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;font-weight:900;font-size:2rem;box-shadow:0 0 38px rgba(56,189,248,0.85);margin-bottom:14px;">N</div>
-            <div style="font-weight:900;letter-spacing:0.28em;font-size:clamp(1.25rem,3.6vw,2.3rem);color:#f0f9ff;text-shadow:0 0 30px rgba(56,189,248,0.95);">NEXORA <span style="color:#38bdf8;">AI</span></div>
-            <div style="margin-top:8px;font-size:0.75rem;letter-spacing:0.35em;color:#7dd3fc;opacity:0.85;text-transform:uppercase;">INITIALIZING 940+ AI TOOLS</div>
+    overlay.id = "nx-master-intro";
+    overlay.innerHTML = `
+        <canvas id="nx-master-webgl"></canvas>
+        <div class="nx-m-stage" id="nxMStage">
+            <div class="nx-m-logo" id="nxMLogo">
+                <svg class="nx-m-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="nxMGradV" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#60a5fa" />
+                            <stop offset="50%" stop-color="#2563eb" />
+                            <stop offset="100%" stop-color="#1e3a8a" />
+                        </linearGradient>
+                        <linearGradient id="nxMGradD" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#93c5fd" />
+                            <stop offset="45%" stop-color="#3b82f6" />
+                            <stop offset="100%" stop-color="#1d4ed8" />
+                        </linearGradient>
+                        <linearGradient id="nxMSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                            <stop offset="50%" stop-color="rgba(219,234,254,0.85)" />
+                            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                        </linearGradient>
+                        <clipPath id="nxNClip">
+                            <polygon points="18,16 38,16 38,104 18,104" />
+                            <polygon points="82,16 102,16 102,104 82,104" />
+                            <polygon points="18,16 38,16 102,104 82,104" />
+                        </clipPath>
+                    </defs>
+                    <polygon class="nx-m-bar nx-m-left" id="nxML" points="18,16 38,16 38,104 18,104" fill="url(#nxMGradV)" />
+                    <polygon class="nx-m-bar nx-m-right" id="nxMR" points="82,16 102,16 102,104 82,104" fill="url(#nxMGradV)" />
+                    <polygon class="nx-m-bar nx-m-diag" id="nxMD" points="18,16 38,16 102,104 82,104" fill="url(#nxMGradD)" />
+                    <g clip-path="url(#nxNClip)">
+                        <rect class="nx-sheen-rect" x="0" y="0" width="52" height="120" fill="url(#nxMSheen)" transform="skewX(-20)" />
+                    </g>
+                </svg>
+            </div>
+            <div class="nx-m-title" id="nxMTitle">NEXORA <span>AI</span></div>
+            <div class="nx-m-line" id="nxMLine"></div>
+            <div class="nx-m-tag" id="nxMTag">DISCOVER · COMPARE · CREATE</div>
         </div>
+        <button type="button" class="nx-m-skip" id="nxMSkip">Skip</button>
     `;
-    brand.style.cssText = `
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.82);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 1.1s ease, transform 1.1s ease;
-    `;
-    overlay.appendChild(brand);
 
-    // Skip Button
-    const skipBtn = document.createElement("button");
-    skipBtn.type = "button";
-    skipBtn.textContent = "Skip ⏭";
-    skipBtn.style.cssText = `
-        position: absolute;
-        bottom: 22px;
-        right: 22px;
-        background: rgba(15, 23, 42, 0.72);
-        color: #94a3b8;
-        border: 1px solid rgba(56, 189, 248, 0.3);
-        border-radius: 999px;
-        padding: 6px 14px;
-        font-size: 12px;
-        font-family: Inter, system-ui, sans-serif;
-        cursor: pointer;
-        z-index: 3;
-    `;
-    overlay.appendChild(skipBtn);
+    let finished = false;
+    let exiting = false;
+    let rafId = null;
+    let impactVal = 0;
+    let exitProg = 0;
+    let mouseX = 0, mouseY = 0;
+
+    function onMouseMove(e) {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        const stage = document.getElementById("nxMStage");
+        if (stage && !exiting) {
+            stage.style.transform = `rotateY(${mouseX * 7}deg) rotateX(${-mouseY * 7}deg)`;
+        }
+    }
+
+    function triggerExit() {
+        if (exiting || finished) return;
+        exiting = true;
+        window.removeEventListener("mousemove", onMouseMove);
+        document.body.style.overflow = "";
+        overlay.classList.add("nx-exit");
+        setTimeout(() => {
+            finished = true;
+            if (rafId) cancelAnimationFrame(rafId);
+            overlay.remove();
+            style.remove();
+        }, 1050);
+    }
+
+    function runTimeline() {
+        document.getElementById("nxMSkip")?.addEventListener("click", triggerExit);
+        window.addEventListener("mousemove", onMouseMove);
+
+        // 0.0s -> 1.3s: Deep 3D Blue Smoke approaches from Z-depth
+        setTimeout(() => document.getElementById("nxML")?.classList.add("nx-in"), 1250);
+        setTimeout(() => document.getElementById("nxMR")?.classList.add("nx-in"), 1750);
+        setTimeout(() => document.getElementById("nxMD")?.classList.add("nx-in"), 2250);
+
+        // 3.05s: Lock + Shockwave Pulse + Apple Titanium Sheen Sweep
+        setTimeout(() => {
+            const logo = document.getElementById("nxMLogo");
+            logo?.classList.add("nx-locked", "nx-sheen");
+            impactVal = 1.0;
+        }, 3050);
+
+        // 3.25s: NEXORA AI tracking compression + hairline + tagline
+        setTimeout(() => document.getElementById("nxMTitle")?.classList.add("nx-show"), 3250);
+        setTimeout(() => document.getElementById("nxMLine")?.classList.add("nx-show"), 3550);
+        setTimeout(() => document.getElementById("nxMTag")?.classList.add("nx-show"), 3850);
+
+        // 5.15s: Portal Dive-Through Reveal into Homepage
+        setTimeout(triggerExit, 5150);
+    }
+
+    function initWebGL() {
+        const canvas = document.getElementById("nx-master-webgl");
+        if (!canvas) return;
+        const gl = canvas.getContext("webgl", { antialias: true, alpha: false, powerPreference: "high-performance" });
+        if (!gl) return;
+
+        const vsSrc = `attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+
+        // High-End Volumetric 3D Blue Nebula Smoke + Floating Micro-Particles (0% Pixelation)
+        const fsSrc = `
+            precision highp float;
+            uniform vec2 u_res;
+            uniform float u_time;
+            uniform float u_impact;
+            uniform float u_exit;
+            uniform vec2 u_mouse;
+
+            float hash(vec2 p) {
+                return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+            }
+
+            float noise(vec2 p) {
+                vec2 i = floor(p);
+                vec2 f = fract(p);
+                vec2 u = f * f * (3.0 - 2.0 * f);
+                return mix(
+                    mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+                    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+                    u.y
+                );
+            }
+
+            float fbm(vec2 p) {
+                float v = 0.0;
+                float a = 0.52;
+                mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+                for (int i = 0; i < 6; i++) {
+                    v += a * noise(p);
+                    p = rot * p * 2.02;
+                    a *= 0.5;
+                }
+                return v;
+            }
+
+            // Subtle crisp floating bokeh dust particles
+            float particles(vec2 uv, float t) {
+                vec2 grid = uv * 12.0;
+                vec2 id = floor(grid);
+                vec2 gv = fract(grid) - 0.5;
+                float rnd = hash(id);
+                vec2 offs = vec2(sin(t * 0.6 + rnd * 6.28), cos(t * 0.5 + rnd * 12.56)) * 0.35;
+                float d = length(gv - offs);
+                float spark = smoothstep(0.055, 0.0, d) * step(0.84, rnd);
+                return spark * (0.5 + 0.5 * sin(t * 2.5 + rnd * 20.0));
+            }
+
+            void main() {
+                vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
+                uv -= u_mouse * 0.045;
+                float t = u_time;
+
+                // Deep Z-axis approach
+                float app = clamp(t / 3.4, 0.0, 1.0);
+                float easeApp = 1.0 - pow(1.0 - app, 2.8);
+                float zScale = mix(3.6, 1.32, easeApp) - u_exit * 0.55;
+
+                // Gentle volumetric swirl
+                float angle = t * 0.14 + length(uv) * (0.85 - 0.25 * easeApp);
+                mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+                vec2 sp = rot * (uv * zScale);
+
+                vec2 q = vec2(fbm(sp + vec2(0.0, t * 0.13)), fbm(sp + vec2(5.2, -t * 0.11)));
+                vec2 r = vec2(
+                    fbm(sp + 3.0 * q + vec2(1.7, 9.2) + 0.14 * t),
+                    fbm(sp + 3.0 * q + vec2(8.3, 2.8) - 0.12 * t)
+                );
+                float f = fbm(sp + 2.5 * r);
+
+                float radius = mix(0.18, 0.95, easeApp) + u_impact * 0.18 + u_exit * 0.5;
+                float dist = length(uv);
+                float mask = smoothstep(radius, 0.02, dist);
+                float introFade = smoothstep(0.0, 1.6, t);
+                float density = smoothstep(0.24, 0.88, f) * mask * introFade;
+
+                float ridge = smoothstep(0.46, 0.92, f * length(r));
+
+                // Pure Luxury Black & Electric Blue Palette
+                vec3 deepRoyal = vec3(0.008, 0.042, 0.21);
+                vec3 electricBlue = vec3(0.05, 0.29, 0.92);
+                vec3 neonCore = vec3(0.24, 0.58, 1.0);
+
+                vec3 col = mix(vec3(0.0), deepRoyal, smoothstep(0.0, 0.45, density));
+                col = mix(col, electricBlue, smoothstep(0.32, 0.78, density));
+                col += neonCore * ridge * density * (0.58 + u_impact * 1.05);
+
+                // Subtle floating blue bokeh dust
+                float dust = particles(uv * (1.2 - 0.2 * easeApp), t) * mask * introFade;
+                col += vec3(0.35, 0.68, 1.0) * dust * 0.85;
+
+                // Precision shockwave halo on 'N' lock
+                float ring = exp(-abs(dist - (1.0 - u_impact) * 0.85) * 18.0) * u_impact * 0.55;
+                col += vec3(0.22, 0.56, 1.0) * ring;
+
+                // Anti-banding dither (0% pixel artifacts)
+                col += (hash(gl_FragCoord.xy + t) - 0.5) / 255.0;
+
+                gl_FragColor = vec4(col, 1.0);
+            }
+        `;
+
+        function compile(type, src) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            return s;
+        }
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+        const posLoc = gl.getAttribLocation(prog, "a_pos");
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        const uRes = gl.getUniformLocation(prog, "u_res");
+        const uTime = gl.getUniformLocation(prog, "u_time");
+        const uImpact = gl.getUniformLocation(prog, "u_impact");
+        const uExit = gl.getUniformLocation(prog, "u_exit");
+        const uMouse = gl.getUniformLocation(prog, "u_mouse");
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(window.innerWidth * dpr);
+            canvas.height = Math.floor(window.innerHeight * dpr);
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        const startTs = performance.now();
+        function render(now) {
+            if (finished) {
+                window.removeEventListener("resize", resize);
+                return;
+            }
+            const t = (now - startTs) / 1000;
+            impactVal *= 0.92;
+            if (exiting) exitProg = Math.min(1, exitProg + 0.032);
+
+            gl.uniform2f(uRes, canvas.width, canvas.height);
+            gl.uniform1f(uTime, t);
+            gl.uniform1f(uImpact, impactVal);
+            gl.uniform1f(uExit, exitProg);
+            gl.uniform2f(uMouse, mouseX, mouseY);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            rafId = requestAnimationFrame(render);
+        }
+        rafId = requestAnimationFrame(render);
+    }
 
     const mount = () => {
         if (!document.body) return;
         document.body.appendChild(overlay);
         document.body.style.overflow = "hidden";
+        initWebGL();
+        runTimeline();
     };
     if (document.body) mount();
     else document.addEventListener("DOMContentLoaded", mount);
-
-    const ctx = canvas.getContext("2d");
-    let W = (canvas.width = window.innerWidth);
-    let H = (canvas.height = window.innerHeight);
-
-    const onResize = () => {
-        W = canvas.width = window.innerWidth;
-        H = canvas.height = window.innerHeight;
-    };
-    window.addEventListener("resize", onResize);
-
-    // 1. 3D Warp Stars
-    const stars = Array.from({ length: 120 }, () => ({
-        x: (Math.random() - 0.5) * 1600,
-        y: (Math.random() - 0.5) * 1000,
-        z: Math.random() * 1000 + 100
-    }));
-
-    // 2. Swirling Volumetric Blue Plasma Clouds
-    const clouds = Array.from({ length: 64 }, () => {
-        const angle = Math.random() * Math.PI * 2;
-        const radius = 90 + Math.random() * Math.max(W, H) * 0.48;
-        return {
-            angle,
-            radius,
-            spin: (0.004 + Math.random() * 0.008) * (Math.random() > 0.5 ? 1 : -1),
-            size: 85 + Math.random() * 165,
-            hue: Math.random() > 0.35 ? "56, 189, 248" : (Math.random() > 0.5 ? "37, 99, 235" : "99, 102, 241"),
-            alpha: 0.045 + Math.random() * 0.075,
-            x: W / 2 + Math.cos(angle) * radius,
-            y: H / 2 + Math.sin(angle) * radius,
-            vx: 0,
-            vy: 0
-        };
-    });
-
-    // 3. Explosion Embers
-    const embers = Array.from({ length: 140 }, () => {
-        const a = Math.random() * Math.PI * 2;
-        const spd = 5 + Math.random() * 24;
-        return {
-            x: W / 2,
-            y: H / 2,
-            vx: Math.cos(a) * spd,
-            vy: Math.sin(a) * spd,
-            size: 1.4 + Math.random() * 3.4,
-            color: Math.random() > 0.3 ? "186, 230, 253" : "56, 189, 248"
-        };
-    });
-
-    // Helper: Draw jagged electric lightning bolt
-    function drawLightning(x1, y1, x2, y2, alpha) {
-        ctx.save();
-        ctx.strokeStyle = `rgba(186, 230, 253, ${alpha})`;
-        ctx.shadowColor = "#38bdf8";
-        ctx.shadowBlur = 16;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        const segs = 7;
-        for (let i = 1; i < segs; i++) {
-            const t = i / segs;
-            const nx = x1 + (x2 - x1) * t + (Math.random() - 0.5) * 34;
-            const ny = y1 + (y2 - y1) * t + (Math.random() - 0.5) * 34;
-            ctx.lineTo(nx, ny);
-        }
-        ctx.lineTo(x2, y2);
-        ctx.stroke();
-        ctx.restore();
-    }
-
-    let start = null;
-    let boomTriggered = false;
-    let finished = false;
-    let rafId = null;
-
-    function cleanup() {
-        if (finished) return;
-        finished = true;
-        if (rafId) cancelAnimationFrame(rafId);
-        window.removeEventListener("resize", onResize);
-        document.body.style.overflow = "";
-        overlay.style.opacity = "0";
-        overlay.style.pointerEvents = "none";
-        setTimeout(() => overlay.remove(), 720);
-    }
-
-    skipBtn.addEventListener("click", cleanup);
-
-    function draw(ts) {
-        if (finished) return;
-        if (!start) start = ts;
-        const elapsed = ts - start;
-        const cx = W / 2;
-        const cy = H / 2;
-
-        // Screen shake during implosion & right after boom
-        let shakeX = 0, shakeY = 0;
-        if (elapsed > IMPLODE_MS && elapsed < BOOM_MS) {
-            const intensity = ((elapsed - IMPLODE_MS) / (BOOM_MS - IMPLODE_MS)) * 7;
-            shakeX = (Math.random() - 0.5) * intensity;
-            shakeY = (Math.random() - 0.5) * intensity;
-        } else if (elapsed >= BOOM_MS && elapsed < BOOM_MS + 320) {
-            const decay = 1 - (elapsed - BOOM_MS) / 320;
-            shakeX = (Math.random() - 0.5) * 18 * decay;
-            shakeY = (Math.random() - 0.5) * 18 * decay;
-        }
-
-        // Brand fade-in & zoom-out on boom
-        if (elapsed > 1150 && elapsed < IMPLODE_MS) {
-            brand.style.opacity = "0.95";
-            brand.style.transform = "translate(-50%, -50%) scale(1)";
-        } else if (elapsed >= IMPLODE_MS && elapsed < BOOM_MS) {
-            brand.style.transition = "transform 0.45s ease-in, opacity 0.45s ease-in";
-            brand.style.transform = "translate(-50%, -50%) scale(0.72)";
-        }
-
-        ctx.save();
-        ctx.translate(shakeX, shakeY);
-
-        // Background trail clear
-        ctx.globalCompositeOperation = "source-over";
-        ctx.fillStyle = elapsed >= BOOM_MS ? "rgba(1, 3, 8, 0.22)" : "rgba(1, 3, 8, 0.42)";
-        ctx.fillRect(-30, -30, W + 60, H + 60);
-
-        // 1. Draw 3D Warp Stars
-        const starSpeed = elapsed > IMPLODE_MS ? 34 : 9 + (elapsed / BOOM_MS) * 14;
-        ctx.globalCompositeOperation = "lighter";
-        stars.forEach(s => {
-            s.z -= starSpeed;
-            if (s.z <= 1) {
-                s.z = 1000;
-                s.x = (Math.random() - 0.5) * 1600;
-                s.y = (Math.random() - 0.5) * 1000;
-            }
-            const sx = cx + (s.x / s.z) * 420;
-            const sy = cy + (s.y / s.z) * 420;
-            const r = Math.max(0.5, (1 - s.z / 1000) * 2.6);
-            const alpha = Math.min(0.85, (1 - s.z / 1000) * 0.9);
-            ctx.fillStyle = `rgba(125, 211, 252, ${alpha})`;
-            ctx.beginPath();
-            ctx.arc(sx, sy, r, 0, Math.PI * 2);
-            ctx.fill();
-        });
-
-        // Trigger MEGA BOOM once
-        if (elapsed >= BOOM_MS && !boomTriggered) {
-            boomTriggered = true;
-            brand.style.transition = "opacity 0.18s ease, transform 0.28s ease";
-            brand.style.opacity = "0";
-            brand.style.transform = "translate(-50%, -50%) scale(2.1)";
-
-            clouds.forEach(c => {
-                const dx = c.x - cx;
-                const dy = c.y - cy;
-                const len = Math.hypot(dx, dy) || 1;
-                const power = 18 + Math.random() * 28;
-                c.vx = (dx / len) * power;
-                c.vy = (dy / len) * power;
-            });
-            embers.forEach(e => {
-                e.x = cx;
-                e.y = cy;
-            });
-        }
-
-        // 2. Draw Swirling Plasma Gas Clouds
-        const buildProg = Math.min(elapsed / BOOM_MS, 1);
-        clouds.forEach(c => {
-            if (!boomTriggered) {
-                const speedBoost = elapsed > IMPLODE_MS ? 3.2 : 1 + buildProg * 1.4;
-                c.angle += c.spin * speedBoost;
-                if (elapsed > IMPLODE_MS) {
-                    // Rapid inhale towards center
-                    c.radius *= 0.91;
-                } else {
-                    c.radius = Math.max(45, c.radius * 0.9965);
-                }
-                c.x = cx + Math.cos(c.angle) * c.radius;
-                c.y = cy + Math.sin(c.angle) * c.radius;
-            } else {
-                c.x += c.vx;
-                c.y += c.vy;
-                c.vx *= 0.955;
-                c.vy *= 0.955;
-                c.size += 5.5;
-            }
-
-            const fadeIn = Math.min(elapsed / 1800, 1);
-            const boomFade = boomTriggered ? Math.max(0, 1 - (elapsed - BOOM_MS) / 1150) : 1;
-            const a = c.alpha * fadeIn * boomFade * (0.75 + buildProg * 0.9);
-
-            const grad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.size);
-            grad.addColorStop(0, `rgba(${c.hue}, ${a})`);
-            grad.addColorStop(0.5, `rgba(29, 78, 216, ${a * 0.42})`);
-            grad.addColorStop(1, "rgba(1, 3, 8, 0)");
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(c.x, c.y, c.size, 0, Math.PI * 2);
-            ctx.fill();
-        });
-
-        // 3. Electric Lightning Arcs during charge-up (1.8s -> 4.35s)
-        if (!boomTriggered && elapsed > 1800) {
-            const chance = elapsed > IMPLODE_MS ? 0.55 : 0.18;
-            if (Math.random() < chance) {
-                const a = Math.random() * Math.PI * 2;
-                const dist = 130 + Math.random() * 210;
-                drawLightning(cx, cy, cx + Math.cos(a) * dist, cy + Math.sin(a) * dist, 0.75);
-            }
-        }
-
-        // 4. Glowing Plasma Core
-        if (!boomTriggered && elapsed > 900) {
-            const coreR = elapsed > IMPLODE_MS
-                ? Math.max(22, 130 * (1 - (elapsed - IMPLODE_MS) / (BOOM_MS - IMPLODE_MS)))
-                : 55 + buildProg * 110;
-            const pulse = 0.18 + Math.pow(buildProg, 2) * 0.55;
-            const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
-            coreGrad.addColorStop(0, `rgba(224, 242, 254, ${pulse})`);
-            coreGrad.addColorStop(0.4, `rgba(56, 189, 248, ${pulse * 0.6})`);
-            coreGrad.addColorStop(1, "rgba(1, 3, 8, 0)");
-            ctx.fillStyle = coreGrad;
-            ctx.beginPath();
-            ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        // 5. MEGA BOOM: Triple Shockwave + Flash + 140 Embers
-        if (boomTriggered) {
-            const bt = (elapsed - BOOM_MS) / 1000;
-            const maxR = Math.hypot(W, H) * 0.85;
-
-            if (bt < 0.26) {
-                const flashA = (1 - bt / 0.26) * 0.78;
-                ctx.fillStyle = `rgba(224, 242, 254, ${flashA})`;
-                ctx.fillRect(-30, -30, W + 60, H + 60);
-            }
-
-            [1.05, 0.76, 0.52].forEach((mult, idx) => {
-                const ringR = Math.max(1, bt * maxR * 1.55 * mult);
-                const ringA = Math.max(0, 1 - bt * 1.05);
-                ctx.strokeStyle = idx === 0
-                    ? `rgba(224, 242, 254, ${ringA})`
-                    : idx === 1
-                        ? `rgba(56, 189, 248, ${ringA * 0.85})`
-                        : `rgba(99, 102, 241, ${ringA * 0.7})`;
-                ctx.lineWidth = Math.max(1, (1 - bt) * (idx === 0 ? 16 : idx === 1 ? 8 : 4));
-                ctx.beginPath();
-                ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
-                ctx.stroke();
-            });
-
-            embers.forEach(e => {
-                e.x += e.vx;
-                e.y += e.vy;
-                e.vx *= 0.955;
-                e.vy *= 0.955;
-                const life = Math.max(0, 1 - bt * 1.05);
-                ctx.fillStyle = `rgba(${e.color}, ${life})`;
-                ctx.beginPath();
-                ctx.arc(e.x, e.y, e.size, 0, Math.PI * 2);
-                ctx.fill();
-            });
-        }
-
-        ctx.restore();
-
-        if (elapsed >= TOTAL_MS) {
-            cleanup();
-            return;
-        }
-        rafId = requestAnimationFrame(draw);
-    }
-
-    rafId = requestAnimationFrame(draw);
 })();
