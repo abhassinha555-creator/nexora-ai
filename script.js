@@ -15190,4 +15190,272 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         fastReveal();
     }
+})();// ===== NEXORA AI — 5-SECOND BLUE GAS SMOKE + BOOM INTRO (TEST BLOCK) =====
+(function nexoraBlueSmokeBoomIntro() {
+    if (document.getElementById("nx-smoke-intro")) return;
+
+    const TOTAL_MS = 5300;      // ~5.3 sec total
+    const BOOM_MS = 4150;       // 4.15 sec par BOOM hoga
+
+    const overlay = document.createElement("div");
+    overlay.id = "nx-smoke-intro";
+    overlay.style.cssText = `
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        background: #02040a;
+        overflow: hidden;
+        transition: opacity 0.65s ease-out;
+        opacity: 1;
+    `;
+
+    const canvas = document.createElement("canvas");
+    canvas.style.cssText = "display:block;width:100%;height:100%;";
+    overlay.appendChild(canvas);
+
+    // Subtle center brand emblem during smoke build-up
+    const brand = document.createElement("div");
+    brand.innerHTML = `<div style="font-family:Inter,system-ui,sans-serif;font-weight:900;letter-spacing:0.22em;font-size:clamp(1.3rem,3.5vw,2.2rem);color:#e0f2fe;text-shadow:0 0 28px rgba(56,189,248,0.85);">NEXORA <span style="color:#38bdf8;">AI</span></div>`;
+    brand.style.cssText = `
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.92);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 1.4s ease, transform 1.4s ease;
+    `;
+    overlay.appendChild(brand);
+
+    // Optional Skip button
+    const skipBtn = document.createElement("button");
+    skipBtn.type = "button";
+    skipBtn.textContent = "Skip ⏭";
+    skipBtn.style.cssText = `
+        position: absolute;
+        bottom: 22px;
+        right: 22px;
+        background: rgba(15, 23, 42, 0.72);
+        color: #94a3b8;
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-family: Inter, system-ui, sans-serif;
+        cursor: pointer;
+        z-index: 2;
+    `;
+    overlay.appendChild(skipBtn);
+
+    const mount = () => {
+        if (!document.body) return;
+        document.body.appendChild(overlay);
+        document.body.style.overflow = "hidden";
+    };
+    if (document.body) mount();
+    else document.addEventListener("DOMContentLoaded", mount);
+
+    const ctx = canvas.getContext("2d");
+    let W = (canvas.width = window.innerWidth);
+    let H = (canvas.height = window.innerHeight);
+
+    const onResize = () => {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+    };
+    window.addEventListener("resize", onResize);
+
+    // Generate soft blue/cyan gas clouds
+    const puffs = [];
+    const PUFF_COUNT = 58;
+    for (let i = 0; i < PUFF_COUNT; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = (0.18 + Math.random() * 0.55) * Math.max(W, H);
+        puffs.push({
+            x: W / 2 + Math.cos(angle) * dist,
+            y: H / 2 + Math.sin(angle) * dist,
+            r: 95 + Math.random() * 175,
+            angle,
+            speed: 0.002 + Math.random() * 0.004,
+            driftX: (Math.random() - 0.5) * 0.55,
+            driftY: (Math.random() - 0.5) * 0.55,
+            hue: Math.random() > 0.4 ? "56, 189, 248" : "37, 99, 235", // cyan & electric blue
+            alpha: 0.05 + Math.random() * 0.08,
+            vx: 0,
+            vy: 0
+        });
+    }
+
+    // Sparks for the BOOM explosion
+    const sparks = [];
+    for (let i = 0; i < 85; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 6 + Math.random() * 18;
+        sparks.push({
+            x: W / 2,
+            y: H / 2,
+            vx: Math.cos(a) * spd,
+            vy: Math.sin(a) * spd,
+            size: 1.5 + Math.random() * 3,
+            life: 1
+        });
+    }
+
+    let start = null;
+    let boomTriggered = false;
+    let finished = false;
+    let rafId = null;
+
+    function cleanup() {
+        if (finished) return;
+        finished = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        window.removeEventListener("resize", onResize);
+        document.body.style.overflow = "";
+        overlay.style.opacity = "0";
+        overlay.style.pointerEvents = "none";
+        setTimeout(() => overlay.remove(), 680);
+    }
+
+    skipBtn.addEventListener("click", cleanup);
+
+    function draw(ts) {
+        if (finished) return;
+        if (!start) start = ts;
+        const elapsed = ts - start;
+        const cx = W / 2;
+        const cy = H / 2;
+
+        // Show subtle NEXORA AI text around 1.1s
+        if (elapsed > 1100 && elapsed < BOOM_MS) {
+            brand.style.opacity = "0.92";
+            brand.style.transform = "translate(-50%, -50%) scale(1)";
+        }
+
+        // Clear frame with deep black
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = elapsed >= BOOM_MS ? "rgba(2, 4, 10, 0.28)" : "#02040a";
+        ctx.fillRect(0, 0, W, H);
+
+        // Additive blending for realistic glowing blue gas
+        ctx.globalCompositeOperation = "lighter";
+
+        const buildProgress = Math.min(elapsed / BOOM_MS, 1);
+
+        // Trigger BOOM physics once at BOOM_MS
+        if (elapsed >= BOOM_MS && !boomTriggered) {
+            boomTriggered = true;
+            brand.style.transition = "opacity 0.22s ease, transform 0.35s ease";
+            brand.style.opacity = "0";
+            brand.style.transform = "translate(-50%, -50%) scale(1.65)";
+
+            puffs.forEach(p => {
+                const dx = p.x - cx;
+                const dy = p.y - cy;
+                const len = Math.hypot(dx, dy) || 1;
+                const blast = 14 + Math.random() * 22;
+                p.vx = (dx / len) * blast;
+                p.vy = (dy / len) * blast;
+            });
+            sparks.forEach(s => {
+                s.x = cx;
+                s.y = cy;
+            });
+        }
+
+        // Update & draw smoke puffs
+        puffs.forEach(p => {
+            if (!boomTriggered) {
+                // Slow swirling gas moving gently inward
+                const dx = cx - p.x;
+                const dy = cy - p.y;
+                const pull = elapsed > 3300 ? 0.022 : 0.0045; // quick inhale right before boom
+                p.x += dx * pull + p.driftX + Math.cos(p.angle) * 0.7;
+                p.y += dy * pull + p.driftY + Math.sin(p.angle) * 0.7;
+                p.angle += p.speed;
+            } else {
+                // BOOM outward blast
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.96;
+                p.vy *= 0.96;
+                p.r += 4.5;
+            }
+
+            const fadeIn = Math.min(elapsed / 2200, 1);
+            const boomFade = boomTriggered ? Math.max(0, 1 - (elapsed - BOOM_MS) / 1000) : 1;
+            const a = p.alpha * fadeIn * boomFade * (0.7 + buildProgress * 0.8);
+
+            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+            grad.addColorStop(0, `rgba(${p.hue}, ${a})`);
+            grad.addColorStop(0.55, `rgba(29, 78, 216, ${a * 0.45})`);
+            grad.addColorStop(1, "rgba(2, 4, 10, 0)");
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        // Core energy build-up before BOOM
+        if (!boomTriggered && elapsed > 1200) {
+            const coreR = 60 + buildProgress * 140;
+            const pulse = 0.14 + Math.pow(buildProgress, 2.2) * 0.45;
+            const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
+            coreGrad.addColorStop(0, `rgba(186, 230, 253, ${pulse})`);
+            coreGrad.addColorStop(0.4, `rgba(56, 189, 248, ${pulse * 0.55})`);
+            coreGrad.addColorStop(1, "rgba(2, 4, 10, 0)");
+            ctx.fillStyle = coreGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // BOOM Shockwave rings + flash + sparks
+        if (boomTriggered) {
+            const bt = (elapsed - BOOM_MS) / 1000; // seconds since boom
+            const maxR = Math.hypot(W, H) * 0.75;
+
+            // Brief bright cyan/white flash
+            if (bt < 0.25) {
+                const flashA = (1 - bt / 0.25) * 0.65;
+                ctx.fillStyle = `rgba(186, 230, 253, ${flashA})`;
+                ctx.fillRect(0, 0, W, H);
+            }
+
+            // Dual expanding shockwave rings
+            [1, 0.72].forEach((mult, idx) => {
+                const ringR = Math.max(1, bt * maxR * 1.45 * mult);
+                const ringA = Math.max(0, 1 - bt * 1.15);
+                ctx.strokeStyle = idx === 0
+                    ? `rgba(125, 211, 252, ${ringA * 0.9})`
+                    : `rgba(59, 130, 246, ${ringA * 0.7})`;
+                ctx.lineWidth = Math.max(1, (1 - bt) * (idx === 0 ? 14 : 6));
+                ctx.beginPath();
+                ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            // Flying sparks
+            sparks.forEach(s => {
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vx *= 0.95;
+                s.vy *= 0.95;
+                s.life = Math.max(0, 1 - bt * 1.2);
+                ctx.fillStyle = `rgba(186, 230, 253, ${s.life})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        if (elapsed >= TOTAL_MS) {
+            cleanup();
+            return;
+        }
+        rafId = requestAnimationFrame(draw);
+    }
+
+    rafId = requestAnimationFrame(draw);
 })();
