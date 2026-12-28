@@ -15190,4 +15190,1019 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
     } else {
         fastReveal();
     }
+})();// ===== NEXORA AI — ACTIVE THEORY-STYLE FULL INTRO + SCROLL REVEAL (WRAPPER FOR REAL HOMEPAGE) =====
+(function nexoraActiveTheoryExperience() {
+    if (window.__nxATActive || document.getElementById("nx-at-stage")) return;
+
+    // ---------- EASY CONFIG (Sirf yahan change karna ho toh karo) ----------
+    const BG_VIDEO_URL = "";          // Apna .mp4 clip daalna ho toh yahan naam likho, e.g. "nexora-bg.mp4"
+    const ENABLE_POINTER_SWAY = true; // Gentle mouse parallax (false kar doge toh camera locked rahega)
+    const ENABLE_PRELOADER = true;    // ASCII /39 slash preloader dikhana hai ya seedha hero
+
+    // Shared tool deep-links (?tool=chatgpt) ya anchor jumps (#directory) par intro skip karo
+    const hasDeepLink = /[?&]tool=/.test(window.location.search) || (window.location.hash && window.location.hash.length > 1);
+    const prefersReduced = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (hasDeepLink || prefersReduced) {
+        document.documentElement.classList.add("nx-at-done");
+        return;
+    }
+
+    // Live site par per-visit 1 baar dikhane ke liye neeche ke try block ko uncomment kar dena:
+    // try {
+    //     if (sessionStorage.getItem("nx_at_seen")) {
+    //         document.documentElement.classList.add("nx-at-done");
+    //         return;
+    //     }
+    //     sessionStorage.setItem("nx_at_seen", "1");
+    // } catch (_) {}
+
+    window.__nxATActive = true;
+
+    // Load Space Grotesk (wide geometric uppercase) + JetBrains Mono (Active Theory micro-copy & counter)
+    if (!document.getElementById("nx-at-fonts")) {
+        const lk = document.createElement("link");
+        lk.id = "nx-at-fonts";
+        lk.rel = "stylesheet";
+        lk.href = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap";
+        document.head.appendChild(lk);
+    }
+
+    // ---------- STYLES ----------
+    const style = document.createElement("style");
+    style.id = "nx-at-css";
+    style.textContent = `
+        /* Purana rounded blue 'N' CSS loader suppress karo */
+        html:not(.nx-at-done) body::before,
+        html:not(.nx-at-done) body::after {
+            content: none !important;
+            display: none !important;
+            animation: none !important;
+        }
+        /* index.html ke opacity:0 loading shield se naye stage & preloader ko protect karo */
+        html:not(.nx-loaded) body > #nx-at-stage,
+        html:not(.nx-loaded) body > #nx-at-spacer,
+        html:not(.nx-loaded) body > #nx-at-preloader:not(.nx-at-exit) {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            animation: none !important;
+        }
+        /* Real navbar ko tab tak smoothly hide rakho jab tak Active Theory curtain upar hai */
+        html.nx-at-cover header.navbar,
+        html.nx-at-cover .navbar {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transition: opacity 0.35s ease !important;
+        }
+        html:not(.nx-at-cover) header.navbar,
+        html:not(.nx-at-cover) .navbar {
+            transition: opacity 0.45s ease !important;
+        }
+
+        /* Normal-flow scroll spacer at very top of real homepage */
+        #nx-at-spacer {
+            position: relative;
+            width: 100%;
+            height: 235vh;
+            background: #02050a;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Fixed viewport stage that slides up seamlessly into real homepage */
+        #nx-at-stage {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background: #020408;
+            z-index: 9500;
+            will-change: transform;
+            font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #f8fafc;
+        }
+
+        /* Real background MP4 video slot */
+        #nx-at-bgvid {
+            position: absolute;
+            inset: -2%;
+            width: 104%;
+            height: 104%;
+            object-fit: cover;
+            z-index: 0;
+            opacity: 0;
+            filter: brightness(0.46) contrast(1.18) saturate(1.15);
+            transition: opacity 0.8s ease;
+            pointer-events: none;
+        }
+        #nx-at-bgvid.is-ready {
+            opacity: 1;
+        }
+
+        /* Main Canvas: procedural showreel fallback + twin ribbons + particle fountain + 3D glass 'N' coin */
+        #nx-at-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Subtle film grain + edge vignette for cinematic cohesion */
+        .nx-at-vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 76% 70% at 50% 48%, rgba(2, 6, 14, 0.08) 0%, rgba(1, 3, 8, 0.62) 100%),
+                linear-gradient(to bottom, rgba(1, 3, 8, 0.55) 0%, transparent 18%, transparent 78%, rgba(1, 3, 8, 0.72) 100%);
+        }
+        .nx-at-grain {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0.055;
+            background-image: radial-gradient(rgba(255,255,255,0.65) 0.55px, transparent 0.55px);
+            background-size: 3px 3px;
+        }
+
+        /* Top-right Active Theory elongated glassmorphic pill nav (TOOLS ---- CONTACT) */
+        .nx-at-pillnav {
+            position: absolute;
+            top: 26px;
+            right: 30px;
+            z-index: 8;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 11px 22px;
+            border-radius: 999px;
+            background: rgba(5, 10, 18, 0.58);
+            border: 1px solid rgba(226, 232, 240, 0.22);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .nx-at-pillnav button {
+            background: transparent;
+            border: none;
+            color: rgba(241, 245, 249, 0.9);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 2px 4px;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .nx-at-pillnav button:hover {
+            color: #60a5fa;
+            transform: translateY(-1px);
+        }
+        .nx-at-pill-line {
+            width: 34px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(148,163,184,0.45), rgba(96,165,250,0.85), rgba(148,163,184,0.45));
+        }
+
+        /* Subtle top-left minimal brand mark */
+        .nx-at-brand-top {
+            position: absolute;
+            top: 32px;
+            left: 32px;
+            z-index: 8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(226, 232, 240, 0.72);
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nx-at-brand-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.95);
+        }
+
+        /* Editorial Scroll Reveal Block (Exact Active Theory 00:40 layout!) */
+        .nx-at-reveal {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: clamp(28px, 5vw, 80px);
+            padding: 0 clamp(26px, 7.5vw, 118px);
+            pointer-events: none;
+            will-change: transform, opacity;
+            opacity: 0;
+            transform: translate3d(0, 56px, 0);
+        }
+        .nx-at-reveal-left {
+            max-width: 760px;
+        }
+        .nx-at-bigtitle {
+            margin: 0;
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: clamp(2.55rem, 6.2vw, 5.2rem);
+            line-height: 0.93;
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
+            color: #f8fbff;
+            text-shadow: 0 8px 36px rgba(0, 0, 0, 0.72), 0 0 38px rgba(56, 189, 248, 0.16);
+        }
+        .nx-at-bigtitle .nx-cyan-word {
+            color: #e0f2fe;
+        }
+        .nx-at-reveal-right {
+            max-width: 300px;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            color: rgba(226, 232, 240, 0.86);
+            font-size: clamp(0.62rem, 0.84vw, 0.72rem);
+            line-height: 1.62;
+            letter-spacing: 0.06em;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            pointer-events: auto;
+        }
+        .nx-at-meta-label {
+            color: #60a5fa;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+        }
+        .nx-at-enter-btn {
+            align-self: flex-start;
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            background: rgba(6, 14, 28, 0.72);
+            color: #eff6ff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+        }
+        .nx-at-enter-btn:hover {
+            background: rgba(37, 99, 235, 0.35);
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        /* Bottom minimal hero scroll indicator + instant skip */
+        .nx-at-bottom-bar {
+            position: absolute;
+            left: 30px;
+            right: 30px;
+            bottom: 24px;
+            z-index: 8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .nx-at-bottom-bar > * { pointer-events: auto; }
+        .nx-at-scroll-cue {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(203, 213, 225, 0.72);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nx-at-scroll-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #38bdf8;
+            animation: nxAtPulse 1.4s ease-in-out infinite;
+        }
+        @keyframes nxAtPulse {
+            0%, 100% { transform: scale(1); opacity: 0.45; }
+            50% { transform: scale(1.7); opacity: 1; }
+        }
+        .nx-at-skip-home {
+            background: rgba(5, 10, 18, 0.56);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: rgba(226, 232, 240, 0.82);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .nx-at-skip-home:hover {
+            border-color: #60a5fa;
+            color: #ffffff;
+        }
+
+        /* ASCII /39 Preloader Overlay (matches 00:03-00:08 in video) */
+        #nx-at-preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #nx-at-preloader.nx-at-exit {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        #nx-at-pre-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .nx-at-pre-skip {
+            position: absolute;
+            bottom: 24px;
+            right: 26px;
+            background: transparent;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: rgba(226, 232, 240, 0.72);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        @media (max-width: 820px) {
+            .nx-at-brand-top { top: 20px; left: 20px; font-size: 10px; }
+            .nx-at-pillnav { top: 16px; right: 16px; padding: 8px 14px; gap: 10px; }
+            .nx-at-pill-line { width: 18px; }
+            .nx-at-pillnav button { font-size: 10px; }
+            .nx-at-reveal {
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                padding: 0 24px;
+                gap: 24px;
+            }
+            .nx-at-reveal-right { max-width: 100%; }
+            .nx-at-bottom-bar { left: 20px; right: 20px; bottom: 18px; }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // ---------- DOM INJECTION ----------
+    const spacer = document.createElement("div");
+    spacer.id = "nx-at-spacer";
+    spacer.setAttribute("aria-hidden", "true");
+
+    const stage = document.createElement("div");
+    stage.id = "nx-at-stage";
+    stage.innerHTML = `
+        ${BG_VIDEO_URL ? `<video id="nx-at-bgvid" src="${BG_VIDEO_URL}" autoplay muted loop playsinline preload="auto"></video>` : ""}
+        <canvas id="nx-at-canvas"></canvas>
+        <div class="nx-at-vignette"></div>
+        <div class="nx-at-grain"></div>
+
+        <div class="nx-at-brand-top">
+            <span class="nx-at-brand-dot"></span>
+            <span>NEXORA AI</span>
+        </div>
+
+        <nav class="nx-at-pillnav" aria-label="Intro Navigation">
+            <button type="button" id="nxAtToolsBtn">TOOLS</button>
+            <span class="nx-at-pill-line"></span>
+            <button type="button" id="nxAtContactBtn">CONTACT</button>
+        </nav>
+
+        <div class="nx-at-reveal" id="nxAtReveal">
+            <div class="nx-at-reveal-left">
+                <div class="nx-at-bigtitle">
+                    <div>DISCOVER</div>
+                    <div class="nx-cyan-word">COMPARE</div>
+                    <div>CREATE</div>
+                </div>
+            </div>
+            <div class="nx-at-reveal-right">
+                <span class="nx-at-meta-label">CURATED FOR 2026</span>
+                <div>1,006+ verified AI tools with transparent free-tier limits, honest pricing &amp; zero hidden paywalls.</div>
+                <div>Built for students, creators &amp; developers to find the right AI stack in seconds.</div>
+                <button type="button" class="nx-at-enter-btn" id="nxAtEnterBtn">Enter Homepage ↓</button>
+            </div>
+        </div>
+
+        <div class="nx-at-bottom-bar" id="nxAtBottomBar">
+            <span class="nx-at-scroll-cue"><span class="nx-at-scroll-dot"></span>Scroll to explore</span>
+            <button type="button" class="nx-at-skip-home" id="nxAtSkipHome">Skip to Directory ↓</button>
+        </div>
+    `;
+
+    let preloader = null;
+    if (ENABLE_PRELOADER) {
+        preloader = document.createElement("div");
+        preloader.id = "nx-at-preloader";
+        preloader.innerHTML = `
+            <canvas id="nx-at-pre-canvas"></canvas>
+            <button type="button" class="nx-at-pre-skip" id="nxAtPreSkip">Skip</button>
+        `;
+    }
+
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeInOutCubic = (t) => {
+        t = clamp(t, 0, 1);
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    };
+
+    function mount() {
+        if (!document.body) return;
+        document.documentElement.classList.add("nx-at-cover");
+        document.body.insertBefore(spacer, document.body.firstChild);
+        document.body.appendChild(stage);
+        if (preloader) document.body.appendChild(preloader);
+
+        const bgVid = document.getElementById("nx-at-bgvid");
+        if (bgVid) {
+            const onReady = () => bgVid.classList.add("is-ready");
+            bgVid.addEventListener("canplay", onReady, { once: true });
+            bgVid.play().catch(() => {});
+        }
+
+        const revealEl = document.getElementById("nxAtReveal");
+        const bottomBar = document.getElementById("nxAtBottomBar");
+        const canvas = document.getElementById("nx-at-canvas");
+        const ctx = canvas.getContext("2d");
+
+        // Smooth scroll helpers
+        const jumpToHomeTop = () => {
+            window.scrollTo({ top: spacer.offsetHeight, behavior: "smooth" });
+        };
+        const jumpToId = (id) => {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+            else jumpToHomeTop();
+        };
+
+        document.getElementById("nxAtToolsBtn")?.addEventListener("click", () => jumpToId("directory"));
+        document.getElementById("nxAtContactBtn")?.addEventListener("click", () => jumpToId("contact"));
+        document.getElementById("nxAtEnterBtn")?.addEventListener("click", jumpToHomeTop);
+        document.getElementById("nxAtSkipHome")?.addEventListener("click", jumpToHomeTop);
+
+        // ---------- 1. ASCII /39 SLASH PRELOADER (00:03 -> 00:08 vibe, fast ~2.5s) ----------
+        let preDone = !preloader;
+        if (preloader) {
+            const pc = document.getElementById("nx-at-pre-canvas");
+            const pctx = pc.getContext("2d");
+            let pRaf = null;
+            const pStart = performance.now();
+
+            const resizePre = () => {
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                pc.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+                pc.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+                pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            };
+            resizePre();
+
+            const closePreloader = () => {
+                if (preDone) return;
+                preDone = true;
+                if (pRaf) cancelAnimationFrame(pRaf);
+                window.removeEventListener("resize", resizePre);
+                preloader.classList.add("nx-at-exit");
+                setTimeout(() => {
+                    preloader?.remove();
+                    document.documentElement.classList.add("nx-at-done");
+                }, 580);
+            };
+
+            document.getElementById("nxAtPreSkip")?.addEventListener("click", closePreloader);
+            window.addEventListener("resize", resizePre);
+
+            const drawPre = (now) => {
+                if (preDone) return;
+                const t = (now - pStart) / 1000;
+                const W = window.innerWidth;
+                const H = window.innerHeight;
+                const cx = W / 2;
+                const cy = H / 2;
+                const R = Math.min(W, H) * 0.105;
+
+                pctx.clearRect(0, 0, W, H);
+                pctx.fillStyle = "#000000";
+                pctx.fillRect(0, 0, W, H);
+
+                // Phase 1 (0 -> 1.45s): ASCII slash circle fills top-to-bottom + /39 counter
+                const fillP = clamp(t / 1.42, 0, 1);
+                const pulseP = t > 1.38 ? clamp((t - 1.38) / 1.0, 0, 1) : 0;
+
+                pctx.save();
+                pctx.font = "500 11px 'JetBrains Mono', monospace";
+                pctx.textAlign = "center";
+                pctx.textBaseline = "middle";
+
+                const step = 10;
+                const rowsTop = -R * 0.92;
+                const rowsBot = R * 0.92;
+                const cutoffY = lerp(rowsTop, rowsBot, fillP);
+
+                for (let y = rowsTop; y <= rowsBot; y += step) {
+                    if (y > cutoffY && pulseP === 0) continue;
+                    const halfSpan = Math.sqrt(Math.max(0, R * R - y * y));
+                    for (let x = -halfSpan; x <= halfSpan; x += step * 0.85) {
+                        const ch = (Math.floor(x + y + t * 8) % 2 === 0) ? "/" : "\\";
+                        const alpha = y < cutoffY - step * 2 ? 0.34 : 0.78;
+                        pctx.fillStyle = `rgba(203, 213, 225, ${alpha * (1 - pulseP * 0.45)})`;
+                        pctx.fillText(ch, cx + x, cy + y);
+                    }
+                }
+
+                // Electric blue dashed ring + radiating wave splines + side brackets (00:06.0 -> 00:07.3)
+                if (pulseP > 0) {
+                    const ringAlpha = Math.sin(pulseP * Math.PI);
+                    pctx.strokeStyle = `rgba(59, 130, 246, ${0.85 * ringAlpha})`;
+                    pctx.lineWidth = 2;
+                    pctx.beginPath();
+                    pctx.arc(cx, cy, R * (1.06 + pulseP * 0.1), 0, Math.PI * 2);
+                    pctx.stroke();
+
+                    // Wavy radiating blue energy splines
+                    const rays = 14;
+                    for (let i = 0; i < rays; i++) {
+                        const a = (i / rays) * Math.PI * 2 + pulseP * 0.25;
+                        const r0 = R * 1.12;
+                        const r1 = R * (1.72 + pulseP * 0.62);
+                        pctx.strokeStyle = `rgba(56, 189, 248, ${0.62 * ringAlpha})`;
+                        pctx.lineWidth = 1.6;
+                        pctx.beginPath();
+                        for (let s = 0; s <= 12; s++) {
+                            const u = s / 12;
+                            const rr = lerp(r0, r1, u);
+                            const wobble = Math.sin(u * Math.PI * 2.5 + t * 8 + i) * 10 * u;
+                            const px = cx + Math.cos(a) * rr - Math.sin(a) * wobble;
+                            const py = cy + Math.sin(a) * rr + Math.cos(a) * wobble;
+                            if (s === 0) pctx.moveTo(px, py);
+                            else pctx.lineTo(px, py);
+                        }
+                        pctx.stroke();
+                    }
+
+                    // Left & right curved pulsing sound-wave arcs
+                    [-1, 1].forEach((side) => {
+                        for (let k = 0; k < 2; k++) {
+                            const arcX = cx + side * R * (2.2 + k * 0.75 + pulseP * 0.6);
+                            pctx.strokeStyle = `rgba(56, 189, 248, ${(0.55 - k * 0.2) * ringAlpha})`;
+                            pctx.lineWidth = 2 - k * 0.6;
+                            pctx.beginPath();
+                            pctx.arc(arcX, cy, R * (0.45 + k * 0.55), side > 0 ? -0.9 : Math.PI - 0.9, side > 0 ? 0.9 : Math.PI + 0.9);
+                            pctx.stroke();
+                        }
+                    });
+                }
+
+                // Counter below dome (/39 -> /00), then >>> inside circle
+                if (pulseP < 0.35) {
+                    const leftCount = Math.max(0, Math.round((1 - fillP) * 39));
+                    pctx.font = "600 13px 'JetBrains Mono', monospace";
+                    pctx.fillStyle = "rgba(241, 245, 249, 0.92)";
+                    pctx.fillText(`/${String(leftCount).padStart(2, "0")}`, cx, cy + R + 22);
+                } else {
+                    pctx.font = "600 14px 'JetBrains Mono', monospace";
+                    pctx.fillStyle = `rgba(248, 250, 252, ${0.95 * (1 - (pulseP - 0.7) / 0.3)})`;
+                    pctx.fillText(">>>", cx, cy);
+                }
+                pctx.restore();
+
+                if (t >= 2.48) {
+                    closePreloader();
+                    return;
+                }
+                pRaf = requestAnimationFrame(drawPre);
+            };
+            pRaf = requestAnimationFrame(drawPre);
+            // Safety fallback timer
+            setTimeout(closePreloader, 3400);
+        }
+
+        // ---------- 2. HERO + SCROLL SCENE (SPRITE BOKEH + VIDEO FALLBACK + 3D GLASS 'N' COIN) ----------
+        let W = window.innerWidth;
+        let H = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+
+        const resize = () => {
+            W = window.innerWidth;
+            H = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+            canvas.width = Math.max(1, Math.floor(W * dpr));
+            canvas.height = Math.max(1, Math.floor(H * dpr));
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resize();
+        window.addEventListener("resize", resize);
+
+        // Pre-rendered radial bokeh sprite cache (ultra-smooth 60fps particles)
+        const PALETTE = [
+            "56, 189, 248",  // electric cyan
+            "59, 130, 246",  // Nexora electric blue
+            "94, 234, 212",  // iridescent mint-teal (Active Theory vibe)
+            "234, 198, 108", // warm gold accent sparks
+            "167, 139, 250", // faint prism violet hint
+            "226, 232, 240"  // soft pearl highlight
+        ];
+        const sprites = PALETTE.map((rgb) => {
+            const sc = document.createElement("canvas");
+            sc.width = 64; sc.height = 64;
+            const gctx = sc.getContext("2d");
+            const grad = gctx.createRadialGradient(32, 32, 1, 32, 32, 30);
+            grad.addColorStop(0, `rgba(255, 255, 255, 0.92)`);
+            grad.addColorStop(0.24, `rgba(${rgb}, 0.85)`);
+            grad.addColorStop(0.62, `rgba(${rgb}, 0.24)`);
+            grad.addColorStop(1, `rgba(${rgb}, 0)`);
+            gctx.fillStyle = grad;
+            gctx.beginPath();
+            gctx.arc(32, 32, 30, 0, Math.PI * 2);
+            gctx.fill();
+            return sc;
+        });
+
+        const PARTICLE_COUNT = W < 768 ? 160 : 280;
+        const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => {
+            const band = Math.random();
+            return {
+                x: Math.random(),                       // normalized 0..1
+                y: Math.random(),                       // normalized 0..1
+                z: 0.25 + Math.random() * 1.15,         // depth size & parallax speed
+                vx: (Math.random() - 0.5) * 0.012,
+                vy: -(0.025 + Math.random() * 0.065),   // gentle upward rising fountain
+                size: 2.2 + Math.pow(Math.random(), 2.2) * 14,
+                sprite: sprites[i % sprites.length],
+                alpha: 0.22 + Math.random() * 0.58,
+                phase: Math.random() * Math.PI * 2,
+                side: band < 0.5 ? -1 : 1               // upper vs lower parting curtain on scroll
+            };
+        });
+
+        // Subtle pointer sway state
+        let ptrX = 0, ptrY = 0, smPtrX = 0, smPtrY = 0;
+        if (ENABLE_POINTER_SWAY) {
+            window.addEventListener("mousemove", (e) => {
+                ptrX = (e.clientX / Math.max(1, W) - 0.5) * 2;
+                ptrY = (e.clientY / Math.max(1, H) - 0.5) * 2;
+            }, { passive: true });
+        }
+
+        // Procedural moody film-reel backdrop (used when BG_VIDEO_URL is empty, or softly layered under video)
+        function drawProceduralFilmReel(t, revealP) {
+            const hasVideo = Boolean(bgVid && bgVid.classList.contains("is-ready"));
+            if (hasVideo) return;
+
+            // Slow atmospheric color-grade cycling (dark obsidian-blue -> moody teal -> deep slate -> faint indigo)
+            const cycle = (Math.sin(t * 0.22) + 1) * 0.5;
+            const cycle2 = (Math.sin(t * 0.14 + 2.0) + 1) * 0.5;
+
+            const bg = ctx.createLinearGradient(0, 0, W, H);
+            bg.addColorStop(0, `rgb(${Math.round(3 + cycle * 12)}, ${Math.round(8 + cycle2 * 14)}, ${Math.round(16 + (1 - cycle) * 16)})`);
+            bg.addColorStop(0.52, `rgb(${Math.round(4 + cycle2 * 16)}, ${Math.round(12 + cycle * 16)}, ${Math.round(24 + cycle * 14)})`);
+            bg.addColorStop(1, `rgb(${Math.round(2 + cycle * 8)}, ${Math.round(5 + cycle2 * 10)}, ${Math.round(14 + cycle2 * 18)})`);
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            // Drifting volumetric showreel light cones / abstract silhouettes (gives authentic looping video energy)
+            ctx.save();
+            ctx.globalCompositeOperation = "lighter";
+            for (let i = 0; i < 4; i++) {
+                const bx = W * (0.22 + 0.56 * ((Math.sin(t * (0.18 + i * 0.04) + i * 1.9) + 1) * 0.5));
+                const by = H * (0.28 + 0.44 * ((Math.cos(t * (0.15 + i * 0.03) + i * 2.4) + 1) * 0.5));
+                const br = Math.min(W, H) * (0.34 + 0.12 * Math.sin(t * 0.3 + i));
+                const g = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+                const col = i === 0 ? "18, 92, 168" : i === 1 ? "16, 120, 126" : i === 2 ? "62, 48, 128" : "120, 92, 42";
+                const op = (i === 3 ? 0.07 : 0.11) * (1 - revealP * 0.25);
+                g.addColorStop(0, `rgba(${col}, ${op})`);
+                g.addColorStop(1, "rgba(0,0,0,0)");
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(bx, by, br, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Soft diagonal film-reel light sweep across the dark backdrop
+            const sweepX = ((t * 0.09) % 1.8 - 0.4) * W;
+            const sw = ctx.createLinearGradient(sweepX - 180, 0, sweepX + 180, H * 0.6);
+            sw.addColorStop(0, "rgba(56, 189, 248, 0)");
+            sw.addColorStop(0.5, "rgba(96, 165, 250, 0.055)");
+            sw.addColorStop(1, "rgba(56, 189, 248, 0)");
+            ctx.fillStyle = sw;
+            ctx.fillRect(0, 0, W, H);
+            ctx.restore();
+        }
+
+        // Twin glowing intersecting curved ribbons below the coin (Active Theory signature stand)
+        function drawRibbons(cx, cy, R, t, revealP) {
+            const alpha = clamp(1 - revealP * 0.72, 0.18, 1);
+            const drop = H - cy;
+            const crossY = cy + R * 1.48;
+            const spreadTop = R * 0.42;
+            const spreadBot = R * (1.28 + Math.sin(t * 0.9) * 0.06);
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.lineCap = "round";
+
+            [-1, 1].forEach((dir) => {
+                const grad = ctx.createLinearGradient(cx, cy + R * 0.65, cx, H);
+                grad.addColorStop(0, dir < 0 ? "rgba(56, 189, 248, 0.92)" : "rgba(234, 198, 108, 0.85)");
+                grad.addColorStop(0.42, "rgba(226, 232, 240, 0.62)");
+                grad.addColorStop(1, dir < 0 ? "rgba(59, 130, 246, 0.16)" : "rgba(94, 234, 212, 0.14)");
+
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.65;
+                ctx.shadowColor = dir < 0 ? "rgba(56, 189, 248, 0.65)" : "rgba(234, 198, 108, 0.45)";
+                ctx.shadowBlur = 10;
+
+                ctx.beginPath();
+                ctx.moveTo(cx + dir * spreadTop, cy + R * 0.62);
+                ctx.bezierCurveTo(
+                    cx + dir * spreadTop * 2.15, cy + R * 1.05,
+                    cx - dir * spreadTop * 0.55, crossY,
+                    cx - dir * spreadBot, cy + drop + 28
+                );
+                ctx.stroke();
+            });
+            ctx.restore();
+        }
+
+        // 3D Extruded Spinning Iridescent Glass-Chrome Coin with crisp 'N' Emblem
+        function drawGlassCoin(cx, cy, R, rotY, t) {
+            const c = Math.cos(rotY);
+            const s = Math.sin(rotY);
+            const rx = Math.max(2.5, Math.abs(c) * R);
+            const depth = R * 0.28; // Thick solid glass-ring edge
+            const ringThick = Math.max(6, R * 0.19);
+            const slices = 18;
+
+            ctx.save();
+
+            // Outer ambient prismatic halo
+            const halo = ctx.createRadialGradient(cx, cy, R * 0.4, cx, cy, R * 1.75);
+            halo.addColorStop(0, "rgba(59, 130, 246, 0.14)");
+            halo.addColorStop(0.5, "rgba(56, 189, 248, 0.08)");
+            halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(cx, cy, R * 1.75, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Translucent dark tinted glass center (lets background video/headline peek through!)
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, Math.max(1, rx - ringThick * 0.3), R - ringThick * 0.3, 0, 0, Math.PI * 2);
+            const innerGlass = ctx.createRadialGradient(cx - rx * 0.25, cy - R * 0.25, 2, cx, cy, R);
+            innerGlass.addColorStop(0, "rgba(24, 48, 92, 0.24)");
+            innerGlass.addColorStop(0.65, "rgba(6, 12, 24, 0.34)");
+            innerGlass.addColorStop(1, "rgba(18, 36, 72, 0.44)");
+            ctx.fillStyle = innerGlass;
+            ctx.fill();
+            ctx.restore();
+
+            // Draw beveled extruded ring slices back-to-front
+            const dir = c >= 0 ? 1 : -1;
+            for (let i = 0; i < slices; i++) {
+                const u = i / (slices - 1);          // 0 = back, 1 = front
+                const zLocal = (u - 0.5) * depth * dir;
+                const ox = cx + zLocal * s;
+                const bevel = 1 - Math.pow((u - 0.5) * 1.82, 4) * 0.06;
+                const sRx = Math.max(1.8, rx * bevel);
+                const sRy = R * bevel;
+
+                // Chromatic rainbow-blue dispersion around the spinning glass rim
+                const hueShift = (u * 0.9 + t * 0.12 + rotY * 0.25) * Math.PI * 2;
+                const grad = ctx.createLinearGradient(ox - sRx, cy - sRy, ox + sRx, cy + sRy);
+                if (i === slices - 1) {
+                    grad.addColorStop(0, "rgba(248, 250, 252, 0.96)");
+                    grad.addColorStop(0.28, "rgba(56, 189, 248, 0.92)");
+                    grad.addColorStop(0.55, "rgba(234, 198, 108, 0.72)");
+                    grad.addColorStop(0.78, "rgba(59, 130, 246, 0.94)");
+                    grad.addColorStop(1, "rgba(167, 139, 250, 0.85)");
+                } else {
+                    const rr = Math.round(115 + 115 * Math.sin(hueShift));
+                    const gg = Math.round(165 + 75 * Math.sin(hueShift + 2.0));
+                    const bb = Math.round(215 + 40 * Math.sin(hueShift + 4.0));
+                    const edgeShade = 0.24 + 0.55 * Math.abs(Math.sin(u * Math.PI));
+                    grad.addColorStop(0, `rgba(${rr}, ${gg}, ${bb}, ${edgeShade * 0.92})`);
+                    grad.addColorStop(0.5, `rgba(18, 30, 56, ${edgeShade * 0.78})`);
+                    grad.addColorStop(1, `rgba(${bb}, ${rr}, 255, ${edgeShade * 0.95})`);
+                }
+
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = i === slices - 1 ? ringThick * 0.55 : ringThick;
+                ctx.beginPath();
+                ctx.ellipse(ox, cy, sRx, sRy, 0, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Crisp razor specular ring highlight on front face
+            const frontX = cx + (depth * 0.5 * dir) * s;
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.ellipse(frontX, cy, Math.max(1, rx * 0.95), R * 0.95, 0, -Math.PI * 0.78, -Math.PI * 0.22);
+            ctx.stroke();
+
+            // Inner geometric beveled 'N' emblem (visible cleanly from both faces while spinning)
+            if (Math.abs(c) > 0.08) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.scale(Math.abs(c), 1);
+
+                const nh = R * 0.86;
+                const nw = R * 0.72;
+                const strokeW = Math.max(4, R * 0.145);
+
+                const nGrad = ctx.createLinearGradient(-nw / 2, -nh / 2, nw / 2, nh / 2);
+                nGrad.addColorStop(0, "#f8fafc");
+                nGrad.addColorStop(0.45, "#60a5fa");
+                nGrad.addColorStop(0.75, "#38bdf8");
+                nGrad.addColorStop(1, "#cbd5e1");
+
+                ctx.strokeStyle = nGrad;
+                ctx.lineWidth = strokeW;
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.shadowColor = "rgba(56, 189, 248, 0.65)";
+                ctx.shadowBlur = 14;
+
+                ctx.beginPath();
+                ctx.moveTo(-nw * 0.42, nh * 0.40);
+                ctx.lineTo(-nw * 0.42, -nh * 0.40);
+                ctx.lineTo(nw * 0.42, nh * 0.40);
+                ctx.lineTo(nw * 0.42, -nh * 0.40);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        // ---------- 3. MAIN RENDER & SEAMLESS SCROLL LOOP ----------
+        let rafId = null;
+        let lastTs = performance.now();
+        let coinRotY = 0;
+
+        const render = (now) => {
+            const dt = Math.min(0.05, (now - lastTs) / 1000);
+            lastTs = now;
+            const t = now / 1000;
+
+            const scrollY = window.scrollY || window.pageYOffset || 0;
+            const spacerH = spacer.offsetHeight || H * 2.35;
+            const stickyEnd = spacerH - H; // Exact seam point (1.35 * vh)
+
+            // Hide stage & pause drawing when user is deep inside the real Nexora AI homepage
+            const pastStage = scrollY > spacerH + 24;
+            if (pastStage) {
+                if (stage.style.visibility !== "hidden") {
+                    stage.style.visibility = "hidden";
+                    if (bgVid && !bgVid.paused) bgVid.pause();
+                }
+                document.documentElement.classList.remove("nx-at-cover");
+                rafId = requestAnimationFrame(render);
+                return;
+            } else {
+                if (stage.style.visibility === "hidden") {
+                    stage.style.visibility = "visible";
+                    if (bgVid && bgVid.paused) bgVid.play().catch(() => {});
+                }
+            }
+
+            // Toggle real navbar visibility smoothly right as real homepage enters
+            if (scrollY < spacerH - H * 0.42) {
+                document.documentElement.classList.add("nx-at-cover");
+            } else {
+                document.documentElement.classList.remove("nx-at-cover");
+            }
+
+            // Reveal progress (0 = centered hero, 1 = parted particles + DISCOVER/COMPARE/CREATE)
+            const revealP = easeInOutCubic(clamp(scrollY / Math.max(1, stickyEnd * 0.85), 0, 1));
+
+            // Seamless curtain slide-up (exact zero-gap handoff into real homepage)
+            const curtainOffset = scrollY > stickyEnd ? -(scrollY - stickyEnd) : 0;
+            stage.style.transform = `translate3d(0, ${curtainOffset}px, 0)`;
+
+            // Update DOM editorial text reveal
+            if (revealEl) {
+                revealEl.style.opacity = `${clamp((revealP - 0.14) / 0.58, 0, 1)}`;
+                const ty = lerp(52, 0, revealP);
+                revealEl.style.transform = `translate3d(0, ${ty}px, 0)`;
+                revealEl.style.pointerEvents = revealP > 0.55 ? "auto" : "none";
+            }
+            if (bottomBar) {
+                bottomBar.style.opacity = `${clamp(1 - revealP * 1.8, 0, 1)}`;
+            }
+
+            // Smooth pointer sway
+            smPtrX = lerp(smPtrX, ptrX, 0.06);
+            smPtrY = lerp(smPtrY, ptrY, 0.06);
+
+            // Clear frame cleanly
+            ctx.clearRect(0, 0, W, H);
+            drawProceduralFilmReel(t, revealP);
+
+            // Coin target position & size (shifts right & zooms gently on scroll like 00:40.6!)
+            const isMobile = W < 820;
+            const baseR = Math.min(W, H) * (isMobile ? 0.175 : 0.155);
+            const coinR = lerp(baseR, baseR * (isMobile ? 1.1 : 1.32), revealP);
+            const coinX = lerp(W * 0.5, isMobile ? W * 0.5 : W * 0.57, revealP) + smPtrX * 22;
+            const coinY = lerp(H * 0.43, isMobile ? H * 0.30 : H * 0.49, revealP) + smPtrY * 14 + Math.sin(t * 1.05) * 6;
+
+            // Background layer particles (behind coin)
+            ctx.save();
+            ctx.globalCompositeOperation = "lighter";
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.y += p.vy * dt * (0.65 + p.z * 0.55);
+                p.x += p.vx * dt + Math.sin(t * 0.8 + p.phase) * 0.00018;
+                if (p.y < -0.08) { p.y = 1.08; p.x = Math.random(); }
+                if (p.x < -0.05) p.x = 1.05;
+                if (p.x > 1.05) p.x = -0.05;
+
+                // Parting curtain offset on scroll: opens crisp horizontal gap for typography
+                const splitPush = revealP * (H * 0.34) * (p.y < 0.5 ? -1 : 1) * (0.55 + 0.45 * p.z);
+                const px = p.x * W + smPtrX * 36 * p.z;
+                const py = p.y * H + splitPush + smPtrY * 22 * p.z;
+                const r = p.size * (0.7 + p.z * 0.55) * (1 + revealP * 0.25);
+
+                // Slightly dim particles inside the text clearing band when revealed
+                const inTextBand = Math.abs(py - H * 0.5) < H * 0.20 ? 0.16 : 1;
+                const tw = 0.72 + 0.28 * Math.sin(t * 2.1 + p.phase);
+                ctx.globalAlpha = p.alpha * tw * lerp(1, inTextBand, revealP);
+
+                if (p.z <= 0.92) {
+                    ctx.drawImage(p.sprite, px - r, py - r, r * 2, r * 2);
+                }
+            }
+            ctx.restore();
+
+            // Ribbons & spinning 3D glass 'N' coin
+            drawRibbons(coinX, coinY, coinR, t, revealP);
+            coinRotY += dt * lerp(0.88, 0.42, revealP);
+            // Bias slightly toward 3/4 rim angle when scrolled so the thick glass edge frames the headline
+            const drawAngle = lerp(coinRotY, Math.sin(t * 0.55) * 0.35 + 1.08, revealP * 0.75);
+            drawGlassCoin(coinX, coinY, coinR, drawAngle, t);
+
+            // Foreground bokeh particles (in front of coin for lush 3D depth)
+            ctx.save();
+            ctx.globalCompositeOperation = "lighter";
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                if (p.z <= 0.92) continue;
+                const splitPush = revealP * (H * 0.42) * (p.y < 0.5 ? -1 : 1);
+                const px = p.x * W + smPtrX * 52 * p.z;
+                const py = p.y * H + splitPush + smPtrY * 32 * p.z;
+                const r = p.size * (0.85 + p.z * 0.65) * (1 + revealP * 0.32);
+                const inTextBand = Math.abs(py - H * 0.5) < H * 0.22 ? 0.12 : 1;
+                const tw = 0.7 + 0.3 * Math.sin(t * 1.9 + p.phase);
+                ctx.globalAlpha = p.alpha * 0.85 * tw * lerp(1, inTextBand, revealP);
+                ctx.drawImage(p.sprite, px - r, py - r, r * 2, r * 2);
+            }
+            ctx.restore();
+
+            rafId = requestAnimationFrame(render);
+        };
+        rafId = requestAnimationFrame(render);
+    }
+
+    if (document.body) mount();
+    else document.addEventListener("DOMContentLoaded", mount, { once: true });
 })();
