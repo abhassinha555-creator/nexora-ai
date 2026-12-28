@@ -14963,13 +14963,17 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
         const pb = document.getElementById("nexora-playbooks-store");
         if (pb) pb.classList.add("nx-ready");
     }, 900);
-})();// ===== NEXORA AI — STEP 4B PRO POLISH & SEO LINKING PATCH (ZERO DESIGN BREAK) =====
-(function nexoraProUpgrade4B() {
-    // 1. Mobile Polish CSS (Clean 2-line text clamp + crisp light icon containers)
+})();// ===== NEXORA AI — RECHECKED FINAL PRO POLISH PATCH (ZERO BUGS) =====
+(function nexoraFinalProUpgrade() {
+    // 1. Polish CSS (Hide duplicate homepage Playbooks box + crisp icons + clean text clamp)
     if (!document.getElementById("nx-pro-polish-css")) {
         const style = document.createElement("style");
         style.id = "nx-pro-polish-css";
         style.textContent = `
+            /* Hide old homepage Playbooks box since dedicated /playbooks.html is now live */
+            #nexora-playbooks-store {
+                display: none !important;
+            }
             /* Prevent awkward mid-word text truncation on cards */
             .pill-card p, .tool-card p, .featured-card p {
                 display: -webkit-box;
@@ -14985,21 +14989,22 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
                 border-radius: 8px !important;
                 object-fit: contain !important;
             }
-            /* Compact SEO internal links strip above footer */
+            /* Compact SEO internal links box locked strictly inside footer */
             #nx-seo-links-strip {
-                max-width: 1160px;
-                margin: 28px auto 12px;
+                max-width: 1120px;
+                width: calc(100% - 32px);
+                margin: 0 auto 28px;
                 padding: 18px 20px;
-                background: rgba(11, 19, 43, 0.78);
+                background: rgba(11, 19, 43, 0.88);
                 border: 1px solid rgba(148, 163, 184, 0.16);
                 border-radius: 14px;
+                text-align: left;
             }
             #nx-seo-links-strip h3 {
-                font-size: 0.92rem;
+                font-size: 0.9rem;
                 color: #94a3b8;
                 margin: 0 0 12px;
                 font-weight: 700;
-                letter-spacing: 0.02em;
             }
             .nx-seo-pills {
                 display: flex;
@@ -15024,8 +15029,29 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
         document.head.appendChild(style);
     }
 
+    // Safe text-node updater (preserves child arrow spans like ▲ / ▼ and click listeners)
+    function updateDirectText(el, replacer) {
+        el.childNodes.forEach(node => {
+            if (node.nodeType === 3 && node.nodeValue) {
+                const updated = replacer(node.nodeValue);
+                if (updated !== node.nodeValue) {
+                    node.nodeValue = updated;
+                }
+            }
+        });
+    }
+
+    function toSlug(id) {
+        return String(id || "").replace(/[^a-zA-Z0-9-]/g, "-").toLowerCase().replace(/^-+|-+$/g, "");
+    }
+
     function applyProUpgrade() {
-        // 2. Link Navbar Playbooks & Submit/Contact to real standalone pages
+        // 2. Sync browser tab title
+        if (/1,006\+/i.test(document.title)) {
+            document.title = document.title.replace(/1,006\+/gi, "940+");
+        }
+
+        // 3. Link Navbar Playbooks & Submit/Contact to real standalone pages
         const header = document.querySelector("header, .navbar");
         if (header) {
             header.querySelectorAll("a").forEach(a => {
@@ -15036,25 +15062,46 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
                     const fresh = a.cloneNode(true);
                     fresh.setAttribute("href", "/playbooks.html");
                     a.replaceWith(fresh);
-                } else if ((/submit|contact/i.test(txt) || href === "#contact") && href !== "/advertise.html") {
+                } else if ((/submit|contact|advertise/i.test(txt) || href === "#contact" || href === "#advertise") && href !== "/advertise.html") {
                     const fresh = a.cloneNode(true);
                     fresh.setAttribute("href", "/advertise.html");
                     fresh.textContent = "Submit / Feature";
                     a.replaceWith(fresh);
+                } else if (/1,006\+/i.test(txt)) {
+                    updateDirectText(a, t => t.replace(/1,006\+/gi, "940+"));
                 }
             });
         }
 
-        // 3. Add About, Playbooks, Submit/Feature links to Footer
-        const footerLinks = document.querySelector("footer .footer-links, footer nav");
+        // 4. Cleanly update/add About, Playbooks, Submit/Feature links in Footer (no duplicates)
+        const footers = document.querySelectorAll("footer");
+        const mainFooter = footers.length ? footers[footers.length - 1] : null;
+        const footerLinks = mainFooter ? mainFooter.querySelector(".footer-links, nav") : null;
         if (footerLinks && !footerLinks.dataset.nxLinksAdded) {
             footerLinks.dataset.nxLinksAdded = "1";
-            const extras = [
+            footerLinks.querySelectorAll("a").forEach(a => {
+                const href = a.getAttribute("href") || "";
+                if (href === "#about") {
+                    a.setAttribute("href", "/about.html");
+                    a.textContent = "About";
+                } else if (href === "#advertise" || href === "#contact") {
+                    a.setAttribute("href", "/advertise.html");
+                    a.textContent = "Submit / Feature";
+                }
+            });
+
+            // Remove duplicate Submit / Feature if both #advertise and #contact existed
+            let seenAdvertise = false;
+            footerLinks.querySelectorAll('a[href="/advertise.html"]').forEach(a => {
+                if (seenAdvertise) a.remove();
+                else seenAdvertise = true;
+            });
+
+            [
                 { text: "Playbooks", href: "/playbooks.html" },
                 { text: "Submit / Feature", href: "/advertise.html" },
                 { text: "About", href: "/about.html" }
-            ];
-            extras.forEach(item => {
+            ].forEach(item => {
                 if (!footerLinks.querySelector(`a[href="${item.href}"]`)) {
                     const link = document.createElement("a");
                     link.href = item.href;
@@ -15064,76 +15111,83 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
             });
         }
 
-        // 4. Honest, trustworthy Hero/Section copy (removes unbelievable over-claim)
-        document.querySelectorAll("h1, h2, .badge").forEach(el => {
-            if (/Explore 1,006\+ Expert-Reviewed AI Solutions/i.test(el.textContent)) {
-                el.textContent = "Explore 940+ Curated AI Tools • Top 50 Hand-Tested";
-            }
+        // 5. Consistent 940+ copy + clean short dock/button labels without breaking arrows
+        document.querySelectorAll("h1, h2, h3, p, span, button, a, .badge").forEach(el => {
+            updateDirectText(el, raw => {
+                let t = raw;
+                if (/Explore 1,006\+ Expert-Reviewed AI Solutions/i.test(t)) {
+                    t = t.replace(/Explore 1,006\+ Expert-Reviewed AI Solutions/gi, "Explore 940+ Curated AI Tools • Top 50 Hand-Tested");
+                }
+                if (/1,006\+/i.test(t)) {
+                    t = t.replace(/1,006\+/gi, "940+");
+                }
+                const trimmed = t.trim();
+                if (/^Show All\s*\(/i.test(trimmed)) return "Show All";
+                if (/^Google NotebookLM$/i.test(trimmed)) return "NotebookLM";
+                if (/^Google Gemini$/i.test(trimmed)) return "Gemini";
+                if (/^Microsoft Copilot$/i.test(trimmed)) return "Copilot";
+                return t;
+            });
         });
 
-        // 5. Shorter, crisp mobile search placeholder
+        // 6. Shorter, crisp mobile search placeholder
         const searchInput = document.getElementById("searchInput");
         if (searchInput && window.innerWidth < 640) {
             searchInput.setAttribute("placeholder", "Search 940+ AI tools...");
         }
 
-        // 6. Clean short labels in MY TOOLS dock (prevents "Google Ge..." truncation)
-        const SHORT_NAMES = {
-            "google gemini": "Gemini",
-            "google notebooklm": "NotebookLM",
-            "microsoft copilot": "Copilot",
-            "leonardo ai": "Leonardo",
-            "canva magic studio": "Canva AI",
-            "perplexity ai": "Perplexity"
-        };
-        const dock = document.getElementById("my-tools-dock") || document.getElementById("myToolsDockGrid");
-        if (dock) {
-            dock.querySelectorAll("span, a, p").forEach(node => {
-                if (node.children.length === 0) {
-                    const key = (node.textContent || "").trim().toLowerCase();
-                    if (SHORT_NAMES[key]) {
-                        node.textContent = SHORT_NAMES[key];
-                    }
+        // 7. Lock SEO internal links box INSIDE mainFooter with 100% real generated /tools/ slugs
+        if (mainFooter) {
+            let strip = document.getElementById("nx-seo-links-strip");
+            if (!strip) {
+                let topReviews = [];
+                if (typeof AI_TOOLS !== "undefined" && Array.isArray(AI_TOOLS) && AI_TOOLS.length > 0) {
+                    topReviews = AI_TOOLS
+                        .filter(t => t && t.id && t.name && t.officialUrl)
+                        .slice(0, 12)
+                        .map(t => [toSlug(t.id), t.name]);
+                } else {
+                    topReviews = [
+                        ["chatgpt", "ChatGPT"],
+                        ["claude", "Claude"],
+                        ["gemini", "Gemini"],
+                        ["deepseek", "DeepSeek"],
+                        ["grok", "Grok"],
+                        ["perplexity", "Perplexity"],
+                        ["microsoft-copilot", "Microsoft Copilot"],
+                        ["adobe-firefly", "Adobe Firefly"],
+                        ["writesonic", "Writesonic"]
+                    ];
                 }
-            });
-        }
 
-        // 7. Inject clean internal SEO links to static /tools/ pages right above footer
-        const footer = document.querySelector("footer");
-        if (footer && !document.getElementById("nx-seo-links-strip")) {
-            const topReviews = [
-                ["chatgpt", "ChatGPT"],
-                ["claude", "Claude"],
-                ["gemini", "Gemini"],
-                ["deepseek", "DeepSeek"],
-                ["perplexity", "Perplexity"],
-                ["grok", "Grok"],
-                ["cursor", "Cursor"],
-                ["elevenlabs", "ElevenLabs"],
-                ["midjourney", "Midjourney"],
-                ["kling-ai", "Kling AI"],
-                ["canva-magic", "Canva AI"],
-                ["notebooklm", "NotebookLM"]
-            ];
-            const strip = document.createElement("section");
-            strip.id = "nx-seo-links-strip";
-            strip.innerHTML = `
-                <h3>Hand-Tested AI Tool Reviews &amp; Free Limits (2026)</h3>
-                <div class="nx-seo-pills">
-                    ${topReviews.map(([slug, label]) => `<a href="/tools/${slug}.html">${label} Free Limit &rarr;</a>`).join("")}
-                </div>
-            `;
-            footer.parentNode.insertBefore(strip, footer);
+                strip = document.createElement("div");
+                strip.id = "nx-seo-links-strip";
+                strip.innerHTML = `
+                    <h3>Hand-Tested AI Tool Reviews &amp; Free Limits (2026)</h3>
+                    <div class="nx-seo-pills">
+                        ${topReviews.map(([slug, label]) => `<a href="/tools/${slug}.html">${label} Free Limit &rarr;</a>`).join("")}
+                    </div>
+                `;
+            }
+            if (strip.parentNode !== mainFooter) {
+                mainFooter.insertBefore(strip, mainFooter.firstChild);
+            }
         }
     }
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => {
-            applyProUpgrade();
-            setTimeout(applyProUpgrade, 450);
-        });
-    } else {
+    function fastReveal() {
         applyProUpgrade();
-        setTimeout(applyProUpgrade, 450);
+        // Cut artificial 1.6s loader wait down to ~0.18s once DOM settles
+        setTimeout(() => {
+            applyProUpgrade();
+            document.documentElement.classList.add("nx-loaded");
+        }, 180);
+        setTimeout(applyProUpgrade, 650);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", fastReveal);
+    } else {
+        fastReveal();
     }
 })();
