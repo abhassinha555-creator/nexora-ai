@@ -14963,4 +14963,177 @@ document.querySelectorAll(".hero-stats, .nav-links a, #trending-split h2, #direc
         const pb = document.getElementById("nexora-playbooks-store");
         if (pb) pb.classList.add("nx-ready");
     }, 900);
+})();// ===== NEXORA AI — STEP 4B PRO POLISH & SEO LINKING PATCH (ZERO DESIGN BREAK) =====
+(function nexoraProUpgrade4B() {
+    // 1. Mobile Polish CSS (Clean 2-line text clamp + crisp light icon containers)
+    if (!document.getElementById("nx-pro-polish-css")) {
+        const style = document.createElement("style");
+        style.id = "nx-pro-polish-css";
+        style.textContent = `
+            /* Prevent awkward mid-word text truncation on cards */
+            .pill-card p, .tool-card p, .featured-card p {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            /* Crisp light container behind dark favicons/icons */
+            #my-tools-dock img, .dock-app-item img, .tool-logo, .pill-card img, .tool-card img {
+                background: rgba(255, 255, 255, 0.94) !important;
+                padding: 3px !important;
+                border-radius: 8px !important;
+                object-fit: contain !important;
+            }
+            /* Compact SEO internal links strip above footer */
+            #nx-seo-links-strip {
+                max-width: 1160px;
+                margin: 28px auto 12px;
+                padding: 18px 20px;
+                background: rgba(11, 19, 43, 0.78);
+                border: 1px solid rgba(148, 163, 184, 0.16);
+                border-radius: 14px;
+            }
+            #nx-seo-links-strip h3 {
+                font-size: 0.92rem;
+                color: #94a3b8;
+                margin: 0 0 12px;
+                font-weight: 700;
+                letter-spacing: 0.02em;
+            }
+            .nx-seo-pills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .nx-seo-pills a {
+                font-size: 0.8rem;
+                color: #cbd5e1;
+                background: #111c3a;
+                border: 1px solid rgba(148, 163, 184, 0.18);
+                padding: 5px 11px;
+                border-radius: 999px;
+                text-decoration: none;
+                transition: border-color 0.2s, color 0.2s;
+            }
+            .nx-seo-pills a:hover {
+                border-color: #38bdf8;
+                color: #ffffff;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function applyProUpgrade() {
+        // 2. Link Navbar Playbooks & Submit/Contact to real standalone pages
+        const header = document.querySelector("header, .navbar");
+        if (header) {
+            header.querySelectorAll("a").forEach(a => {
+                const txt = (a.textContent || "").trim();
+                const href = a.getAttribute("href") || "";
+
+                if (/playbook/i.test(txt) && href !== "/playbooks.html") {
+                    const fresh = a.cloneNode(true);
+                    fresh.setAttribute("href", "/playbooks.html");
+                    a.replaceWith(fresh);
+                } else if ((/submit|contact/i.test(txt) || href === "#contact") && href !== "/advertise.html") {
+                    const fresh = a.cloneNode(true);
+                    fresh.setAttribute("href", "/advertise.html");
+                    fresh.textContent = "Submit / Feature";
+                    a.replaceWith(fresh);
+                }
+            });
+        }
+
+        // 3. Add About, Playbooks, Submit/Feature links to Footer
+        const footerLinks = document.querySelector("footer .footer-links, footer nav");
+        if (footerLinks && !footerLinks.dataset.nxLinksAdded) {
+            footerLinks.dataset.nxLinksAdded = "1";
+            const extras = [
+                { text: "Playbooks", href: "/playbooks.html" },
+                { text: "Submit / Feature", href: "/advertise.html" },
+                { text: "About", href: "/about.html" }
+            ];
+            extras.forEach(item => {
+                if (!footerLinks.querySelector(`a[href="${item.href}"]`)) {
+                    const link = document.createElement("a");
+                    link.href = item.href;
+                    link.textContent = item.text;
+                    footerLinks.appendChild(link);
+                }
+            });
+        }
+
+        // 4. Honest, trustworthy Hero/Section copy (removes unbelievable over-claim)
+        document.querySelectorAll("h1, h2, .badge").forEach(el => {
+            if (/Explore 1,006\+ Expert-Reviewed AI Solutions/i.test(el.textContent)) {
+                el.textContent = "Explore 940+ Curated AI Tools • Top 50 Hand-Tested";
+            }
+        });
+
+        // 5. Shorter, crisp mobile search placeholder
+        const searchInput = document.getElementById("searchInput");
+        if (searchInput && window.innerWidth < 640) {
+            searchInput.setAttribute("placeholder", "Search 940+ AI tools...");
+        }
+
+        // 6. Clean short labels in MY TOOLS dock (prevents "Google Ge..." truncation)
+        const SHORT_NAMES = {
+            "google gemini": "Gemini",
+            "google notebooklm": "NotebookLM",
+            "microsoft copilot": "Copilot",
+            "leonardo ai": "Leonardo",
+            "canva magic studio": "Canva AI",
+            "perplexity ai": "Perplexity"
+        };
+        const dock = document.getElementById("my-tools-dock") || document.getElementById("myToolsDockGrid");
+        if (dock) {
+            dock.querySelectorAll("span, a, p").forEach(node => {
+                if (node.children.length === 0) {
+                    const key = (node.textContent || "").trim().toLowerCase();
+                    if (SHORT_NAMES[key]) {
+                        node.textContent = SHORT_NAMES[key];
+                    }
+                }
+            });
+        }
+
+        // 7. Inject clean internal SEO links to static /tools/ pages right above footer
+        const footer = document.querySelector("footer");
+        if (footer && !document.getElementById("nx-seo-links-strip")) {
+            const topReviews = [
+                ["chatgpt", "ChatGPT"],
+                ["claude", "Claude"],
+                ["gemini", "Gemini"],
+                ["deepseek", "DeepSeek"],
+                ["perplexity", "Perplexity"],
+                ["grok", "Grok"],
+                ["cursor", "Cursor"],
+                ["elevenlabs", "ElevenLabs"],
+                ["midjourney", "Midjourney"],
+                ["kling-ai", "Kling AI"],
+                ["canva-magic", "Canva AI"],
+                ["notebooklm", "NotebookLM"]
+            ];
+            const strip = document.createElement("section");
+            strip.id = "nx-seo-links-strip";
+            strip.innerHTML = `
+                <h3>Hand-Tested AI Tool Reviews &amp; Free Limits (2026)</h3>
+                <div class="nx-seo-pills">
+                    ${topReviews.map(([slug, label]) => `<a href="/tools/${slug}.html">${label} Free Limit &rarr;</a>`).join("")}
+                </div>
+            `;
+            footer.parentNode.insertBefore(strip, footer);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+            applyProUpgrade();
+            setTimeout(applyProUpgrade, 450);
+        });
+    } else {
+        applyProUpgrade();
+        setTimeout(applyProUpgrade, 450);
+    }
 })();
