@@ -1,41 +1,74 @@
 /* =====================================================================
-   NEXORA AI V2 — SMART ENGINE (FAST, ZERO-BLOAT, ZERO-PATCH)
+   NEXORA AI V2.1 — SMART ENGINE (AUTO-DEDUPE, STRICT ALT SEARCH, FAST)
    Powered by window.AI_TOOLS (from tools-data.js) with tools.json fallback
    ===================================================================== */
 
 (function () {
   "use strict";
 
-  // 1. CENTRAL AFFILIATE MANAGER (Add new partners here anytime)
+  // 1. CENTRAL AFFILIATE MANAGER
   const AFFILIATE_RULES = [
     { match: /elevenlabs/i, url: "https://try.elevenlabs.io/w93fe9h0qhfx" }
   ];
 
-  // 2. CURATED FLAGSHIP PRIORITY (Modern 2026 top picks — no outdated tools)
-  const FLAGSHIP_SLUGS = [
-    "chatgpt", "claude", "gemini", "deepseek", "perplexity",
-    "cursor", "github-copilot", "windsurf", "claude-code", "lovable", "bolt", "replit",
-    "midjourney", "ideogram", "flux", "leonardo", "canva",
-    "kling-ai", "kling", "runway", "veo", "sora", "pika", "hailuo", "capcut",
-    "elevenlabs", "suno", "udio", "notebooklm", "gamma", "notion-ai", "n8n", "manus", "grammarly", "quillbot"
+  // 2. EXACT FLAGSHIP PRIORITY (No loose prefix matching — keeps sub-tools in place)
+  const FLAGSHIP_GROUPS = [
+    ["chatgpt", "chat gpt"],
+    ["claude"],
+    ["google gemini", "gemini"],
+    ["deepseek", "deepseek ai", "deepseek r1"],
+    ["perplexity", "perplexity ai"],
+    ["grok"],
+    ["cursor"],
+    ["claude code"],
+    ["github copilot"],
+    ["windsurf", "windsurf editor"],
+    ["lovable"],
+    ["bolt.new", "bolt"],
+    ["replit", "replit agent"],
+    ["midjourney"],
+    ["ideogram"],
+    ["flux", "flux.1"],
+    ["leonardo ai", "leonardo.ai", "leonardo"],
+    ["canva magic studio", "canva"],
+    ["adobe firefly"],
+    ["recraft ai", "recraft"],
+    ["kling ai", "kling"],
+    ["runway"],
+    ["openai sora", "sora"],
+    ["hailuo ai", "hailuo"],
+    ["pika"],
+    ["luma dream machine"],
+    ["capcut", "capcut ai video editor"],
+    ["elevenlabs"],
+    ["suno", "suno ai"],
+    ["udio"],
+    ["notebooklm", "google notebooklm"],
+    ["gamma"],
+    ["notion ai"],
+    ["n8n"],
+    ["manus", "manus ai"],
+    ["grammarly"],
+    ["quillbot"],
+    ["v0 by vercel", "v0"]
   ];
 
-  const DEPRIORITIZE_SLUGS = ["pi", "pi-ai", "inflection"];
+  const DEPRIORITIZE_NAMES = ["pi", "pi ai", "inflection pi"];
 
   const DEFAULT_DOCK_HINTS = [
-    "chatgpt", "claude", "gemini", "deepseek",
-    "perplexity", "cursor", "kling", "elevenlabs"
+    "chatgpt", "claude", "google gemini", "deepseek",
+    "perplexity", "cursor", "kling ai", "elevenlabs"
   ];
 
   const TOP_PICKS_CONFIG = [
-    { title: "AI Chatbots", category: "AI Chatbots", hints: ["chatgpt", "claude", "gemini", "deepseek"] },
-    { title: "AI Coding", category: "AI Coding", hints: ["cursor", "claude-code", "github-copilot", "windsurf", "deepseek"] },
-    { title: "AI Image Generation", category: "AI Image Generation", hints: ["midjourney", "ideogram", "flux", "leonardo"] },
-    { title: "AI Video Generation", category: "AI Video Generation", hints: ["kling", "runway", "sora", "pika", "veo"] },
-    { title: "AI Audio & Music", category: "AI Audio & Music", hints: ["elevenlabs", "suno", "udio", "murf"] },
-    { title: "AI Writing", category: "AI Writing", hints: ["claude", "grammarly", "quillbot", "jasper", "writesonic"] },
-    { title: "AI Productivity & Design", category: "AI Productivity & Design", hints: ["notebooklm", "canva", "gamma", "notion-ai"] },
-    { title: "AI Research & Agents", category: null, hints: ["perplexity", "manus", "n8n", "notebooklm", "genspark", "zapier"] }
+    { title: "AI Chatbots", category: "AI Chatbots", hints: ["chatgpt", "claude", "google gemini", "deepseek"] },
+    { title: "AI Coding", category: "AI Coding", hints: ["cursor", "claude code", "github copilot", "windsurf"] },
+    { title: "AI Image Generation", category: "AI Image Generation", hints: ["midjourney", "ideogram", "leonardo ai", "recraft ai"] },
+    { title: "AI Video Generation", category: "AI Video Generation", hints: ["kling ai", "runway", "openai sora", "hailuo ai"] },
+    { title: "AI Audio & Music", category: "AI Audio & Music", hints: ["elevenlabs", "suno", "udio", "fish audio"] },
+    { title: "AI Writing", category: "AI Writing", hints: ["grammarly", "quillbot", "jasper ai", "copy.ai"] },
+    { title: "AI Productivity & Design", category: "AI Productivity & Design", hints: ["notebooklm", "gamma", "notion ai", "napkin ai"] },
+    { title: "AI Research & Agents", category: null, hints: ["perplexity", "manus", "n8n", "genspark"] }
   ];
 
   const WORKFLOW_RECIPES = [
@@ -46,7 +79,7 @@
       steps: [
         { label: "1. Script: Claude / DeepSeek", hint: "claude" },
         { label: "2. Voice: ElevenLabs", hint: "elevenlabs" },
-        { label: "3. Clips: Kling AI", hint: "kling" },
+        { label: "3. Clips: Kling AI", hint: "kling ai" },
         { label: "4. Edit: CapCut", hint: "capcut" }
       ]
     },
@@ -58,7 +91,7 @@
         { label: "1. Plan: DeepSeek / ChatGPT", hint: "deepseek" },
         { label: "2. Code: Cursor / Windsurf", hint: "cursor" },
         { label: "3. UI Scaffold: Lovable / Bolt", hint: "lovable" },
-        { label: "4. Review: GitHub Copilot", hint: "copilot" }
+        { label: "4. Review: GitHub Copilot", hint: "github copilot" }
       ]
     },
     {
@@ -77,7 +110,7 @@
       title: "Turn 1 Long Video into 10 Viral Shorts",
       desc: "Extract top hooks, auto-caption vertical clips, design click-worthy thumbnails, and draft captions fast.",
       steps: [
-        { label: "1. Repurpose: OpusClip", hint: "opus" },
+        { label: "1. Repurpose: OpusClip", hint: "opusclip" },
         { label: "2. Thumbnails: Ideogram / Canva", hint: "ideogram" },
         { label: "3. Captions: ChatGPT", hint: "chatgpt" },
         { label: "4. Music: Suno", hint: "suno" }
@@ -141,19 +174,19 @@
     "AI Coding": [
       "coding", "code", "coder", "dev", "developer", "programming", "program", "ide", "editor",
       "web", "website", "frontend", "backend", "fullstack", "react", "python", "javascript", "js",
-      "html", "css", "debug", "debugger", "github", "git", "terminal", "cli", "devops", "sql", "api", "vibecoding", "agent"
+      "html", "css", "debug", "debugger", "github", "git", "terminal", "cli", "devops", "sql", "api", "vibecoding"
     ],
     "AI Chatbots": [
       "chat", "chatbot", "chatbots", "llm", "assistant", "research", "search", "answer", "pdf",
-      "study", "homework", "math", "reasoning", "tutor", "gpt", "claude", "gemini", "deepseek", "perplexity"
+      "study", "homework", "math", "reasoning", "tutor", "gpt", "chatgpt", "claude", "gemini", "deepseek", "perplexity", "grok"
     ],
     "AI Image Generation": [
       "image", "images", "photo", "photos", "art", "logo", "logos", "draw", "drawing", "picture",
-      "poster", "thumbnail", "thumbnails", "3d", "upscale", "upscaler", "avatar", "headshot", "background", "remove", "midjourney", "flux"
+      "poster", "thumbnail", "thumbnails", "3d", "upscale", "upscaler", "avatar", "headshot", "background", "remove", "midjourney", "flux", "ideogram"
     ],
     "AI Video Generation": [
       "video", "videos", "reel", "reels", "shorts", "youtube", "clip", "clips", "animation",
-      "animate", "movie", "film", "cinema", "lip", "lipsync", "subtitle", "captions", "kling", "runway", "sora", "veo"
+      "animate", "movie", "film", "cinema", "lip", "lipsync", "subtitle", "captions", "kling", "runway", "sora", "veo", "pika", "hailuo"
     ],
     "AI Audio & Music": [
       "audio", "voice", "voices", "music", "song", "songs", "tts", "speech", "podcast", "sound",
@@ -161,11 +194,11 @@
     ],
     "AI Writing": [
       "write", "writing", "writer", "copy", "copywriting", "blog", "blogs", "seo", "essay",
-      "email", "grammar", "paraphrase", "summarize", "summary", "article", "content", "script", "story", "humanizer"
+      "email", "grammar", "paraphrase", "summarize", "summary", "article", "content", "script", "story", "humanizer", "grammarly", "quillbot"
     ],
     "AI Productivity & Design": [
       "productivity", "slide", "slides", "ppt", "presentation", "deck", "notion", "excel", "sheets",
-      "spreadsheet", "resume", "cv", "meeting", "notes", "workflow", "automation", "design", "ui", "ux", "figma", "canva", "mindmap"
+      "spreadsheet", "resume", "cv", "meeting", "notes", "workflow", "automation", "design", "ui", "ux", "figma", "canva", "mindmap", "gamma", "notebooklm"
     ]
   };
 
@@ -204,6 +237,16 @@
       .replace(/^-|-$/g, "");
   }
 
+  // Strips trailing company/version labels like "(OpenAI)", "(Anthropic)", "(xAI)"
+  function getBaseName(name) {
+    return String(name || "")
+      .toLowerCase()
+      .replace(/\s*\([^)]*\)\s*/g, " ")
+      .replace(/[^a-z0-9+.#\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   function getDomain(url) {
     try {
       return new URL(url).hostname.replace(/^www\./, "");
@@ -235,14 +278,16 @@
   }
 
   function getFlagshipScore(tool) {
-    if (DEPRIORITIZE_SLUGS.some((s) => tool.slug === s || tool.slug.startsWith(s + "-"))) {
-      return -20;
+    if (DEPRIORITIZE_NAMES.includes(tool._baseName) || DEPRIORITIZE_NAMES.includes(tool.slug)) {
+      return -25;
     }
-    const idx = FLAGSHIP_SLUGS.findIndex(
-      (s) => tool.slug === s || tool.slug.startsWith(s + "-") || tool.name.toLowerCase() === s.replace(/-/g, " ")
-    );
-    if (idx !== -1) return 100 - idx;
-    return tool.trending ? 25 : 0;
+    for (let i = 0; i < FLAGSHIP_GROUPS.length; i++) {
+      const aliases = FLAGSHIP_GROUPS[i];
+      if (aliases.includes(tool._baseName) || aliases.includes(tool._nameLower) || aliases.includes(tool.slug)) {
+        return 120 - i * 2;
+      }
+    }
+    return tool.trending ? 20 : 0;
   }
 
   function renderLogoHtml(tool, sizeClass = "") {
@@ -280,21 +325,27 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
   }
 
+  function sortRecommended(a, b) {
+    return b._flagship - a._flagship || (b.hasFreePlan ? 1 : 0) - (a.hasFreePlan ? 1 : 0) || a.name.localeCompare(b.name);
+  }
+
   function findToolByHint(hint, preferredCategory = null) {
-    const h = String(hint || "").toLowerCase().trim();
+    const h = getBaseName(hint);
+    const hSlug = makeSlug(hint);
     if (!h) return null;
     const pool = preferredCategory ? ALL_TOOLS.filter((t) => t.category === preferredCategory) : ALL_TOOLS;
     const searchPools = preferredCategory ? [pool, ALL_TOOLS] : [ALL_TOOLS];
 
     for (const list of searchPools) {
-      let hit = list.find((t) => t.slug === h || t.id.toLowerCase() === h);
-      if (hit) return hit;
-      hit = list.find((t) => t.name.toLowerCase() === h);
-      if (hit) return hit;
-      hit = list.find((t) => t.slug.startsWith(h) || t.name.toLowerCase().startsWith(h));
-      if (hit) return hit;
-      hit = list.find((t) => t.name.toLowerCase().includes(h) || t.slug.includes(h));
-      if (hit) return hit;
+      const exact = list
+        .filter((t) => t._baseName === h || t.slug === hSlug || t._nameLower === h)
+        .sort(sortRecommended);
+      if (exact.length) return exact[0];
+
+      const partial = list
+        .filter((t) => t._baseName.includes(h) || t.slug.includes(hSlug))
+        .sort(sortRecommended);
+      if (partial.length) return partial[0];
     }
     return null;
   }
@@ -312,15 +363,18 @@
     const meaningfulTokens = rawTokens.filter((w) => !STOP_WORDS.has(w) && w.length >= 2);
     const nonFreeTokens = meaningfulTokens.filter((w) => !["free", "unlimited", "100%", "open", "source", "opensource"].includes(w));
 
-    // Detect if user named a specific tool to find alternatives for (e.g. "alternative of claude")
+    // Detect target tool & brand to exclude when asking for "alternative of X"
     let altTargetTool = null;
+    let altExcludeToken = "";
     if (wantsAlt) {
-      for (const tok of nonFreeTokens) {
-        const candidate = ALL_TOOLS.find(
-          (t) => t.slug === tok || t.name.toLowerCase() === tok || t.name.toLowerCase().split(/\s+/)[0] === tok
-        );
-        if (candidate) {
-          altTargetTool = candidate;
+      for (let i = nonFreeTokens.length - 1; i >= 0; i--) {
+        const tok = nonFreeTokens[i];
+        const candidates = ALL_TOOLS
+          .filter((t) => t._baseName === tok || t.slug === tok || t._baseName.split(" ").includes(tok))
+          .sort(sortRecommended);
+        if (candidates.length) {
+          altTargetTool = candidates[0];
+          altExcludeToken = tok;
           break;
         }
       }
@@ -339,69 +393,74 @@
       matchedCategories.add(altTargetTool.category);
     }
 
-    const effectiveTokens = altTargetTool
-      ? nonFreeTokens.filter((tok) => tok !== altTargetTool.slug && !altTargetTool.name.toLowerCase().includes(tok))
+    const effectiveTokens = altExcludeToken
+      ? nonFreeTokens.filter((tok) => tok !== altExcludeToken && !altTargetTool._baseName.split(" ").includes(tok))
       : nonFreeTokens;
 
     const scored = [];
 
     for (const tool of toolsList) {
-      // If user explicitly asked for an alternative to Tool X, skip Tool X itself
-      if (altTargetTool && (tool.slug === altTargetTool.slug || tool.name.toLowerCase() === altTargetTool.name.toLowerCase())) {
-        continue;
+      // Strictly exclude the target tool and its same-brand variants (e.g. Claude, Claude (Anthropic), Claude Code)
+      if (altExcludeToken) {
+        const brandRegex = new RegExp(`(^|\\b|-)${altExcludeToken.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\b|-|$)`, "i");
+        if (
+          (altTargetTool && (tool.slug === altTargetTool.slug || tool._baseName === altTargetTool._baseName)) ||
+          brandRegex.test(tool._nameLower) ||
+          brandRegex.test(tool.slug)
+        ) {
+          continue;
+        }
       }
 
       let score = 0;
 
       // Exact phrase match bonus
-      if (tool._nameLower === q) score += 220;
-      else if (tool._nameLower.startsWith(q)) score += 150;
-      else if (tool._nameLower.includes(q)) score += 110;
+      if (tool._baseName === q || tool._nameLower === q) score += 260;
+      else if (tool._baseName.startsWith(q) || tool._nameLower.startsWith(q)) score += 170;
+      else if (tool._nameLower.includes(q)) score += 120;
       else if (tool._searchBlob.includes(q)) score += 75;
 
       // Category intent match
-      if (matchedCategories.size > 0) {
-        if (matchedCategories.has(tool.category)) {
-          score += 55;
-        }
+      if (matchedCategories.size > 0 && matchedCategories.has(tool.category)) {
+        score += 60;
       }
 
       // Per-token semantic scoring
       let tokenHits = 0;
       for (const tok of effectiveTokens) {
-        if (tool._nameLower === tok) { score += 90; tokenHits++; }
+        if (tool._baseName === tok || tool._nameLower === tok) { score += 100; tokenHits++; }
         else if (tool._nameLower.includes(tok)) { score += 55; tokenHits++; }
         else if (tool._catLower.includes(tok)) { score += 35; tokenHits++; }
-        else if (tool._descLower.includes(tok)) { score += 20; tokenHits++; }
+        else if (tool._descLower.includes(tok)) { score += 22; tokenHits++; }
         else if (tool._featLower.includes(tok)) { score += 16; tokenHits++; }
         else if (tool._limitLower.includes(tok)) { score += 12; tokenHits++; }
       }
 
       if (effectiveTokens.length > 0 && tokenHits === effectiveTokens.length) {
-        score += 35; // All intent words matched
+        score += 38;
       }
 
-      // Free / Unlimited intent weighting
+      // Free / Unlimited weighting
       if (wantsFree) {
-        if (tool._unlimited) score += wantsUnlimited ? 55 : 32;
-        else if (tool.hasFreePlan) score += 22;
-        else score -= 45;
+        if (tool._unlimited) score += wantsUnlimited ? 60 : 35;
+        else if (tool.hasFreePlan) score += 24;
+        else score -= 50;
       }
 
-      // Pure "free" / "100% free unlimited" query (no other keywords)
+      // Pure "free" / "100% free unlimited" query
       if (effectiveTokens.length === 0 && matchedCategories.size === 0 && wantsFree) {
-        if (wantsUnlimited && tool._unlimited) score += 80;
-        else if (!wantsUnlimited && tool.hasFreePlan) score += 50;
+        if (wantsUnlimited && tool._unlimited) score += 85;
+        else if (!wantsUnlimited && tool.hasFreePlan) score += 55;
       }
 
-      // Alternative intent: boost high-quality peers in matched category
+      // Alternative intent: rank flagship category peers cleanly at the top
       if (altTargetTool && matchedCategories.has(tool.category) && score > 0) {
-        score += 30;
+        score += 35 + Math.max(0, tool._flagship * 0.6);
+      } else if (score > 0) {
+        score += Math.max(0, tool._flagship * 0.35);
       }
 
       if (score > 0) {
-        // Add subtle quality/flagship tie-breaker
-        score += Math.max(0, tool._flagship * 0.25);
         scored.push({ tool, score });
       }
     }
@@ -428,7 +487,7 @@
       const found = findToolByHint(hint);
       if (found && !slugs.includes(found.slug)) slugs.push(found.slug);
     }
-    for (const t of ALL_TOOLS) {
+    for (const t of [...ALL_TOOLS].sort(sortRecommended)) {
       if (slugs.length >= 8) break;
       if (!slugs.includes(t.slug)) slugs.push(t.slug);
     }
@@ -497,9 +556,9 @@
     let pool = [];
 
     if (state.finderBudget === "unlimited") {
-      const unlim = catTools.filter((t) => t._unlimited);
-      const free = catTools.filter((t) => t.hasFreePlan && !t._unlimited);
-      pool = [...unlim.sort(sortRecommended), ...free.sort(sortRecommended)];
+      const unlim = catTools.filter((t) => t._unlimited).sort(sortRecommended);
+      const free = catTools.filter((t) => t.hasFreePlan && !t._unlimited).sort(sortRecommended);
+      pool = [...unlim, ...free];
     } else if (state.finderBudget === "free") {
       pool = catTools.filter((t) => t.hasFreePlan).sort(sortRecommended);
     } else {
@@ -530,10 +589,6 @@
         </div>
       `)
       .join("");
-  }
-
-  function sortRecommended(a, b) {
-    return b._flagship - a._flagship || (b.hasFreePlan ? 1 : 0) - (a.hasFreePlan ? 1 : 0) || a.name.localeCompare(b.name);
   }
 
   function getFilteredTools() {
@@ -605,7 +660,7 @@
     }
 
     const end = Math.min(start + slice.length, total);
-    countEl.textContent = `Showing ${start + 1}–${end} of ${total} matching tools (${ALL_TOOLS.length} verified total)`;
+    countEl.textContent = `Showing ${start + 1}–${end} of ${total} matching tools (${ALL_TOOLS.length} unique verified tools)`;
 
     grid.innerHTML = slice
       .map((tool) => {
@@ -775,7 +830,7 @@
       sel.innerHTML = optionsHtml;
     });
 
-    const defaults = ["chatgpt", "claude", "gemini"].map((h, i) => {
+    const defaults = ["chatgpt", "claude", "google gemini"].map((h, i) => {
       const f = findToolByHint(h);
       return f ? f.slug : (ALL_TOOLS[i] && ALL_TOOLS[i].slug);
     });
@@ -903,11 +958,31 @@
       .join("");
   }
 
+  function copyTextSafe(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        resolve();
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
   function renderFooterSeoLinks() {
     const strip = document.querySelector(".footer-seo-links");
     if (!strip || ALL_TOOLS.length === 0) return;
 
-    // Exact match to generate_seo.ps1 (first 50 valid tools have real static /tools/<slug>.html pages)
     const staticTools = ALL_TOOLS.filter((t) => STATIC_SLUG_SET.has(t.slug)).slice(0, 14);
     if (staticTools.length === 0) return;
 
@@ -993,7 +1068,6 @@
 
   // ================= EVENT BINDING =================
   function bindEvents() {
-    // Mobile navbar menu
     const menuBtn = document.getElementById("mobileMenuBtn");
     const navLinks = document.getElementById("navLinks");
     if (menuBtn && navLinks) {
@@ -1009,7 +1083,6 @@
       });
     }
 
-    // Collapsible panels (▲ / ▼)
     document.querySelectorAll('[data-collapsible="true"] .panel-header').forEach((header) => {
       header.addEventListener("click", () => {
         const card = header.closest(".panel-card");
@@ -1020,7 +1093,6 @@
       });
     });
 
-    // Smart Search & Live Dropdown
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearSearchBtn");
     const goBtn = document.getElementById("searchGoBtn");
@@ -1067,14 +1139,12 @@
       });
     }
 
-    // Close search dropdown on outside click
     document.addEventListener("click", (e) => {
       if (dropdown && searchShell && !searchShell.contains(e.target)) {
         dropdown.hidden = true;
       }
     });
 
-    // Quick Intent Chips
     document.getElementById("intentChips")?.addEventListener("click", (e) => {
       const chip = e.target.closest(".intent-chip");
       if (!chip || !searchInput) return;
@@ -1089,7 +1159,6 @@
       document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
     });
 
-    // Dock reset & unpin
     document.getElementById("resetDockBtn")?.addEventListener("click", () => {
       state.pinnedSlugs = getDefaultDockSlugs();
       savePinnedSlugs();
@@ -1107,7 +1176,6 @@
       }
     });
 
-    // 2-Click Finder
     document.getElementById("finderGoalPills")?.addEventListener("click", (e) => {
       const btn = e.target.closest(".pill-btn");
       if (!btn) return;
@@ -1124,7 +1192,6 @@
       renderFinder();
     });
 
-    // Directory Category, Free Toggle, Sort, Reset, Pagination
     document.getElementById("categoryBar")?.addEventListener("click", (e) => {
       const btn = e.target.closest(".cat-btn");
       if (!btn) return;
@@ -1174,7 +1241,6 @@
       document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
     });
 
-    // Compare presets
     document.getElementById("comparePresets")?.addEventListener("click", (e) => {
       const btn = e.target.closest(".preset-btn");
       if (!btn) return;
@@ -1190,7 +1256,6 @@
       }
     });
 
-    // Prompt tabs & copy
     document.getElementById("promptTabs")?.addEventListener("click", (e) => {
       const btn = e.target.closest(".prompt-tab");
       if (!btn) return;
@@ -1204,13 +1269,12 @@
       const list = state.promptCat === "All" ? PROMPT_LIBRARY : PROMPT_LIBRARY.filter((p) => p.category === state.promptCat);
       const item = list[Number(btn.dataset.copyPrompt)];
       if (!item) return;
-      navigator.clipboard?.writeText(item.text).then(
+      copyTextSafe(item.text).then(
         () => showToast("Prompt copied — paste into ChatGPT, Claude, or Gemini!"),
         () => showToast("Copy failed — select text manually.")
       );
     });
 
-    // Global delegated clicks (Modal open, Pin, Compare, Dropdown view all, Recipe chips)
     document.addEventListener("click", (e) => {
       if (e.target.id === "emptyResetBtn") {
         resetAllFilters();
@@ -1264,7 +1328,6 @@
       }
     });
 
-    // Modal close events
     document.getElementById("closeModalBtn")?.addEventListener("click", closeModal);
     document.getElementById("detailModal")?.addEventListener("click", (e) => {
       if (e.target.id === "detailModal") closeModal();
@@ -1309,28 +1372,44 @@
     }
   }
 
-  // ================= BOOTSTRAP =================
+  // ================= BOOTSTRAP (WITH SMART AUTO-DEDUPE) =================
   function normalizeDataset(rawList) {
-    const seen = new Set();
+    const seenSlugs = new Set();
+    const byBaseKey = new Map();
     const clean = [];
     let validStaticIdx = 0;
 
     for (const item of rawList) {
       if (!item || !item.name) continue;
       const slug = makeSlug(item.id || item.name);
-      if (!slug || seen.has(slug)) continue;
-      seen.add(slug);
+      if (!slug) continue;
 
       if (item.id && item.name && item.officialUrl && validStaticIdx < 50) {
         STATIC_SLUG_SET.add(slug);
         validStaticIdx++;
       }
 
+      if (seenSlugs.has(slug)) continue;
+      seenSlugs.add(slug);
+
+      const category = String(item.category || "AI Productivity & Design").trim();
+      const baseName = getBaseName(item.name);
+      const dedupeKey = `${baseName}::${category.toLowerCase()}`;
+
+      // Merge duplicates like "ChatGPT" + "ChatGPT (OpenAI)" into one clean card
+      if (byBaseKey.has(dedupeKey)) {
+        const existing = byBaseKey.get(dedupeKey);
+        if (item.trending) existing.trending = true;
+        if (!existing.freeLimit && item.freeLimit) existing.freeLimit = String(item.freeLimit).trim();
+        if (existing.features.length === 0 && Array.isArray(item.features)) existing.features = item.features;
+        continue;
+      }
+
       const t = {
         id: String(item.id || slug),
         slug,
         name: String(item.name).trim(),
-        category: String(item.category || "AI Productivity & Design").trim(),
+        category,
         hasFreePlan: Boolean(item.hasFreePlan),
         pricingLabel: String(item.pricingLabel || (item.hasFreePlan ? "Free Plan" : "Paid")).trim(),
         freeLimit: String(item.freeLimit || "").trim(),
@@ -1340,15 +1419,17 @@
         trending: Boolean(item.trending)
       };
 
-      t._unlimited = isUnlimitedFree(t);
-      t._flagship = getFlagshipScore(t);
+      t._baseName = baseName;
       t._nameLower = t.name.toLowerCase();
       t._catLower = t.category.toLowerCase();
       t._descLower = t.description.toLowerCase();
       t._featLower = t.features.join(" ").toLowerCase();
       t._limitLower = t.freeLimit.toLowerCase();
-      t._searchBlob = `${t._nameLower} ${t.slug} ${t._catLower} ${t._descLower} ${t._featLower} ${t._limitLower} ${t.pricingLabel.toLowerCase()}`;
+      t._unlimited = isUnlimitedFree(t);
+      t._flagship = getFlagshipScore(t);
+      t._searchBlob = `${t._nameLower} ${t._baseName} ${t.slug} ${t._catLower} ${t._descLower} ${t._featLower} ${t._limitLower} ${t.pricingLabel.toLowerCase()}`;
 
+      byBaseKey.set(dedupeKey, t);
       clean.push(t);
     }
 
@@ -1378,7 +1459,6 @@
     renderFooterSeoLinks();
     bindEvents();
 
-    // Handle shareable URLs (?tool=chatgpt or ?q=free+coding)
     try {
       const params = new URLSearchParams(location.search);
       const qParam = params.get("q");
